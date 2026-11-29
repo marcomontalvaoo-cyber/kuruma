@@ -1652,6 +1652,10 @@ function renderBancos(){
   $("tBancos").innerHTML=S.bancos.map((b,i)=>`<tr data-bi="${i}"><td class="muted">${i+1}</td><td><input data-p="bancos.${i}.nome" data-t="text"></td><td class="n" style="width:100px"><input class="num" data-p="bancos.${i}.am" data-t="pct"></td><td class="n" style="width:100px"><input class="num" data-p="bancos.${i}.aa" data-t="pct"></td><td class="n small" data-bv="${i}"></td><td class="n" data-bp="${i}"></td><td style="width:36px"><button class="btn x" data-del="bancos" data-i="${i}">✕</button></td></tr>`).join("");
 }
 function bancoOpts(sel,extra){ return (extra||"")+S.bancos.map(b=>`<option value="${esc(b.nome)}"${b.nome===sel?" selected":""}>${esc(b.nome)} — ${nf(b.am)}% a.m.</option>`).join(""); }
+/* foto do carro na Ficha: o mesmo cenário (pista e céu) do Painel */
+function cenaFicha(c){ try{ const usaCut=!!(temCut(c)&&c.fotoSemFundo!==false), src=srcFoto(c,usaCut);
+    return `<div class="cena">${CENA}${temFoto(c)?`<div class="carroFoto ${usaCut||c.fotoAlpha?"recorte":"quadro"}"><img src="${src}" alt="Foto do ${esc(c.nome)}" style="${estiloFoto(c)}"></div>`:""}<div class="leg"><b>${esc(String(c.nome||"").toUpperCase())}</b></div></div>`; }
+  catch(e){ return temFoto(c)?`<img class="thumb" src="${srcFoto(c,false)}" alt="Foto do ${esc(c.nome)}">`:""; } }
 function renderCarros(){
   S.carros.forEach(compraDe);
   if(!$("dlLojas")) document.body.insertAdjacentHTML("beforeend",`<datalist id="dlLojas">${LOJAS.map(l=>`<option value="${l}">`).join("")}</datalist>`);
@@ -1667,7 +1671,7 @@ function renderCarros(){
   $("fichaBox").innerHTML=S.carros.map((c,i)=>c.id!==fid?"":`<div class="card carcard" data-ci="${i}">
     <div class="row" style="justify-content:space-between"><input data-p="carros.${i}.nome" data-t="text" style="font-weight:650;flex:1">${S.carros.length>1?`<button class="btn x" data-del="carros" data-i="${i}" title="Remover">✕</button>`:""}</div>
     <div class="row"><input data-p="carros.${i}.tag" data-t="text" placeholder="Etiqueta (ex.: Preferido)" style="max-width:180px;font-size:13px"><button class="btn sm" data-usar="${c.id}">Usar este carro</button></div>
-    ${temFoto(c)?`<img class="thumb" src="${srcFoto(c,false)}" alt="Foto do ${esc(c.nome)}">`:""}
+    ${cenaFicha(c)}
     <div class="row"><label class="btn sm">${temFoto(c)?"Trocar foto":"📷 Adicionar foto"}<input type="file" accept="image/*" data-foto="${c.id}" hidden></label>${c.foto?`<button class="btn sm" data-semfoto="${c.id}">Remover foto</button>`:""}</div>
     <div class="fields">
       <label class="f">Preço fechado<input class="num" data-p="carros.${i}.preco" data-t="money"></label>
