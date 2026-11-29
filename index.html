@@ -742,6 +742,11 @@ body.ajuda-mascote .tab > h1{cursor:help}
 #bv .abSol circle{animation:abRespira 3s ease-in-out 1.2s infinite alternate}
 @keyframes abRespira{to{filter:drop-shadow(0 0 10px rgba(255,74,61,.55))}}
 @media (prefers-reduced-motion:reduce){#bv .bvAbre *,#bv .bvAbre svg{animation:none!important}#bv .abKan{fill:#f4f4f2;stroke:none}#bv .abRom{opacity:.85}#bv .abTag,#bv .abDica{opacity:1}#bv .abRiscos path{stroke-dashoffset:0}#bv .abBarra i{transform:scaleX(1)}}
+#bv .bvAbre svg.comPincel .abKan,#bv .bvAbre svg.comPincel .abRom{display:none}
+#bv .abKpin{clip-path:inset(0 100% 0 0);filter:drop-shadow(1px 2px 2px rgba(60,0,0,.4));animation:abPinta 1s cubic-bezier(.55,0,.3,1) .1s forwards}
+#bv .abRpin{opacity:.9;clip-path:inset(0 100% 0 0);animation:abPinta .7s ease-out 1.05s forwards}
+@keyframes abPinta{to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){#bv .abKpin,#bv .abRpin{clip-path:none}}
 #bv{position:fixed;inset:0;z-index:9999;background:#0b0b0b;color:#f4f4f2;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:opacity .55s ease,transform .55s ease}
 #bv.sai{opacity:0;transform:scale(1.02);pointer-events:none}
 #bv .art{position:absolute;inset:0;width:100%;height:100%}
@@ -3076,6 +3081,18 @@ function marcaPincel(){
   }catch(e){}
 }
 marcaPincel();
+function abrePincel(){
+  /* abertura: o K e o KURUMA aparecem pintados a pincel no lugar do 車 */
+  try{ const sv=document.querySelector("#bv .bvAbre svg"); if(!sv||sv.querySelector(".abKpin")) return;
+    const NS="http://www.w3.org/2000/svg", img=(cls,url,x,y,w,h)=>{ const i=document.createElementNS(NS,"image"); i.setAttribute("class",cls); i.setAttribute("href",url); i.setAttribute("x",x); i.setAttribute("y",y); i.setAttribute("width",w); i.setAttribute("height",h); return i; };
+    const k=kPincel(512), lado=170;
+    sv.appendChild(img("abKpin",k.toDataURL("image/png"),100-lado/2+1,100-lado/2,lado,lado));
+    const p=palavraPincel("KURUMA",120), h=17, w=h*p.width/p.height;
+    sv.appendChild(img("abRpin",p.toDataURL("image/png"),100-w/2,186,w,h));
+    sv.classList.add("comPincel");
+  }catch(e){}
+}
+abrePincel();
 window.zwDrawIcon=drawIcon;
 function drawTray(){
   const S=64, cv=document.createElement("canvas"); cv.width=cv.height=S; const x=cv.getContext("2d");
