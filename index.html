@@ -181,6 +181,14 @@ tr.hl td{background:var(--accent-soft)}
 .check ul{padding:0;margin:0}
 .check li.done span{color:var(--text-3);text-decoration:line-through}
 .carcard{display:flex;flex-direction:column;gap:12px}
+.carmini{display:flex;flex-direction:column;gap:10px}.carmini.sel{outline:2px solid var(--accent);outline-offset:-1px}
+.carmini .cmFoto{width:100%;aspect-ratio:16/9;border-radius:8px;background:var(--surface-2,rgba(127,127,127,.08));display:flex;align-items:center;justify-content:center;font-size:42px;overflow:hidden}
+.carmini .cmFoto img{width:100%;height:100%;object-fit:contain;font-size:12px;color:var(--text-3)}
+.carmini .cmTopo{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:nowrap}
+.carmini .cmNome{flex:1;min-width:0;font-weight:650;font-size:15.5px;line-height:1.35}.carmini .cmNome .tag{display:inline-block;white-space:nowrap}
+.carmini .cmAcoes{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+#fichaBox .carcard{max-width:900px}
+@media (max-width:600px){.carmini{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:12px;row-gap:6px;align-items:start}.carmini .cmFoto{grid-row:1/span 2;aspect-ratio:4/3;font-size:30px}.carmini .cmAcoes{grid-column:1/-1}}
 .carcard.sel{outline:2px solid var(--accent);outline-offset:-1px}
 .tag{font-size:11.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px}
 .scen th:nth-child(n+2), .scen td:nth-child(n+2){text-align:right}
@@ -988,10 +996,24 @@ body.ajuda-mascote .tab > h1{cursor:help}
 <!-- ============ CARROS ============ -->
 <section class="tab" data-tab="carros">
   <h1>Carros</h1>
-  <p class="sub">Compare os modelos lado a lado. A parcela de cada um usa a taxa da proposta da loja, quando preenchida. Sem proposta, usa a média do BC do banco da montadora, mais o acréscimo de seminovo. O prazo e as tarifas vêm da aba Financiamento e a entrada, da aba Entrada.</p>
-  <div class="row" style="margin-bottom:14px"><button class="btn sm" id="addCarro">+ Adicionar carro</button> <button class="btn sm" id="btnFipeTodos">↻ Atualizar FIPE de todos</button> <span class="small muted" id="fipeMsg"></span></div>
+  <p class="sub">Escolha os modelos que você quer simular. O carro marcado como “em análise” é o que vale no Painel, no Financiamento e nos Cenários. Os detalhes de cada um ficam na aba <b>Ficha do carro</b>, e a comparação, na aba <b>Comparar</b>.</p>
+  <div class="row" style="margin-bottom:14px;flex-wrap:wrap;gap:6px"><button class="btn sm" id="addCarro">+ Adicionar à mão</button> <button class="btn sm" id="btnFipeTodos">↻ Atualizar FIPE de todos</button> <span class="small muted" id="fipeMsg"></span></div>
   <div class="grid g3" id="carList"></div>
-  <div class="card" style="margin-top:16px">
+</section>
+
+<!-- ============ FICHA DO CARRO ============ -->
+<section class="tab" data-tab="ficha">
+  <h1>Ficha do carro</h1>
+  <p class="sub">Tudo sobre um carro: preço, IPVA, consumo, compra na loja, anúncios e Tabela FIPE. A parcela usa a taxa da proposta da loja, quando preenchida; sem proposta, a média do BC do banco da montadora, mais o acréscimo de seminovo.</p>
+  <div class="row" style="margin-bottom:14px;gap:8px;flex-wrap:wrap;align-items:center"><label class="row small" style="gap:8px">Carro <select id="fichaSel" style="min-width:220px"></select></label></div>
+  <div id="fichaBox"></div>
+</section>
+
+<!-- ============ COMPARAR ============ -->
+<section class="tab" data-tab="comparar">
+  <h1>Comparar</h1>
+  <p class="sub">Os modelos lado a lado. O prazo e as tarifas vêm da aba Financiamento e a entrada, da aba Entrada.</p>
+  <div class="card">
     <h2>Comparação</h2>
     <div class="tbl-wrap"><table id="cmpCarros"></table></div>
     <p class="small muted" style="margin-top:10px">IPVA = valor venal × alíquota. Confira o valor venal e a alíquota do ano no site da Sefaz do seu estado antes de fechar.</p>
@@ -1396,7 +1418,7 @@ function migrarCompra(){ if(!S.poloV24){ S.poloV24=1; const c=(S.carros||[]).fin
    if(S.fin&&!S.fin.v2){ S.fin.v2=1; S.fin.taxaFonte="carro"; if(S.fin.spreadSemi==null) S.fin.spreadSemi=0.15; } if(S.fin&&!S.fin.v3){ S.fin.v3=1; if(S.fin.spreadSemi==null||Math.abs(S.fin.spreadSemi-0.3)<1e-9) S.fin.spreadSemi=0.15; } (S.carros||[]).forEach(c=>{ compraDe(c); if(!(c.ipvaParc>=1&&c.ipvaParc<=8)) c.ipvaParc=Math.min(8,Math.max(1,Math.round(c.ipvaParc||8))); }); }
 function merge(d,o){ if(Array.isArray(d)) return Array.isArray(o)?o:d; if(d&&typeof d==="object"){ const r={...d}; if(o&&typeof o==="object") for(const k in o) r[k]= (k in d)? merge(d[k],o[k]) : o[k]; return r;} return o===undefined?d:o; }
 let saveT, baseDados=null;
-const SO_LOCAL=["tab","zoomTela","ajOcultos","savedAt","editadoEm","nuvemVisto"];
+const SO_LOCAL=["tab","ficha","zoomTela","ajOcultos","savedAt","editadoEm","nuvemVisto"];
 function parteDados(o){ const c=JSON.parse(JSON.stringify(o)); SO_LOCAL.forEach(k=>delete c[k]); (c.carros||[]).forEach(x=>{ delete x.foto; delete x.fotoCut; delete x._aparando; }); return c; }
 function save(){ clearTimeout(saveT); saveT=setTimeout(()=>{ S.savedAt=Date.now(); let d=null; try{ d=JSON.stringify(parteDados(S)); if(baseDados!==null && d!==baseDados) S.editadoEm=Date.now(); if(baseDados!==null) baseDados=d; }catch(e){}
   const j=JSON.stringify(S); try{localStorage.setItem(KEY,j);}catch(e){} if(typeof writeFile==="function") writeFile(j); if(d && typeof nuvemEnviar==="function") nuvemEnviar(d); },300); }
@@ -1553,13 +1575,13 @@ function situacao(ratio,sobra){
 }
 
 /* ================= NAVEGAÇÃO ================= */
-const TABS=[["painel","📊","Painel"],["renda","💰","Renda e contas"],["entrada","🪙","Entrada"],["carros","🚙","Carros"],["fin","🏦","Financiamento"],["cen","🔀","Cenários"],["app","🛵","Renda extra"],["comb","⛽","Combustível"],["ferias","🏖️","Férias e 13º"],["logan","🔧","Logan"],["taxas","📈","Taxas do BC"],["check","✅","Checklist"],["dados","💾","Dados"]];
+const TABS=[["painel","📊","Painel"],["renda","💰","Renda e contas"],["entrada","🪙","Entrada"],["carros","🚙","Carros"],["ficha","📋","Ficha do carro"],["comparar","⚖️","Comparar"],["fin","🏦","Financiamento"],["cen","🔀","Cenários"],["app","🛵","Renda extra"],["comb","⛽","Combustível"],["ferias","🏖️","Férias e 13º"],["logan","🔧","Logan"],["taxas","📈","Taxas do BC"],["check","✅","Checklist"],["dados","💾","Dados"]];
 /* ---- Menu lateral com ordem editável (salva neste aparelho) ---- */
 const MENU_KEY="zweitwagen-menu"; let menuEditando=false;
 function menuOrdem(){ let o=[]; try{ o=JSON.parse(localStorage.getItem(MENU_KEY)||"[]"); }catch(e){} const ids=TABS.map(t=>t[0]);
-  o=o.filter(x=>ids.includes(x)); ids.forEach(x=>{ if(!o.includes(x)) o.push(x); }); return o; }
+  o=o.filter(x=>ids.includes(x)); ids.forEach((x,k)=>{ if(o.includes(x)) return; const ant=k>0? o.indexOf(ids[k-1]) : -1; if(ant>=0) o.splice(ant+1,0,x); else o.push(x); }); return o; }
 function menuSalvar(o){ try{ localStorage.setItem(MENU_KEY,JSON.stringify(o)); }catch(e){} }
-const SIMPLES=["painel","entrada","carros","fin","neg"];
+const SIMPLES=["painel","entrada","carros","ficha","fin","neg"];
 const modoSimples=()=>{ try{ return localStorage.getItem("zweitwagen-modo")==="simples"; }catch(e){ return false; } };
 const tabsOrdenadas=()=>menuOrdem().map(id=>TABS.find(t=>t[0]===id)).filter(t=>t&&!(t[0]==="logan"&&S.perfil&&S.perfil.generico&&!S.perfil.temUsado)&&(menuEditando||!modoSimples()||SIMPLES.includes(t[0])));
 function renderNav(){
@@ -1633,7 +1655,16 @@ function bancoOpts(sel,extra){ return (extra||"")+S.bancos.map(b=>`<option value
 function renderCarros(){
   S.carros.forEach(compraDe);
   if(!$("dlLojas")) document.body.insertAdjacentHTML("beforeend",`<datalist id="dlLojas">${LOJAS.map(l=>`<option value="${l}">`).join("")}</datalist>`);
-  $("carList").innerHTML=S.carros.map((c,i)=>`<div class="card carcard" data-ci="${i}">
+  if(!S.carros.some(c=>c.id===S.sel)&&S.carros[0]) S.sel=S.carros[0].id;
+  $("carList").innerHTML=S.carros.map((c,i)=>`<div class="card carmini" data-mi="${i}">
+    <div class="cmFoto">${temFoto(c)?`<img src="${srcFoto(c,!!(temCut(c)&&c.fotoSemFundo!==false))}" alt="Foto do ${esc(c.nome)}">`:"🚙"}</div>
+    <div class="cmTopo"><div class="cmNome">${esc(c.nome)}${c.tag?` <span class="tag">${esc(c.tag)}</span>`:""}</div>${S.carros.length>1?`<button class="btn x" data-del="carros" data-i="${i}" title="Remover">✕</button>`:""}</div>
+    <div class="small muted" data-mres="${i}"></div>
+    <div class="cmAcoes"><button class="btn sm" data-usar="${c.id}">Usar este carro</button><button class="btn sm" data-ficha="${c.id}">📋 Ver ficha</button></div>
+  </div>`).join("");
+  const fid=S.carros.some(c=>c.id===S.ficha)? S.ficha : S.sel;
+  { const fs=$("fichaSel"); if(fs) fs.innerHTML=S.carros.map(c=>`<option value="${c.id}"${c.id===fid?" selected":""}>${esc(c.nome)}${c.id===S.sel?" (em análise)":""}</option>`).join(""); }
+  $("fichaBox").innerHTML=S.carros.map((c,i)=>c.id!==fid?"":`<div class="card carcard" data-ci="${i}">
     <div class="row" style="justify-content:space-between"><input data-p="carros.${i}.nome" data-t="text" style="font-weight:650;flex:1">${S.carros.length>1?`<button class="btn x" data-del="carros" data-i="${i}" title="Remover">✕</button>`:""}</div>
     <div class="row"><input data-p="carros.${i}.tag" data-t="text" placeholder="Etiqueta (ex.: Preferido)" style="max-width:180px;font-size:13px"><button class="btn sm" data-usar="${c.id}">Usar este carro</button></div>
     ${temFoto(c)?`<img class="thumb" src="${srcFoto(c,false)}" alt="Foto do ${esc(c.nome)}">`:""}
@@ -1681,6 +1712,7 @@ document.addEventListener("click",e=>{
     if(path==="carros" && removed && removed.id===S.sel) S.sel=S.carros[0].id; save(); fullRender(); return; }
   const an=e.target.closest("[data-addan]"); if(an){ const c=S.carros[+an.dataset.addan]; (c.anuncios=c.anuncios||[]).push({loja:"",ano:"",km:null,preco:null}); save(); fullRender(); return; }
   const u=e.target.closest("[data-usar]"); if(u){ S.sel=u.dataset.usar; save(); fullRender(); return; }
+  const vf=e.target.closest("[data-ficha]"); if(vf){ S.ficha=vf.dataset.ficha; save(); fullRender(); showTab("ficha"); try{ window.scrollTo({top:0}); }catch(_){} return; }
   const sc=e.target.closest("#segCen button"); if(sc){ document.querySelectorAll("#segCen button").forEach(b=>b.classList.toggle("on",b===sc)); $("cTabela").className="scen c-"+sc.dataset.c; return; }
   const sl=e.target.closest("#segLogan button"); if(sl){ S.logan.usar=sl.dataset.v; save(); render(); return; }
   const sg=e.target.closest("#segModo button"); if(sg){ S.fin.modo=sg.dataset.v; save(); render(); return; }
@@ -1690,8 +1722,9 @@ document.addEventListener("change",e=>{ const ck=e.target.dataset&&e.target.data
 $("addConta").onclick=()=>{ S.contas.push({nome:"Nova conta",valor:0}); save(); fullRender(); };
 $("addManut").onclick=()=>{ S.logan.manut.push({feito:false,item:"Novo reparo",peca:0,mo:0}); save(); fullRender(); };
 $("addBanco").onclick=()=>{ S.bancos.push({nome:"Nova instituição",am:1.5,aa:19.56}); save(); fullRender(); };
-$("addCarro").onclick=()=>{ const id="c"+Date.now(); const nc={id,nome:"Novo carro",tag:"",preco:80000,anunciado:80000,venal:80000,aliq:2,ipvaParc:8,banco:"BCO VOLKSWAGEN S.A",consEt:9,consGas:13,tanque:50,obs:""}; try{ const p=window.zwAliq&&window.zwAliq(nc); if(p) nc.aliq=p.aliq; }catch(e){} S.carros.push(nc); save(); fullRender(); };
+$("addCarro").onclick=()=>{ const id="c"+Date.now(); const nc={id,nome:"Novo carro",tag:"",preco:80000,anunciado:80000,venal:80000,aliq:2,ipvaParc:8,banco:"BCO VOLKSWAGEN S.A",consEt:9,consGas:13,tanque:50,obs:""}; try{ const p=window.zwAliq&&window.zwAliq(nc); if(p) nc.aliq=p.aliq; }catch(e){} S.carros.push(nc); S.ficha=id; save(); fullRender(); try{ showTab("ficha"); }catch(e){} };
 $("selCarro").onchange=e=>{ S.sel=e.target.value; save(); render(); };
+$("fichaSel").onchange=e=>{ S.ficha=e.target.value; save(); fullRender(); };
 document.addEventListener("click",e=>{ const ch=e.target.closest("[data-chip]"); if(!ch) return; if(S.sel!==ch.dataset.chip){ S.sel=ch.dataset.chip; save(); render(); } });
 
 /* ================= GRÁFICOS ================= */
@@ -1752,7 +1785,7 @@ function render(src){
   if(t==="painel") rPainel(R,sit,ratio);
   if(t==="renda") rRenda(R,ratio);
   if(t==="entrada") rEntrada(R);
-  if(t==="carros") rCarros(R);
+  if(t==="carros"||t==="ficha"||t==="comparar") rCarros(R);
   if(t==="fin") rFin(R);
   if(t==="cen") rCen(R);
   if(t==="app") rApp(R);
@@ -1910,6 +1943,9 @@ function rCarros(R){
       if(ar) ar.innerHTML= m? `<b>Média ${fm(m.media)}</b> de ${m.n} anúncio${m.n>1?"s":""} · menor ${fm(m.min)} · maior ${fm(m.max)}`+(c.fipe?` · ${m.media>=c.fipe?"+":"−"}${pc(Math.abs(m.media/c.fipe-1),1)} da FIPE`:"")+(c.preco?` · seu preço fechado fica ${c.preco<=m.media?"":"+"}${pc((c.preco/m.media-1),1)} da média`:"") : `<span class="muted">Adicione anúncios para calcular a média.</span>`; }
     el.querySelector(`[data-cres="${i}"]`).innerHTML=split(`Parcela ${S.fin.prazo}x (${nf(x.t)}% a.m.)`,`<b>${fm(x.C.parcela)}</b>`)+split("IPVA por ano",`${fm(x.ipva)} · ${ipvaN(c)}x de ${fm(x.ipva/ipvaN(c))}`)+split("Custo mensal total",fm(x.mes))+split("Total pago (entrada + parcelas)",fm(x.total));
     const b=el.querySelector("[data-usar]"); b.textContent=c.id===S.sel?"✔ Em análise":"Usar este carro"; b.className="btn sm"+(c.id===S.sel?" pri":""); });
+  document.querySelectorAll(".carmini").forEach(el=>{ const i=+el.dataset.mi, c=S.carros[i]; if(!c) return; const x=carResumo(c,R); el.classList.toggle("sel",c.id===S.sel);
+    const m=el.querySelector(`[data-mres="${i}"]`); if(m) m.innerHTML=`${fm0(c.preco)}${c.fipe?` · FIPE ${fm0(c.fipe)}`:""}<br>Parcela ${S.fin.prazo}x: <b>${fm(x.C.parcela)}</b> · custo/mês ${fm0(x.mes)}`;
+    const b=el.querySelector("[data-usar]"); if(b){ b.textContent=c.id===S.sel?"✔ Em análise":"Usar este carro"; b.className="btn sm"+(c.id===S.sel?" pri":""); } });
   const rs=S.carros.map(c=>({c,x:carResumo(c,R)}));
   const linhas=[["Preço",o=>fm(o.c.preco)],["Desconto sobre o anúncio",o=>pc(o.c.anunciado?1-o.c.preco/o.c.anunciado:0,1)],["Condição",o=>semi(o.c)?"Seminovo "+(o.c.ano||""):"0 km"],["Concessionária",o=>esc(o.c.loja||"—")],["Banco",o=>esc(o.c.banco)],["Taxa",o=>nf(o.x.t)+"% a.m."+(o.c.taxaProp>0?" (proposta)":S.fin.taxaFonte==="carro"?" (estim.)":"")],["Valor financiado",o=>fm(o.x.C.financiado)],["Parcela",o=>"<b>"+fm(o.x.C.parcela)+"</b>"],["Juros + custos",o=>fm(o.x.C.total-o.x.C.saldo)],["Total pago",o=>fm(o.x.total)],["IPVA por ano",o=>fm(o.x.ipva)],["Custo mensal do carro",o=>fm(o.x.mes)],["Sobra da casa sem app",o=>fm(o.x.sobra)],["Combustível p/ 1.000 km (etanol)",o=>fm(1000/(o.c.consEt||1)*S.app.etanol)],["Autonomia no etanol",o=>Math.round((o.c.tanque||0)*(o.c.consEt||0))+" km"]];
   $("cmpCarros").innerHTML=`<thead><tr><th></th>${rs.map(o=>`<th class="n">${esc(o.c.nome)}</th>`).join("")}</tr></thead><tbody>${linhas.map(l=>`<tr><td class="muted">${l[0]}</td>${rs.map(o=>`<td class="n">${l[1](o)}</td>`).join("")}</tr>`).join("")}</tbody>`;
@@ -2273,7 +2309,7 @@ function montarNovos(){
       <div class="grid g2" id="propLista"></div></section>`);
   }
   const add=(tab,html)=>{ const s=document.querySelector(`section.tab[data-tab="${tab}"]`); if(s&&!s.querySelector(`#${html.match(/id="([^"]+)"/)[1]}`)) s.insertAdjacentHTML("beforeend",html); };
-  add("carros",`<div class="card" id="ctCard" style="margin-top:16px"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 style="margin:0">Custo real de ter cada carro</h2>
+  add("comparar",`<div class="card" id="ctCard" style="margin-top:16px"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 style="margin:0">Custo real de ter cada carro</h2>
       <label class="row small">em <select data-p="ct.anos" data-t="int">${[3,4,5,6].map(a=>`<option value="${a}">${a} anos</option>`).join("")}</select></label></div>
     <div class="chart" id="ctChart" style="margin-top:8px"></div><div id="ctRes"></div>
     <details class="mini"><summary>Ajustar a desvalorização</summary><div class="fields"><label class="f">1º ano (%)<input class="num" data-p="ct.dep1" data-t="pct"></label><label class="f">Anos seguintes (%/ano)<input class="num" data-p="ct.depN" data-t="pct"></label></div></details></div>`);
@@ -2301,7 +2337,7 @@ document.addEventListener("click",e=>{
 });
 function novosFull(){ renderPropostas(); renderDiario(); renderReq(); renderManutPlano(); }
 function novosRender(t,R){ novosPadroes();
-  if(t==="prop") rProp(R); if(t==="carros") rCusto(R); if(t==="fin") rCaminhos(R);
+  if(t==="prop") rProp(R); if(t==="comparar") rCusto(R); if(t==="fin") rCaminhos(R);
   if(t==="app"){ rDiario(R); rManutPlano(R); } if(t==="renda") rReserva(R);
   if(t==="painel") reagirUmaVez("painel", R.sobra<0?"neg":R.sobra<300?"justo":"ok", R.sobra<0?"relax":R.sobra<300?"relax":"festa",
      R.sobra<0?"Ih, o mês não fecha…":R.sobra<300?"Tá apertadinho":"O mês fecha bonito!", R.sobra<0?`Sem a renda do app falta ${fm0(-R.sobra)} por mês. Com o app, ${R.sobraApp>=0?"sobra "+fm0(R.sobraApp):"ainda falta"}. Vamos ajustar juntos?`:R.sobra<300?`Sobram só ${fm0(R.sobra)} no mês. Uma entrada maior ou um prazo maior dá mais folga.`:`Sobram ${fm0(R.sobra)} por mês com o ${R.c.nome}. Mandou bem! 🎉`);
@@ -2823,7 +2859,7 @@ function montarAddFipe(){ const a=$("addCarro"); if(!a||$("addCarroFipe")) retur
   a.insertAdjacentHTML("afterend",` <button class="btn sm pri" id="addCarroFipe">+ Adicionar pela Tabela FIPE</button>`); }
 document.addEventListener("click",e=>{ if(!e.target.closest("#addCarroFipe")) return;
   const id="c"+Date.now(), base={id,nome:"Novo carro (escolha na FIPE abaixo)",tag:"",preco:0,anunciado:0,venal:0,aliq:2,ipvaParc:8,banco:"",consEt:9,consGas:13,tanque:50,obs:"",condicao:"seminovo",ano:new Date().getFullYear(),loja:"",anuncios:[],usarMedia:false,_daFipe:true};
-  S.carros.push(base); S.sel=id; save(); fullRender(); const k="car:"+id;
+  S.carros.push(base); S.ficha=id; save(); fullRender(); try{ showTab("ficha"); }catch(_){} const k="car:"+id;
   setTimeout(()=>{ const box=document.querySelector(`[data-fipebox="${k}"]`); if(box) box.scrollIntoView({behavior:"smooth",block:"center"}); try{ PK[k]=PK[k]||{}; fipeAbrir(k); }catch(_){} },150); });
 /* chamado quando o valor da FIPE é escolhido para um carro criado pelo botão acima */
 window.zwDaFipe=function(o,sel,v){ const marca=String(sel.marcaNome||"").replace(/^VW - VolksWagen$/i,"VW").replace(/^GM - /i,"").replace(/ - .*$/,"");
