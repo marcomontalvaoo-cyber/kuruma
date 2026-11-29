@@ -1778,7 +1778,7 @@ const CENA=(()=>{
 })();
 function temFoto(c){ return !!(c.foto||c.fotoId); }
 function temCut(c){ return !!(c.fotoCut||c.fotoCutId); }
-function srcFoto(c,cut){ return cut? (c.fotoCut || (c.fotoCutId? "/_blob/"+c.fotoCutId : "")) : (c.foto || (c.fotoId? "/_blob/"+c.fotoId : "")); }
+function srcFoto(c,cut){ return cut? (c.fotoCut || (c.fotoCutId? window.kurumaFoto(c.fotoCutId) : "")) : (c.foto || (c.fotoId? window.kurumaFoto(c.fotoId) : "")); }
 function ajusteDe(c){ return Object.assign({flip:false,zoom:1,dy:0,rot:0}, c.fotoAj||{}); }
 function estiloFoto(c){ const a=ajusteDe(c); return `transform:translateY(${a.dy}%) rotate(${a.rot}deg) scale(${a.zoom}) scaleX(${a.flip?-1:1})`; }
 function garagem(c){
@@ -2093,10 +2093,19 @@ function rTaxas(R){
 }
 
 /* ================= DADOS ================= */
-$("btnExport").onclick=()=>{ $("dBox").value=JSON.stringify(S); $("dMsg").textContent="Backup gerado. Copie o texto e guarde num bloco de notas ou mande para você mesmo."; };
-$("btnCopy").onclick=()=>{ if(!$("dBox").value) $("dBox").value=JSON.stringify(S); try{ navigator.clipboard.writeText($("dBox").value).then(()=>{$("dMsg").textContent="Backup copiado.";},()=>{ $("dBox").select(); $("dMsg").textContent="Selecione o texto e copie (Ctrl+C).";}); }catch(e){ $("dBox").select(); $("dMsg").textContent="Selecione o texto e copie (Ctrl+C)."; } };
-$("btnImport").onclick=()=>{ try{ S=merge(defaults(),JSON.parse($("dBox").value)); save(); fullRender(); $("dMsg").textContent="Backup importado."; }catch(err){ $("dMsg").textContent="Texto inválido — cole o backup completo."; } };
-$("fileImport").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ try{ S=merge(defaults(),JSON.parse(rd.result)); save(); fullRender(); $("dMsg").textContent="Backup importado."; }catch(err){ $("dMsg").textContent="Arquivo inválido."; } }; rd.readAsText(f); };
+/* backup com as fotos dentro: a foto que só está na nuvem é baixada e embutida, para abrir em qualquer lugar */
+function blobDataUrl(b){ return new Promise((ok,er)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=er; r.readAsDataURL(b); }); }
+async function textoBackup(bonito){ const o=JSON.parse(JSON.stringify(S));
+  for(const c of (o.carros||[])){ delete c._aparando;
+    for(const [campo,idc] of [["foto","fotoId"],["fotoCut","fotoCutId"]]){
+      if(!c[campo] && c[idc]){ try{ const src=srcFoto(c,campo==="fotoCut"); const r=await fetch(src); if(r.ok) c[campo]=await blobDataUrl(await r.blob()); }catch(e){} } } }
+  return bonito? JSON.stringify(o,null,2) : JSON.stringify(o); }
+/* ao importar: a foto que veio dentro do backup vale mais que o endereço antigo dela na nuvem */
+function fotosDoBackup(){ (S.carros||[]).forEach(c=>{ if(c.foto){ delete c.fotoId; delete c.fotoCutId; c.fotoTrim=true; } else if(c.fotoCut){ delete c.fotoCutId; } }); setTimeout(()=>{ try{ if(typeof nuvemFotos==="function") nuvemFotos(); }catch(e){} },1500); }
+$("btnExport").onclick=async()=>{ $("dMsg").textContent="Gerando backup com as fotos…"; $("dBox").value=await textoBackup(); $("dMsg").textContent="Backup gerado (com as fotos dos carros). Copie o texto e guarde num bloco de notas ou mande para você mesmo."; };
+$("btnCopy").onclick=async()=>{ if(!$("dBox").value) $("dBox").value=await textoBackup(); try{ navigator.clipboard.writeText($("dBox").value).then(()=>{$("dMsg").textContent="Backup copiado.";},()=>{ $("dBox").select(); $("dMsg").textContent="Selecione o texto e copie (Ctrl+C).";}); }catch(e){ $("dBox").select(); $("dMsg").textContent="Selecione o texto e copie (Ctrl+C)."; } };
+$("btnImport").onclick=()=>{ try{ S=merge(defaults(),JSON.parse($("dBox").value)); fotosDoBackup(); save(); fullRender(); $("dMsg").textContent="Backup importado."; }catch(err){ $("dMsg").textContent="Texto inválido — cole o backup completo."; } };
+$("fileImport").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ try{ S=merge(defaults(),JSON.parse(rd.result)); fotosDoBackup(); save(); fullRender(); $("dMsg").textContent="Backup importado."; }catch(err){ $("dMsg").textContent="Arquivo inválido."; } }; rd.readAsText(f); };
 $("btnReset").onclick=()=>{ if(!$("btnReset").dataset.c){ $("btnReset").dataset.c=1; $("btnReset").textContent="Clique de novo para confirmar"; setTimeout(()=>{delete $("btnReset").dataset.c;$("btnReset").textContent="Restaurar valores da planilha";},3000); return; } const tab=S.tab; S=defaults(); S.tab=tab; save(); fullRender(); $("dMsg").textContent="Valores da planilha restaurados."; $("btnReset").textContent="Restaurar valores da planilha"; delete $("btnReset").dataset.c; };
 $("themeBtn").onclick=()=>{ const cur=document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"); const nx=cur==="dark"?"light":"dark"; document.documentElement.dataset.theme=nx; try{localStorage.setItem(KEY+"-theme",nx);}catch(e){} render(); };
 try{ const th=localStorage.getItem(KEY+"-theme"); if(th) document.documentElement.dataset.theme=th; }catch(e){}
@@ -2845,7 +2854,7 @@ document.addEventListener("click",async e=>{
   if(id==="btnPrint"){ DK.window.print().catch(()=>{ $("dMsg").textContent="Clique na janela e tente imprimir de novo."; }); }
 });
 $("btnFile").onclick=async()=>{
-  const nome="kuruma-backup-"+new Date().toISOString().slice(0,10)+".json", j=JSON.stringify(S,null,2);
+  const nome="kuruma-backup-"+new Date().toISOString().slice(0,10)+".json"; $("dMsg").textContent="Gerando backup com as fotos…"; const j=await textoBackup(true);
   if(DK&&fileOn){ try{ const pth="~/Downloads/"+nome; await DK.fs.writeFile(pth,j,"utf8"); DK.shell.showItemInFolder(pth).catch(()=>{}); $("dMsg").textContent="Backup salvo em Downloads › "+nome; return; }catch(err){} }
   if(DL){ try{ await DL.save({filename:nome,data:j}); $("dMsg").textContent="Backup baixado."; }catch(err){ $("dMsg").textContent= err&&err.code==="declined"?"Download cancelado.":"Não deu para baixar aqui — use o backup em texto."; } return; }
   try{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([j],{type:"application/json"})); a.download=nome; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); $("dMsg").textContent="Backup baixado: "+nome; }catch(err){ $("dMsg").textContent="Não deu para baixar aqui — use o backup em texto."; }
