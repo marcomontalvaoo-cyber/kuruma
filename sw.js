@@ -1,5 +1,5 @@
 /* Kuruma — funciona sem internet depois da primeira visita */
-const VERSAO = "kuruma-v1";
+const VERSAO = "kuruma-v2";
 const ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest", "./kuruma-nuvem.js", "./firebase-config.js",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./privacidade.html"];
 
