@@ -421,6 +421,8 @@ details.mini{margin-top:10px}details.mini>summary{cursor:pointer;font-size:13px;
 body.ajuda-mascote .tab > p.sub,
 body.ajuda-mascote .hint:not(#rTeste):not(#fCmpHint):not(.res):not(#syncAviso .hint),
 body.ajuda-mascote label.f > small:not([id]):not([data-tx]):not([data-fipe]){display:none}
+label.f > small.aliqHint,label.f > small.segHint,label.f > small.consHint{display:block!important}
+.locLinks a{white-space:nowrap}
 body.ajuda-mascote .tab > h1{cursor:help}
 #otto{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
 #ottoAv{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:0;padding:0;background:#fff;box-shadow:0 0 0 3px #d4211b,0 6px 18px rgba(0,0,0,.25);cursor:pointer;flex:none;transition:transform .15s}
@@ -944,7 +946,7 @@ body.ajuda-mascote .tab > h1{cursor:help}
         <label class="f">Seguro (por mês)<input class="num" data-p="custos.seguro" data-t="money"><small>Peça a cotação já declarando uso para app/entregas.</small></label>
         <label class="f">Reserva p/ manutenção (por mês)<input class="num" data-p="custos.manut" data-t="money"><small>Revisões, pneus, imprevistos do uso pessoal.</small></label>
       </div>
-      <div class="hint">O IPVA entra como a parcela do mês (em MT, até 8x; veja a aba <b>Carros</b>). Nos meses sem parcela de IPVA, sobra esse valor a mais.</div>
+      <div class="hint">O IPVA entra como a parcela do mês (o número de parcelas depende do estado; veja a aba <b>Carros</b>). Nos meses sem parcela de IPVA, sobra esse valor a mais.</div>
     </div>
     <div class="card">
       <h2>Orçamento do mês com o carro</h2>
@@ -992,7 +994,7 @@ body.ajuda-mascote .tab > h1{cursor:help}
   <div class="card" style="margin-top:16px">
     <h2>Comparação</h2>
     <div class="tbl-wrap"><table id="cmpCarros"></table></div>
-    <p class="small muted" style="margin-top:10px">IPVA = valor venal × alíquota. Confira o valor venal e a alíquota do ano no site da Sefaz-MT antes de fechar.</p>
+    <p class="small muted" style="margin-top:10px">IPVA = valor venal × alíquota. Confira o valor venal e a alíquota do ano no site da Sefaz do seu estado antes de fechar.</p>
   </div>
 </section>
 
@@ -1134,9 +1136,9 @@ body.ajuda-mascote .tab > h1{cursor:help}
 <!-- ============ COMBUSTÍVEL ============ -->
 <section class="tab" data-tab="comb">
   <h1>Combustível</h1>
-  <p class="sub">Preços médios em Cuiabá/MT pela pesquisa semanal da ANP, qual combustível compensa no carro escolhido e quanto você gasta para encher o tanque.</p>
+  <p class="sub">Preços médios em <span class="locCid">Cuiabá/MT</span> pela pesquisa semanal da ANP, qual combustível compensa no carro escolhido e quanto você gasta para encher o tanque.</p>
   <div class="card" style="margin-bottom:16px">
-    <div class="row" style="justify-content:space-between"><h2 style="margin:0">⛽ Preços médios em Cuiabá/MT (ANP)</h2>
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">⛽ Preços médios na sua cidade (ANP)</h2>
       <div class="row"><button class="btn pri sm" id="btnANP"><span class="spin">↻</span> Atualizar preços</button>
       <label class="btn sm">Importar planilha da ANP<input type="file" id="fileANP" accept=".xlsx" hidden></label></div></div>
     <div id="anpTabela" style="margin-top:12px"></div>
@@ -1201,7 +1203,7 @@ body.ajuda-mascote .tab > h1{cursor:help}
         <label class="f">Mais provável<input class="num" data-p="logan.provavel" data-t="money"></label>
       </div>
       <div data-fipebox="logan"></div>
-      <div class="hint">Na venda para loja/lojista o valor costuma ficar abaixo da FIPE, mas o pagamento é rápido (Pix na hora) e a loja cuida da transferência. Leve o DUT/ATPV-e e confira se não há multas ou IPVA atrasado no Detran-MT antes.</div>
+      <div class="hint">Na venda para loja/lojista o valor costuma ficar abaixo da FIPE, mas o pagamento é rápido (Pix na hora) e a loja cuida da transferência. Leve o DUT/ATPV-e e confira se não há multas ou IPVA atrasado no Detran do estado antes.</div>
       <div style="margin-top:14px">
         <div class="small muted" style="margin-bottom:6px">Valor do Logan usado nos cálculos (entrada, parcela e cenário realista)</div>
         <div class="seg" id="segLogan"><button data-v="desejado">Valor desejado</button><button data-v="provavel">Valor provável</button></div>
@@ -1330,7 +1332,7 @@ const CHECK = [
   "Fazer simulações em pelo menos 3 bancos e comparar pelo CET",
   "Cotar o seguro declarando uso para app/entregas"]},
  {g:"Escolhendo o carro",itens:[
-  "Consultar a placa: débitos, multas, IPVA e licenciamento no Detran-MT",
+  "Consultar a placa: débitos, multas, IPVA e licenciamento no Detran do estado",
   "Verificar se há recall pendente no site da montadora",
   "Fazer laudo cautelar (vistoria de procedência e estrutura)",
   "Conferir quilometragem, manual e histórico de revisões",
@@ -1644,7 +1646,7 @@ function renderCarros(){
       <label class="f">Consumo urbano etanol (km/l)<input class="num" data-p="carros.${i}.consEt" data-t="num"></label>
       <label class="f">Consumo urbano gasolina (km/l)<input class="num" data-p="carros.${i}.consGas" data-t="num"></label>
       <label class="f">Tanque (litros)<input class="num" data-p="carros.${i}.tanque" data-t="num"></label>
-      <label class="f">IPVA em quantas vezes<select data-p="carros.${i}.ipvaParc" data-t="int">${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">${n===1?"À vista":n+"x"}</option>`).join("")}</select><small>Máximo de 8x.</small></label>
+      <label class="f">IPVA em quantas vezes<select data-p="carros.${i}.ipvaParc" data-t="int">${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">${n===1?"À vista":n+"x"}</option>`).join("")}</select><small>Depende do estado.</small></label>
     </div>
     <h3 style="margin:14px 0 6px">Compra na concessionária</h3>
     <div class="fields">
@@ -1688,7 +1690,7 @@ document.addEventListener("change",e=>{ const ck=e.target.dataset&&e.target.data
 $("addConta").onclick=()=>{ S.contas.push({nome:"Nova conta",valor:0}); save(); fullRender(); };
 $("addManut").onclick=()=>{ S.logan.manut.push({feito:false,item:"Novo reparo",peca:0,mo:0}); save(); fullRender(); };
 $("addBanco").onclick=()=>{ S.bancos.push({nome:"Nova instituição",am:1.5,aa:19.56}); save(); fullRender(); };
-$("addCarro").onclick=()=>{ const id="c"+Date.now(); S.carros.push({id,nome:"Novo carro",tag:"",preco:80000,anunciado:80000,venal:80000,aliq:2,ipvaParc:8,banco:"BCO VOLKSWAGEN S.A",consEt:9,consGas:13,tanque:50,obs:""}); save(); fullRender(); };
+$("addCarro").onclick=()=>{ const id="c"+Date.now(); const nc={id,nome:"Novo carro",tag:"",preco:80000,anunciado:80000,venal:80000,aliq:2,ipvaParc:8,banco:"BCO VOLKSWAGEN S.A",consEt:9,consGas:13,tanque:50,obs:""}; try{ const p=window.zwAliq&&window.zwAliq(nc); if(p) nc.aliq=p.aliq; }catch(e){} S.carros.push(nc); save(); fullRender(); };
 $("selCarro").onchange=e=>{ S.sel=e.target.value; save(); render(); };
 document.addEventListener("click",e=>{ const ch=e.target.closest("[data-chip]"); if(!ch) return; if(S.sel!==ch.dataset.chip){ S.sel=ch.dataset.chip; save(); render(); } });
 
@@ -1743,7 +1745,7 @@ function render(src){
   precosDaANP();
   const R=calc(), c=R.c, C=R.C, t=S.tab;
   syncInputs(src);
-  try{ const auto=S.app.usarANP!==false && !!(S.anp&&S.anp.precos); document.querySelectorAll('[data-p="app.etanol"],[data-p="app.gasolina"]').forEach(el=>{ el.disabled=auto; el.title= auto? "Preenchido automaticamente com o preço médio da ANP" : ""; }); const n=$("precoFonte"); if(n) n.textContent= auto? `Preenchidos automaticamente com os preços médios da ANP em Cuiabá (semana ${dBR(S.anp.di)} a ${dBR(S.anp.df)}).` : "Digitados por você. Marque a opção da ANP acima para preencher automaticamente."; }catch(e){}
+  try{ const auto=S.app.usarANP!==false && !!(S.anp&&S.anp.precos); document.querySelectorAll('[data-p="app.etanol"],[data-p="app.gasolina"]').forEach(el=>{ el.disabled=auto; el.title= auto? "Preenchido automaticamente com o preço médio da ANP" : ""; }); const n=$("precoFonte"); if(n) n.textContent= auto? `Preenchidos automaticamente com os preços médios da ANP em ${(S.anp&&S.anp.cidade)||"sua cidade"} (semana ${dBR(S.anp.di)} a ${dBR(S.anp.df)}).` : "Digitados por você. Marque a opção da ANP acima para preencher automaticamente."; }catch(e){}
   // seletor do carro
   $("selCarro").innerHTML=S.carros.map(x=>`<option value="${x.id}"${x.id===S.sel?" selected":""}>${esc(x.nome)}${x.tag?" · "+esc(x.tag):""}</option>`).join("");
   const ratio=R.sal?C.parcela/R.sal:0, sit=situacao(ratio,R.sobra);
@@ -2047,7 +2049,7 @@ function rOleo(R){
 }
 function rComb(R){
   try{ anpUI(); }catch(e){}
-  const auto=S.app.usarANP!==false && S.anp && S.anp.precos, fonte= auto? `Média ANP em Cuiabá, semana ${dBR(S.anp.di)} a ${dBR(S.anp.df)}` : "Digitado por você";
+  const auto=S.app.usarANP!==false && S.anp && S.anp.precos, fonte= auto? `Média ANP em ${(S.anp.cidade||"sua cidade").replace(/ \(.*$/,"")}, semana ${dBR(S.anp.di)} a ${dBR(S.anp.df)}` : "Digitado por você";
   ["pEtanol","pGasolina"].forEach(id=>{ const el=$(id); if(el){ el.disabled=!!auto; el.title= auto? "Desmarque “Usar os preços médios da ANP” para digitar" : ""; } const f=$(id+"F"); if(f) f.textContent=fonte; });
   rCombDet(R);
 }
@@ -2380,7 +2382,7 @@ const GLOSS={
   "amortizar":"<b>Amortizar</b>: pagar a mais para abater a dívida antes do prazo. Você economiza os juros que viriam depois.",
   "Price":"<b>Tabela Price</b>: o jeito mais comum de financiar carro. Todas as parcelas têm o mesmo valor; no começo você paga mais juros, no fim mais dívida.",
   "a.m.":"<b>ao mês</b>: a taxa cobrada a cada mês. 1,5% a.m. dá cerca de 19,6% ao ano, porque os juros vão se somando.",
-  "IPVA":"<b>Imposto sobre a Propriedade de Veículos</b>: imposto anual do carro. Em Mato Grosso, dá para parcelar em até 8 vezes.",
+  "IPVA":"<b>Imposto sobre a Propriedade de Veículos</b>: imposto anual do carro. Cada estado tem a sua alíquota e o seu calendário, e muitos deixam parcelar.",
   "seminovo":"<b>Seminovo</b>: carro usado com poucos anos de uso, vendido por loja ou concessionária. Costuma ter taxa de juros um pouco maior que o 0 km.",
   "reserva de emergência":"<b>Reserva de emergência</b>: dinheiro guardado só para imprevistos (carro quebrou, mês fraco no app). Evita entrar no cheque especial.",
   "consórcio":"<b>Consórcio</b>: grupo em que todos pagam parcelas e, a cada mês, alguém é sorteado para receber a carta de crédito. Não tem juros, mas tem taxa de administração e você não sabe quando recebe.",
@@ -2462,7 +2464,7 @@ function montarNovos3(){
   { const f=$("pFrase"); if(f&&!$("meuCarro")) f.insertAdjacentHTML("afterend",`<div class="card meuCarro" id="meuCarro" hidden></div>`); }
   { const fin=document.querySelector('section.tab[data-tab="fin"]'); if(fin&&!$("icsCard")) fin.insertAdjacentHTML("beforeend",`<div class="card" id="icsCard" style="margin-top:16px"><h2>Lembretes na agenda</h2>
       <p class="small" style="margin:0 0 10px">Baixe um arquivo de agenda com todas as parcelas e o IPVA. Abra no celular ou no computador e ele entra no seu calendário, com aviso 2 dias antes.</p>
-      <div class="fields"><label class="f">1ª parcela do IPVA (mês)<input type="month" data-p="comprado.ipvaMes" data-t="text"><small>Confira no calendário da Sefaz-MT.</small></label></div>
+      <div class="fields"><label class="f">1ª parcela do IPVA (mês)<input type="month" data-p="comprado.ipvaMes" data-t="text"><small>Confira no calendário da Sefaz do seu estado.</small></label></div>
       <button class="btn sm pri" id="btnIcs" type="button" style="margin-top:8px">📅 Baixar para a agenda</button> <span class="small muted" id="icsMsg"></span></div>`); }
   { const d=$("chkSom"); if(d&&!$("btnTour")) d.closest("label").insertAdjacentHTML("afterend",`<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" id="btnTour" type="button">🐾 Rever o tour da Mika</button><button class="btn sm" id="btnDescomprei" type="button" hidden>↺ Desfazer “Já comprei”</button></div>`); }
 }
@@ -2529,7 +2531,7 @@ async function baixarAgenda(){ const R=calc(), c=R.c, dia=Math.min(Math.max(1,S.
   const add=(y,m,d,tit,desc,uid)=>{ const dt=`${y}${p2(m+1)}${p2(d)}`, nx=new Date(y,m,d+1), dt2=`${nx.getFullYear()}${p2(nx.getMonth()+1)}${p2(nx.getDate())}`;
     ev.push(["BEGIN:VEVENT",`UID:${uid}@kuruma`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${dt}`,`DTEND;VALUE=DATE:${dt2}`,`SUMMARY:${tit}`,`DESCRIPTION:${desc}`,"BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${tit}`,"TRIGGER:-P2D","END:VALARM","END:VEVENT"].join("\r\n")); };
   R.com.forEach(r=>{ if(S.fin.pagos[r.m]) return; const d=addM(S.fin.primeira,r.m-1); add(d.y,d.m,dia,`Parcela ${r.m}/${R.com.length} do ${c.nome} — ${fm(r.total)}`,`Kuruma: parcela ${r.m} do financiamento.`,`parc-${c.id}-${r.m}`); });
-  const iM=S.comprado.ipvaMes, nI=ipvaN(c); if(iM){ for(let k=0;k<nI;k++){ const d=addM(iM,k); add(d.y,d.m,10,`IPVA ${k+1}/${nI} — ${fm(ipvaAno(c)/nI)}`,"Kuruma: confira a data exata no calendário da Sefaz-MT.",`ipva-${c.id}-${iM}-${k}`); } }
+  const iM=S.comprado.ipvaMes, nI=ipvaN(c); if(iM){ for(let k=0;k<nI;k++){ const d=addM(iM,k); add(d.y,d.m,10,`IPVA ${k+1}/${nI} — ${fm(ipvaAno(c)/nI)}`,"Kuruma: confira a data exata no calendário da Sefaz do seu estado.",`ipva-${c.id}-${iM}-${k}`); } }
   const txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Kuruma//PT-BR","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n");
   const msg=await baixarArquivo("kuruma-agenda.ics",txt,"text/calendar"); const m=$("icsMsg"); if(m) m.textContent=msg+(iM?"":" (sem IPVA: informe o mês da 1ª parcela).");
   mikaR("festa","Agenda pronta!",`${ev.length} lembretes no arquivo. Abra ele no celular ou no computador para entrar no seu calendário. 📅`); }
@@ -2673,7 +2675,8 @@ function montarPerfil(r){
   const compra=r.compra||proxMes(new Date().toISOString().slice(0,7),2);
   const N=merge(base,{});
   N.perfil={nome:r.nome||"", generico:true, temUsado:!!r.temUsado, usadoNome:r.temUsado?(r.usadoNome||"Carro atual"):"", criadoEm:Date.now()};
-  N.tab="painel"; N.carros=carros; N.sel=carros[0].id;
+  N.tab="painel"; N.carros=carros; N.sel=carros[0].id; N.local={uf:r.uf||"", cidade:r.cidade||""};
+  N.carros.forEach(c=>{ try{ const pa=window.zwAliq&&window.zwAliq(c,N.local.uf); if(pa) c.aliq=pa.aliq; }catch(e){} });
   N.renda={salario:r.salario||0, salario2027:r.salario||0, usar2027:false, irmao:r.outraRenda||0, alelo:0};
   N.contas= r.gastos>0? [{nome:"Gastos fixos da casa (aluguel, luz, água, mercado…)",valor:r.gastos}] : [];
   N.entrada={processo:r.guardado||0, ferias:r.ferias||0, decimo:r.decimo||0, outros:0, despesas:0};
@@ -2684,31 +2687,33 @@ function montarPerfil(r){
   Object.assign(N,{poloV24:1,poloV25:1,poloV25b:1,anunciosV1:1,propostas:[],diario:[],checklist:{},reqApp:{},comprado:{ativo:false,em:"",ipvaMes:""},conq:{ganhas:{},vistas:{},comprados:{},equip:{cabeca:"",rosto:""},pelo:"laranja",olhos:"ambar",raposa1:1,migrado:1},editadoEm:Date.now()});
   S=N; try{ novosPadroes(); }catch(e){} save(); try{ renderNav(); }catch(e){} fullRender(); }
 /* ---- cadastro guiado ---- */
-const MODELOS=["VW Tera","VW Polo Track","VW T-Cross","Fiat Pulse","Fiat Argo","Fiat Mobi","Fiat Strada","Chevrolet Onix","Chevrolet Tracker","Hyundai HB20","Hyundai Creta","Renault Kwid","Toyota Yaris","Honda City","Nissan Kicks"];
+const MODELOS=["VW Tera","VW Polo Track","VW Polo","VW Virtus","VW T-Cross","VW Nivus","Fiat Mobi","Fiat Argo","Fiat Cronos","Fiat Pulse","Fiat Fastback","Fiat Strada","Chevrolet Onix","Chevrolet Onix Plus","Chevrolet Tracker","Chevrolet Spin","Hyundai HB20","Hyundai HB20S","Hyundai Creta","Renault Kwid","Renault Kardian","Renault Duster","Toyota Yaris","Toyota Yaris Cross","Toyota Corolla","Toyota Corolla Cross","Honda City","Honda HR-V","Honda WR-V","Nissan Kicks","Nissan Versa","Jeep Renegade","Jeep Compass","Peugeot 208","Peugeot 2008","Citroën C3","Citroën C3 Aircross","Citroën Basalt","Caoa Chery Tiggo 5X","Caoa Chery Tiggo 7","BYD Dolphin Mini","BYD Dolphin","GWM Haval H6","Ford Territory"];
+const MODELOS_CHIPS=["VW Tera","VW Polo Track","VW T-Cross","Fiat Argo","Fiat Pulse","Fiat Mobi","Chevrolet Onix","Chevrolet Tracker","Hyundai HB20","Hyundai Creta","Renault Kwid","Toyota Yaris","Honda City","Nissan Kicks","Jeep Renegade","Peugeot 208","Citroën C3"];
 function abrirCadastro(opc){ if($("perfilWiz")) return; const ano=new Date().getFullYear();
   const r={nome:(S.perfil&&S.perfil.nome)||"", carros:[{nome:"",preco:null,cond:"seminovo",ano},{nome:"",preco:null,cond:"seminovo",ano},{nome:"",preco:null,cond:"seminovo",ano}], temUsado:null, usadoNome:"", usadoValor:null,
-    guardado:null, decimo:null, ferias:null, salario:null, outraRenda:null, gastos:null, prazo:48, compra:proxMes(new Date().toISOString().slice(0,7),2)};
+    guardado:null, decimo:null, ferias:null, salario:null, outraRenda:null, gastos:null, prazo:48, compra:proxMes(new Date().toISOString().slice(0,7),2),
+    uf:(S.perfil&&S.perfil.generico&&S.local&&S.local.uf)||"", cidade:(S.perfil&&S.perfil.generico&&S.local&&S.local.cidade)||""};
   let passo=0; const P=6;
   const el=document.createElement("div"); el.id="perfilWiz"; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); document.body.appendChild(el);
   const din=v=>v==null?"":nf(v,2), num=x=>{ const v=parseBR(x); return v==null||!isFinite(v)?null:v; };
   const campo=(rot,id,val,ph,tipo)=>`<label class="pwF">${rot}<input id="${id}" class="${tipo==="money"?"num":""}" inputmode="${tipo==="money"?"decimal":"text"}" value="${esc(val??"")}" placeholder="${esc(ph||"")}"></label>`;
   function corpo(){ switch(passo){
-    case 0: return `<h2>Bem-vindo ao Kuruma! 🦊</h2><p>Eu sou a Mika. Em 6 passos rapidinhos eu monto o <b>seu</b> planejador de compra de carro.</p>${campo("Como você quer ser chamado?","pwNome",r.nome,"Seu nome ou apelido")}<p class="pwNota">🔒 Seus dados ficam só na sua conta, separados dos de qualquer outra pessoa.</p>`;
-    case 1: return `<h2>Quais carros você quer simular?</h2><p>Até 3. Toque num modelo para preencher, depois ajuste o nome e o preço.</p><div class="pwChips">${MODELOS.map(m=>`<button type="button" data-mod="${esc(m)}">${esc(m)}</button>`).join("")}</div>
-      ${r.carros.map((c,i)=>`<div class="pwCarro"><b>${i+1}º carro${i?" (opcional)":""}</b>${campo("Modelo e versão","pwCn"+i,c.nome,"Ex.: VW Polo Track 1.0 2024")}<div class="pwLinha">${campo("Preço (R$)","pwCp"+i,din(c.preco),"Ex.: 75.000","money")}<label class="pwF">Novo ou usado?<select id="pwCc${i}"><option value="seminovo"${c.cond==="seminovo"?" selected":""}>Seminovo</option><option value="novo"${c.cond==="novo"?" selected":""}>0 km</option></select></label>${campo("Ano","pwCa"+i,c.ano,"","text")}</div></div>`).join("")}<p class="pwNota">Não sabe o preço exato? Coloque um valor aproximado. Depois dá para buscar a Tabela FIPE e anúncios no app.</p>`;
+    case 0: return `<h2>Bem-vindo ao Kuruma! 🦊</h2><p>Eu sou a Mika. Em 6 passos rapidinhos eu monto o <b>seu</b> planejador de compra de carro.</p>${campo("Como você quer ser chamado?","pwNome",r.nome,"Seu nome ou apelido")}<div class="pwLinha"><label class="pwF">Seu estado<select id="pwUF">${window.zwUfOpts?window.zwUfOpts(r.uf):""}</select></label><label class="pwF">Sua cidade<input id="pwCid" list="dlPwCid" value="${esc(r.cidade)}" placeholder="Comece a digitar" autocomplete="off"><datalist id="dlPwCid"></datalist></label></div><p class="pwNota">📍 Com o estado e a cidade eu acerto o IPVA, o seguro, as lojas perto de você e o combustível.</p><p class="pwNota">🔒 Seus dados ficam só na sua conta, separados dos de qualquer outra pessoa.</p>`;
+    case 1: return `<h2>Quais carros você quer simular?</h2><p>Até 3. Toque num modelo para preencher, depois ajuste o nome e o preço.</p><div class="pwChips">${MODELOS_CHIPS.map(m=>`<button type="button" data-mod="${esc(m)}">${esc(m)}</button>`).join("")}</div><datalist id="dlModelos">${MODELOS.map(m=>`<option value="${esc(m)}">`).join("")}</datalist>
+      ${r.carros.map((c,i)=>`<div class="pwCarro"><b>${i+1}º carro${i?" (opcional)":""}</b>${campo("Modelo e versão","pwCn"+i,c.nome,"Ex.: VW Polo Track 1.0 2024").replace("<input ",'<input list="dlModelos" ')}<div class="pwLinha">${campo("Preço (R$)","pwCp"+i,din(c.preco),"Ex.: 75.000","money")}<label class="pwF">Novo ou usado?<select id="pwCc${i}"><option value="seminovo"${c.cond==="seminovo"?" selected":""}>Seminovo</option><option value="novo"${c.cond==="novo"?" selected":""}>0 km</option></select></label>${campo("Ano","pwCa"+i,c.ano,"","text")}</div></div>`).join("")}<p class="pwNota">Não achou o seu? Digite qualquer modelo. Não sabe o preço exato? Coloque um valor aproximado: depois dá para buscar na Tabela FIPE e ver anúncios perto de você.</p>`;
     case 2: return `<h2>Você tem um carro para vender ou dar na troca?</h2><div class="pwSimNao"><button type="button" data-usado="1" class="${r.temUsado===true?"on":""}">Sim, tenho</button><button type="button" data-usado="0" class="${r.temUsado===false?"on":""}">Não tenho</button></div>
       ${r.temUsado?`${campo("Qual carro?","pwUn",r.usadoNome,"Ex.: Gol 1.0 2012")}${campo("Quanto você espera receber por ele (R$)","pwUv",din(r.usadoValor),"Ex.: 25.000","money")}`:""}<p class="pwNota">Esse dinheiro entra na entrada do carro novo.</p>`;
     case 3: return `<h2>De onde vem a entrada?</h2><p>Preencha só o que tiver. Pode deixar em branco.</p>${campo("Dinheiro guardado (R$)","pwG",din(r.guardado),"0,00","money")}${campo("13º salário que vai usar (R$)","pwD",din(r.decimo),"0,00","money")}${campo("Dinheiro das férias que vai usar (R$)","pwF",din(r.ferias),"0,00","money")}<p class="pwTotal" id="pwTot"></p>`;
     case 4: return `<h2>Renda e contas da casa</h2>${campo("Seu salário líquido por mês (R$)","pwS",din(r.salario),"Ex.: 3.200","money")}${campo("Outra renda da casa por mês (R$)","pwO",din(r.outraRenda),"Ex.: cônjuge, familiar — 0 se não tiver","money")}${campo("Gastos fixos da casa por mês (R$)","pwGa",din(r.gastos),"Aluguel, luz, água, mercado…","money")}<p class="pwNota">Valores aproximados já servem. Você detalha as contas depois, na aba Renda e contas.</p>`;
     case 5: return `<h2>Quando e em quantas vezes?</h2><label class="pwF">Mês em que pretende comprar<input type="month" id="pwM" value="${esc(r.compra)}"></label><label class="pwF">Prazo do financiamento<select id="pwP">${[24,36,48,60].map(n=>`<option value="${n}"${r.prazo===n?" selected":""}>${n} meses</option>`).join("")}</select></label><p class="pwNota">Pronto! No próximo toque eu monto tudo e te mostro o resultado. 🚗</p>`; } }
   function ler(){ const v=id=>{ const x=$(id); return x?x.value:null; };
-    if(passo===0) r.nome=(v("pwNome")||"").trim().slice(0,40);
+    if(passo===0){ r.nome=(v("pwNome")||"").trim().slice(0,40); r.uf=v("pwUF")||""; r.cidade=(v("pwCid")||"").trim().slice(0,60); }
     if(passo===1) r.carros.forEach((c,i)=>{ c.nome=(v("pwCn"+i)||"").trim().slice(0,60); c.preco=num(v("pwCp"+i)); c.cond=v("pwCc"+i)||"seminovo"; c.ano=parseInt(v("pwCa"+i))||c.ano; });
     if(passo===2&&r.temUsado){ r.usadoNome=(v("pwUn")||"").trim().slice(0,50); r.usadoValor=num(v("pwUv")); }
     if(passo===3){ r.guardado=num(v("pwG")); r.decimo=num(v("pwD")); r.ferias=num(v("pwF")); }
     if(passo===4){ r.salario=num(v("pwS")); r.outraRenda=num(v("pwO")); r.gastos=num(v("pwGa")); }
     if(passo===5){ r.compra=v("pwM")||r.compra; r.prazo=parseInt(v("pwP"))||48; } }
-  function erro(){ if(passo===1&&!r.carros.some(c=>c.nome&&c.preco>0)) return "Coloque pelo menos um carro com o preço.";
+  function erro(){ if(passo===0&&!r.uf) return "Escolha o seu estado."; if(passo===1&&!r.carros.some(c=>c.nome&&c.preco>0)) return "Coloque pelo menos um carro com o preço.";
     if(passo===2&&r.temUsado==null) return "Escolha Sim ou Não."; if(passo===4&&!(r.salario>0)) return "Coloque seu salário (pode ser aproximado)."; return ""; }
   function desenha(){ el.innerHTML=`<div class="pwCaixa"><div class="pwTopo"><img alt="" src="${drawIcon(true)}" width="40" height="40"><div><b>KURUMA</b><span lang="ja">夢の車へ</span></div>
       <div class="pwPassos">${Array.from({length:P},(_,i)=>`<i class="${i<=passo?"on":""}"></i>`).join("")}</div></div>
@@ -2716,6 +2721,7 @@ function abrirCadastro(opc){ if($("perfilWiz")) return; const ano=new Date().get
       <div class="pwPe">${passo?`<button type="button" class="btn" id="pwVolta">← Voltar</button>`:(opc&&opc.cancelavel?`<button type="button" class="btn" id="pwCancela">Cancelar</button>`:"<span></span>")}<button type="button" class="btn pri" id="pwVai">${passo<P-1?"Próximo →":"Montar meu planejador ✨"}</button></div></div>`;
     const tot=()=>{ const t=$("pwTot"); if(t){ const s=(num($("pwG").value)||0)+(num($("pwD").value)||0)+(num($("pwF").value)||0)+(r.temUsado?(r.usadoValor||0):0); t.innerHTML=`Entrada prevista: <b>${fm0(s)}</b>${r.temUsado&&r.usadoValor?` <small>(inclui ${fm0(r.usadoValor)} do seu carro atual)</small>`:""}`; } };
     tot(); el.querySelectorAll("#pwG,#pwD,#pwF").forEach(x=>x.addEventListener("input",tot));
+    if(passo===0&&window.zwCidades){ window.zwCidades(r.uf,"dlPwCid"); const u=$("pwUF"); if(u) u.onchange=()=>{ $("pwCid").value=""; window.zwCidades(u.value,"dlPwCid"); }; }
     const f=el.querySelector(".pwCorpo input"); if(f) setTimeout(()=>{ try{ f.focus({preventScroll:true}); }catch(_){} },50); }
   el.addEventListener("click",e=>{
     const m=e.target.closest("[data-mod]"); if(m){ ler(); const c=r.carros.find(c=>!c.nome)||r.carros[r.carros.length-1]; c.nome=m.dataset.mod+" "; desenha(); return; }
@@ -2746,6 +2752,114 @@ if(!S.perfil) S.perfil={nome:"",generico:false,temUsado:true,usadoNome:"Logan"};
 /* esconder a aba do carro usado de quem não tem */
 { const orig=tabsOrdenadas; }
 }catch(e){ console.error("perfis",e); }
+
+/* ================= LOCALIZAÇÃO: estado e cidade (IPVA, seguro, lojas, combustível) ================= */
+try{
+const UFS=[["AC","Acre"],["AL","Alagoas"],["AP","Amapá"],["AM","Amazonas"],["BA","Bahia"],["CE","Ceará"],["DF","Distrito Federal"],["ES","Espírito Santo"],["GO","Goiás"],["MA","Maranhão"],["MT","Mato Grosso"],["MS","Mato Grosso do Sul"],["MG","Minas Gerais"],["PA","Pará"],["PB","Paraíba"],["PR","Paraná"],["PE","Pernambuco"],["PI","Piauí"],["RJ","Rio de Janeiro"],["RN","Rio Grande do Norte"],["RS","Rio Grande do Sul"],["RO","Rondônia"],["RR","Roraima"],["SC","Santa Catarina"],["SP","São Paulo"],["SE","Sergipe"],["TO","Tocantins"]];
+const CAPITAL={AC:"Rio Branco",AL:"Maceió",AP:"Macapá",AM:"Manaus",BA:"Salvador",CE:"Fortaleza",DF:"Brasília",ES:"Vitória",GO:"Goiânia",MA:"São Luís",MT:"Cuiabá",MS:"Campo Grande",MG:"Belo Horizonte",PA:"Belém",PB:"João Pessoa",PR:"Curitiba",PE:"Recife",PI:"Teresina",RJ:"Rio de Janeiro",RN:"Natal",RS:"Porto Alegre",RO:"Porto Velho",RR:"Boa Vista",SC:"Florianópolis",SP:"São Paulo",SE:"Aracaju",TO:"Palmas"};
+const nomeUF=uf=>(UFS.find(u=>u[0]===uf)||[])[1]||"";
+function LOC(){ if(!S.local) S.local= (S.perfil&&S.perfil.generico)? {uf:"",cidade:""} : {uf:"MT",cidade:"Cuiabá"}; const l=S.local; return {uf:l.uf||"", cidade:l.cidade||"", nome:nomeUF(l.uf), capital:CAPITAL[l.uf]||"", rot:l.cidade? l.cidade+"/"+l.uf : (l.uf||"")}; }
+window.zwLoc=LOC;
+/* quem já usava o app antes da localização (o dono) continua em Cuiabá/MT; perfis novos escolhem */
+if(!S.local) S.local= (S.perfil&&S.perfil.generico)? {uf:"",cidade:""} : {uf:"MT",cidade:"Cuiabá"};
+
+/* ---- IPVA 2026 por estado: automóvel de passeio flex/gasolina ----
+   Fontes: SBT News (15/01/2026), páginas das Sefaz (DF, MS, RS, PE) e valorfinal.com.br (lido em 04/09/2026).
+   Potência e cilindrada saem do nome do carro (ex.: "1.0", "TSI", "Turbo"); é estimativa, confira na Sefaz. */
+const cilindr=c=>{ const t=String(c.nome||"")+" "+((c.fipeSel&&c.fipeSel.modeloNome)||""); const m=t.match(/\b(\d)[.,](\d)\b/); return m? parseFloat(m[1]+"."+m[2]) : null; };
+const turbo=c=>/turbo|\btsi\b|tgdi|\bt200\b|\bt270\b|\bthp\b|ecoboost|\b1\.[0-6] ?t\b|\btb\b|200 ?tsi|250 ?tsi/i.test(String(c.nome||"")+" "+((c.fipeSel&&c.fipeSel.modeloNome)||""));
+const cvEst=c=>{ const l=cilindr(c), t=turbo(c); if(l==null) return 110; if(l<=1.0) return t?120:80; if(l<=1.6) return t?170:110; if(l<=2.0) return t?200:150; return 220; };
+const valor=c=>c.venal||c.fipe||c.preco||0;
+const IPVA={AC:{a:2},AL:{f:c=>cvEst(c)>160?3.25:cvEst(c)>80?3:2.75,r:"2,75% até 80 cv; 3% até 160 cv; 3,25% acima"},AM:{f:c=>(cilindr(c)||1.6)<=1.0?1.5:2,r:"1,5% até 1.000 cc; 2% acima"},AP:{a:3},BA:{a:2.5},
+  CE:{f:c=>cvEst(c)>180?3.5:cvEst(c)>100?3:2.5,r:"2,5% até 100 cv; 3% até 180 cv; 3,5% acima"},DF:{a:3},ES:{a:2},GO:{f:c=>cvEst(c)>100?3.45:3,r:"3% até 100 cv; 3,45% acima"},
+  MA:{f:c=>valor(c)>150000?3:2.5,r:"2,5% até R$ 150 mil; 3% acima"},MG:{a:4},MS:{f:c=>c.condicao==="0km"?5:3,r:"3% no usado; 5% no 0 km"},MT:{f:c=>(cilindr(c)||1.6)<=1.0?2:3,r:"2% até 1.000 cc; 3% acima"},
+  PA:{a:2.5},PB:{a:2.5},PE:{a:2.4},PI:{f:c=>valor(c)>150000?3:2.5,r:"2,5% até R$ 150 mil; 3% acima"},PR:{a:1.9},RJ:{a:4},RN:{a:3},RO:{a:3},RR:{a:3},RS:{a:3},SC:{a:2},
+  SE:{f:c=>valor(c)>120000?3:2.5,r:"2,5% até R$ 120 mil; 3% acima"},SP:{a:4},TO:{f:c=>cvEst(c)>100?3.5:2.5,r:"2,5% até 100 cv; 3,5% acima"}};
+function aliqPadrao(c,uf){ uf=uf||LOC().uf; const R=IPVA[uf]; if(!R) return null; return {aliq: R.f? R.f(c) : R.a, regra: R.r||"alíquota única para carro de passeio"}; }
+window.zwAliq=aliqPadrao;
+/* consumo estimado pelo motor (carro adicionado pela FIPE, sem dado do Inmetro) */
+function consEstimado(c){ const l=cilindr(c), t=turbo(c), suv=/tera|t-?cross|nivus|taos|pulse|fastback|tracker|creta|kicks|renegade|compass|2008|aircross|tiggo|haval|territory|hr-?v|wr-?v|corolla cross|yaris cross|kardian|duster|basalt|suv/i.test(c.nome||"");
+  let r= l==null? [8.8,12.5] : l<=1.0? (t?[9.0,12.9]:[9.6,13.8]) : l<=1.6? (t?[8.1,11.6]:[8.7,12.3]) : l<=2.0? [7.4,10.6] : [6.5,9.4];
+  if(suv) r=r.map(x=>x*0.94); return {et:Math.round(r[0]*10)/10, gas:Math.round(r[1]*10)/10, suv}; }
+window.zwConsEst=consEstimado;
+/* seguro: IPSA (TEx/Serasa Experian) de fev/2026 = 4,7% do valor do carro por ano, média do Brasil */
+const IPSA=4.7;
+
+/* ---- cidades do IBGE ---- */
+const CID={};
+async function cidadesDe(uf){ if(!uf) return []; if(CID[uf]) return CID[uf];
+  const r=await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`); if(!r.ok) throw new Error("IBGE "+r.status);
+  CID[uf]=(await r.json()).map(x=>x.nome); return CID[uf]; }
+function preencheCidades(uf,dl){ const d=$(dl); if(!d) return; d.innerHTML=""; cidadesDe(uf).then(l=>{ d.innerHTML=l.map(n=>`<option value="${esc(n)}">`).join(""); }).catch(()=>{}); }
+window.zwCidades=preencheCidades;
+const ufOpts=sel=>`<option value="">Escolha o estado</option>`+UFS.map(u=>`<option value="${u[0]}"${u[0]===sel?" selected":""}>${u[1]} (${u[0]})</option>`).join("");
+window.zwUfOpts=ufOpts;
+
+/* aplica a localização nova: IPVA dos carros pelo padrão do estado */
+function mudarLocal(uf,cidade){ const antes=LOC(); S.local={uf, cidade:(cidade||"").trim()};
+  const mud=[]; if(uf&&uf!==antes.uf){ S.carros.forEach(c=>{ const p=aliqPadrao(c,uf); if(p&&p.aliq!==c.aliq){ c.aliq=p.aliq; mud.push(c.nome.split(" ").slice(0,3).join(" ")+" "+nf(p.aliq,p.aliq%1?2:0)+"%"); } }); }
+  if(S.anp&&S.anp.cidade&&cidade&&norm(S.anp.cidade)!==norm(cidade)) S.anp.desatualizado=true;
+  save(); fullRender(); return mud; }
+window.zwMudarLocal=mudarLocal;
+
+/* ---- cartão "Onde você mora" (aba Dados) ---- */
+function montarLocalCard(){ const p=$("perfilCard"); if(!p||$("localCard")) return; const L=LOC();
+  p.insertAdjacentHTML("afterend",`<div class="card" id="localCard" style="margin-bottom:16px"><h2>📍 Onde você mora</h2>
+    <div class="fields"><label class="f">Estado<select id="locUF">${ufOpts(L.uf)}</select></label>
+    <label class="f">Cidade<input id="locCid" list="dlLocCid" value="${esc(L.cidade)}" placeholder="Comece a digitar" autocomplete="off"><datalist id="dlLocCid"></datalist></label></div>
+    <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center"><button type="button" class="btn sm pri" id="locSalvar">Salvar localização</button><span class="small muted" id="locMsg"></span></div>
+    <p class="small muted" style="margin:10px 0 0">Com o estado e a cidade, eu ajusto a alíquota do IPVA de cada carro, a estimativa de seguro, a busca de concessionárias e anúncios perto de você e os preços de combustível da ANP. A Tabela FIPE é a mesma no Brasil todo.</p></div>`);
+  preencheCidades(L.uf,"dlLocCid"); }
+document.addEventListener("change",e=>{ if(e.target.id==="locUF"){ const c=$("locCid"); if(c) c.value=""; preencheCidades(e.target.value,"dlLocCid"); } });
+document.addEventListener("click",e=>{
+  if(e.target.closest("#locSalvar")){ const uf=$("locUF").value, cid=$("locCid").value.trim(); if(!uf){ $("locMsg").textContent="Escolha o estado."; return; }
+    const mud=mudarLocal(uf,cid); const m=$("locMsg"); if(m) m.textContent="Salvo: "+(cid?cid+"/":"")+uf+"."+(mud.length?" IPVA ajustado: "+mud.join(", ")+".":""); return; }
+  if(e.target.closest("#locIr")){ try{ showTab("dados"); }catch(_){} setTimeout(()=>{ const c=$("localCard"); if(c) c.scrollIntoView({behavior:"smooth",block:"center"}); },200); }
+  const est=e.target.closest("[data-seg-est]"); if(est){ S.custos.seguro=+est.dataset.segEst; save(); fullRender(); }
+  const ap=e.target.closest("[data-aliq-pad]"); if(ap){ const c=S.carros[+ap.dataset.aliqPad]; const p=c&&aliqPadrao(c); if(p){ c.aliq=p.aliq; save(); fullRender(); } } });
+
+/* ---- adicionar carro escolhendo na Tabela FIPE ---- */
+function montarAddFipe(){ const a=$("addCarro"); if(!a||$("addCarroFipe")) return;
+  a.insertAdjacentHTML("afterend",` <button class="btn sm pri" id="addCarroFipe">+ Adicionar pela Tabela FIPE</button>`); }
+document.addEventListener("click",e=>{ if(!e.target.closest("#addCarroFipe")) return;
+  const id="c"+Date.now(), base={id,nome:"Novo carro (escolha na FIPE abaixo)",tag:"",preco:0,anunciado:0,venal:0,aliq:2,ipvaParc:8,banco:"",consEt:9,consGas:13,tanque:50,obs:"",condicao:"seminovo",ano:new Date().getFullYear(),loja:"",anuncios:[],usarMedia:false,_daFipe:true};
+  S.carros.push(base); S.sel=id; save(); fullRender(); const k="car:"+id;
+  setTimeout(()=>{ const box=document.querySelector(`[data-fipebox="${k}"]`); if(box) box.scrollIntoView({behavior:"smooth",block:"center"}); try{ PK[k]=PK[k]||{}; fipeAbrir(k); }catch(_){} },150); });
+/* chamado quando o valor da FIPE é escolhido para um carro criado pelo botão acima */
+window.zwDaFipe=function(o,sel,v){ const marca=String(sel.marcaNome||"").replace(/^VW - VolksWagen$/i,"VW").replace(/^GM - /i,"").replace(/ - .*$/,"");
+  const zero=/zero/i.test(sel.anoNome||""), ano= zero? new Date().getFullYear() : (parseInt(sel.anoNome)||new Date().getFullYear());
+  o.nome=(marca+" "+(sel.modeloNome||"")+" "+ano).replace(/\s+/g," ").trim(); o.preco=o.anunciado=o.venal=Math.round(v.valor); o.condicao= zero?"0km":"seminovo"; o.ano=ano;
+  const p=aliqPadrao(o); if(p) o.aliq=p.aliq; const ce=consEstimado(o); o.consEt=ce.et; o.consGas=ce.gas; o.consEst=true; if(ce.suv) o.tipo="suv"; delete o._daFipe; };
+
+/* ---- Painel: pedir a localização a quem ainda não informou ---- */
+function montarLocalAviso(){ const p=document.querySelector('section.tab[data-tab="painel"]'); if(!p||$("locAviso")) return; const h=p.querySelector(":scope > h1"); if(!h) return;
+  h.insertAdjacentHTML("afterend",`<div class="card" id="locAviso" hidden style="margin-bottom:14px;border-color:#f2b600"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>📍 Onde você mora?</b><div class="small muted">Com o seu estado e a sua cidade, o IPVA, o seguro, as lojas e o combustível ficam certos para você.</div></div><button type="button" class="btn sm pri" id="locIr">Informar</button></div></div>`); }
+
+/* ---- a cada desenho: textos da cidade, dicas do IPVA, seguro e links de busca ---- */
+const slug=t=>norm(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function linksDe(c){ const L=LOC(); const nome=String(c.nome||"").replace(/\b(19|20)\d\d\b/g,"").replace(/\(.*?\)/g,"").trim(); const marca=nome.split(" ")[0]||"";
+  const modelo=nome.split(" ").slice(0,3).join(" "), onde=L.cidade? L.cidade+" "+L.uf : (L.nome||"");
+  const a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  return `<div class="small locLinks" style="margin:8px 0 2px;line-height:1.9">🔎 Perto de você${onde?" ("+esc(L.rot||onde)+")":""}: `+[
+    a("https://www.google.com/maps/search/"+encodeURIComponent("concessionária "+marca+" "+onde),"concessionárias "+esc(marca)),
+    a("https://www.olx.com.br/autos-e-pecas/carros-vans-e-utilitarios"+(L.uf?"/estado-"+L.uf.toLowerCase():"")+"?q="+encodeURIComponent(modelo),"OLX"),
+    a("https://lista.mercadolivre.com.br/veiculos/"+slug(modelo)+(L.uf?"-"+slug(L.nome):""),"Mercado Livre"),
+    a("https://www.google.com/search?q="+encodeURIComponent(modelo+" seminovo "+onde+" webmotors"),"Webmotors")].join(" · ")+`</div>`; }
+function localRender(){ const L=LOC();
+  document.querySelectorAll(".locCid").forEach(x=>{ const t=(S.anp&&S.anp.cidade)||L.rot||"sua cidade"; if(x.textContent!==t) x.textContent=t; });
+  const av=$("locAviso"); if(av) av.hidden=!!L.uf;
+  S.carros.forEach((c,i)=>{ const inp=document.querySelector(`[data-p="carros.${i}.aliq"]`); if(inp){ const lab=inp.closest("label"); let h=lab.querySelector(".aliqHint"); if(!h){ h=document.createElement("small"); h.className="aliqHint"; lab.appendChild(h); }
+      const p=aliqPadrao(c); const t= !L.uf? "Informe seu estado (aba Dados) para eu sugerir a alíquota." : p? `Padrão em ${L.uf}: ${nf(p.aliq,p.aliq%1?2:0)}% (${p.regra}).`+(Math.abs(p.aliq-(c.aliq||0))>1e-9?` <button type="button" class="btn sm" data-aliq-pad="${i}" style="padding:2px 8px">Usar ${nf(p.aliq,p.aliq%1?2:0)}%</button>`:"") : "";
+      if(h.dataset.t!==t){ h.dataset.t=t; h.innerHTML=t; } }
+    const ce=document.querySelector(`[data-p="carros.${i}.consEt"]`); if(ce){ const lab=ce.closest("label"); let h=lab.querySelector(".consHint"); if(c.consEst&&!h){ h=document.createElement("small"); h.className="consHint"; h.innerHTML='Estimado pelo motor. Confira na <a href="https://www.gov.br/inmetro/pt-br/assuntos/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular" target="_blank" rel="noopener">tabela do Inmetro</a>.'; lab.appendChild(h); } else if(!c.consEst&&h) h.remove(); }
+    const an=document.querySelector(`[data-anres="${i}"]`); if(an){ let lk=an.nextElementSibling; const html=linksDe(c); if(!lk||!lk.classList.contains("locLinksBox")){ lk=document.createElement("div"); lk.className="locLinksBox"; an.after(lk); } if(lk.dataset.h!==html){ lk.dataset.h=html; lk.innerHTML=html; } } });
+  const sg=document.querySelector('[data-p="custos.seguro"]'); if(sg){ const lab=sg.closest("label"); let h=lab.querySelector(".segHint"); if(!h){ h=document.createElement("small"); h.className="segHint"; lab.appendChild(h); }
+    const c=S.carros.find(x=>x.id===S.sel)||S.carros[0]; const v=c?(c.fipe||c.preco||0):0, mes=Math.round(v*IPSA/100/12);
+    const t= v? `Estimativa: ~${fm0(mes)}/mês (${nf(IPSA,1)}% do valor do carro por ano, média do Brasil — IPSA, fev/2026). Varia muito com o CEP${L.uf?" — em "+esc(L.rot)+" pode ser diferente":""}, a idade e o perfil: faça a cotação. <button type="button" class="btn sm" data-seg-est="${mes}" style="padding:2px 8px">Usar estimativa</button>` : "";
+    if(h.dataset.t!==t){ h.dataset.t=t; h.innerHTML=t; } } }
+{ const nr=novosRender; novosRender=function(t,R){ nr(t,R); try{ localRender(); }catch(e){ console.warn("local",e); } };
+  const nf0=novosFull; novosFull=function(){ nf0(); try{ montarLocalCard(); montarAddFipe(); montarLocalAviso(); }catch(e){ console.warn("local",e); } }; }
+}catch(e){ console.error("localizacao",e); }
 
 montarNovos();
 try{ fullRender(); }catch(e){ console.warn("1º desenho adiado:",e&&e.message); }
@@ -2974,11 +3088,13 @@ async function fipePostOficial(ep,body){
   const out=await curlBaixar(FIPE_URL+ep,"fipe-"+ep+".json",`request = "POST"\ndata-binary = "@${bf}"\nheader = "Content-Type: application/json"\nheader = "Referer: https://veiculos.fipe.org.br/"\nheader = "Accept: application/json"\n`,30);
   const j=JSON.parse(await DK.fs.readFile(out,"utf8")); if(j&&!Array.isArray(j)&&(j.erro||j.codigo==="0")) throw new Error(j.erro||"FIPE recusou a consulta"); return j; }
 async function fipeGetPL(caminho){
+  if(!DK){ let r; try{ r=await fetch(FIPE_PL+caminho,{headers:{Accept:"application/json"}}); }catch(e){ throw new Error("sem conexão com a FIPE daqui (verifique a internet)"); }
+    if(r.status===429) throw new Error("muitas consultas seguidas; espere um minuto"); if(!r.ok) throw new Error("a FIPE respondeu "+r.status); const j=await r.json(); if(j&&j.error) throw new Error(j.error); return j; }
   const out=await curlBaixar(FIPE_PL+caminho,"fipe-pl.json",'header = "Accept: application/json"\n',30);
   const j=JSON.parse(await DK.fs.readFile(out,"utf8")); if(j&&j.error) throw new Error(j.error); return j; }
 async function fipeRef(){ if(fipeRefCod) return fipeRefCod; const r=await fipePostOficial("ConsultarTabelaDeReferencia",{}); if(!Array.isArray(r)||!r.length) throw new Error("sem mês de referência"); fipeRefCod=r[0].Codigo; fipeRefMes=String(r[0].Mes||"").trim(); return fipeRefCod; }
 async function fipeVia(oficial,pl){
-  if(fipeFonte!=="pl"){ try{ const r=await oficial(); fipeFonte="fipe"; return r; }catch(e){ console.warn("FIPE oficial falhou:",e.message); } }
+  if(fipeFonte!=="pl"&&DK){ try{ const r=await oficial(); fipeFonte="fipe"; return r; }catch(e){ console.warn("FIPE oficial falhou:",e.message); } }
   const r=await pl(); fipeFonte="pl"; return r; }
 const fipeMarcas=()=>fipeVia(async()=>{ const ref=await fipeRef(); return (await fipePostOficial("ConsultarMarcas",{codigoTabelaReferencia:ref,codigoTipoVeiculo:1})).map(x=>({cod:String(x.Value),nome:x.Label})); },
   async()=>(await fipeGetPL("/brands")).map(x=>({cod:String(x.code),nome:x.name})));
@@ -2992,7 +3108,7 @@ const fipeValor=(m,mo,a)=>fipeVia(async()=>{ const ref=await fipeRef(), [ano,com
   async()=>{ const r=await fipeGetPL(`/brands/${m}/models/${mo}/years/${a}`); const v=fipeNum(r.price); if(v==null) throw new Error("sem valor"); return {valor:v, ref:String(r.referenceMonth||"").trim(), codigo:r.codeFipe||"", modelo:r.model||"", fonte:"FIPE (via parallelum)"}; });
 
 /* Acha marca, modelo e ano pelo nome do carro */
-const FIPE_TIRA=new Set(["vw","volkswagen","fiat","renault","chevrolet","gm","de","o","a","e","sedan","hatch"]);
+const FIPE_TIRA=new Set(["vw","volkswagen","fiat","renault","chevrolet","gm","hyundai","toyota","honda","nissan","jeep","peugeot","citroen","caoa","chery","byd","gwm","ford","kia","mitsubishi","ram","de","o","a","e","sedan","hatch"]);
 function fipeTokens(s){ return norm(s).replace(/manual|\bmt\b|\bmec\b/g," mec ").replace(/automatico|\baut\b|\bat\b/g," aut ").split(/[^a-z0-9.]+/).filter(t=>t&&!FIPE_TIRA.has(t)&&!/^(19|20)\d\d$/.test(t)); }
 function fipeAchaMarca(nome,marcas){ const n=norm(nome);
   const regra= /\bvw\b|volks|tera|polo|gol\b|t-?cross|nivus|virtus/.test(n)? /volks/ : /fiat|pulse|argo|mobi|strada|cronos|fastback/.test(n)? /^fiat/ : /renault|logan|sandero|kwid|duster/.test(n)? /renault/ : /chev|onix|tracker|prisma|spin/.test(n)? /chev|gm/ : null;
@@ -3010,12 +3126,13 @@ function fipeAchaAno(ano,anos){ const a=String(ano||""); const cand=anos.filter(
 
 async function fipePodeUsar(k,manual){
   const P=PK[k];
-  if(!DK){ P.msg="A busca na FIPE funciona no app instalado no computador. Aqui, consulte em veiculos.fipe.org.br e digite o valor no campo."; return false; }
+  if(!DK) return true;
   if(perms["full-access"]!=="granted"){ if(manual){ try{ perms=await DK.permissions.request(["full-access","notifications","menu-bar"]); deskUI(); }catch(e){} }
     if(perms["full-access"]!=="granted"){ P.msg="Ative os recursos do app (aba Dados) para buscar na FIPE."; return false; } }
   return true; }
 function fipeGuardar(k,sel,v){ const A=fipeAlvo(k); if(!A) return; const o=A.obj;
-  o.fipeSel=sel; o.fipe=Math.round(v.valor*100)/100; o.fipeRef=v.ref; o.fipeCod=v.codigo; o.fipeEm=Date.now(); save(); render(); }
+  o.fipeSel=sel; o.fipe=Math.round(v.valor*100)/100; o.fipeRef=v.ref; o.fipeCod=v.codigo; o.fipeEm=Date.now();
+  if(o._daFipe&&window.zwDaFipe){ try{ window.zwDaFipe(o,sel,v); }catch(e){} save(); fullRender(); return; } save(); render(); }
 async function fipeAuto(k){
   const P=PK[k]=PK[k]||{}; if(P.ocupado) return; if(!(await fipePodeUsar(k,true))){ fipeBox(k); return; }
   const A=fipeAlvo(k); P.ocupado=true; P.aberto=true; P.msg="Procurando "+A.curto+" na FIPE…"; fipeBox(k);
@@ -3046,7 +3163,7 @@ async function fipeEscolheu(k,campo,val){ const P=PK[k]; if(!P) return; P.ocupad
   }catch(e){ P.msg="Erro na FIPE: "+e.message; }
   finally{ P.ocupado=false; fipeBox(k); } }
 async function atualizarFIPE(auto){
-  if(fipeRodando||!DK||perms["full-access"]!=="granted") return "";
+  if(fipeRodando||(DK&&perms["full-access"]!=="granted")) return "";
   const alvos=fipeAlvos().filter(k=>{ const A=fipeAlvo(k); return A&&A.obj.fipeSel; }); if(!alvos.length) return "";
   fipeRodando=true; fipeTentativa=Date.now(); fipeRefCod=null; const res=[], erros=[];
   const m=$("fipeMsg"); if(m) m.textContent="Atualizando a Tabela FIPE…";
@@ -3086,9 +3203,8 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-fipe-acao
   else if(a==="atual"){ (async()=>{ if(!(await fipePodeUsar(k,true))){ fipeBox(k); return; } const P=PK[k], s=fipeAlvo(k).obj.fipeSel; P.ocupado=true; P.msg="Atualizando…"; fipeBox(k);
     try{ fipeRefCod=null; const v=await fipeValor(s.marca,s.modelo,s.ano); fipeGuardar(k,s,v); P.msg="Atualizado."; }catch(err){ P.msg="Erro na FIPE: "+err.message; } finally{ P.ocupado=false; fipeBox(k); } })(); } });
 $("btnFipeTodos").onclick=async()=>{ const m=$("fipeMsg");
-  if(!DK){ m.textContent="Funciona no app instalado no computador."; return; }
-  if(perms["full-access"]!=="granted"){ try{ perms=await DK.permissions.request(["full-access","notifications","menu-bar"]); deskUI(); }catch(e){} }
-  if(perms["full-access"]!=="granted"){ m.textContent="Ative os recursos do app (aba Dados)."; return; }
+  if(DK&&perms["full-access"]!=="granted"){ try{ perms=await DK.permissions.request(["full-access","notifications","menu-bar"]); deskUI(); }catch(e){} }
+  if(DK&&perms["full-access"]!=="granted"){ m.textContent="Ative os recursos do app (aba Dados)."; return; }
   if(!fipeAlvos().some(k=>fipeAlvo(k).obj.fipeSel)){ m.textContent="Primeiro use “Buscar automático” em cada carro e no Logan."; return; }
   const b=$("btnFipeTodos"); b.disabled=true; try{ await atualizarFIPE(false); }finally{ b.disabled=false; } };
 document.addEventListener("change",e=>{ const el=e.target; if(el.dataset&&el.dataset.fipeSel&&el.value) fipeEscolheu(el.dataset.k,el.dataset.fipeSel,el.value); });
@@ -3098,7 +3214,7 @@ document.addEventListener("input",e=>{ const el=e.target; if(!el.dataset||el.dat
 /* ================= PREÇOS DE COMBUSTÍVEL (ANP) — CUIABÁ/MT ================= */
 const ANP_PAG="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas";
 const ANP_ANO=y=>`https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-municipios-${y}.xlsx`;
-const CIDADE="cuiaba", UF="mato grosso";
+const anpLoc=()=>{ const L=window.zwLoc? window.zwLoc() : {uf:"MT",cidade:"Cuiabá",nome:"Mato Grosso",capital:"Cuiabá"}; const uf=L.uf||"MT", cid=L.cidade||L.capital||"Cuiabá"; return {uf, nome:L.nome||"Mato Grosso", cidade:cid, capital:L.capital||cid}; };
 const PRODS=[["gasolina","Gasolina comum"],["aditivada","Gasolina aditivada"],["etanol","Etanol"],["dieselS10","Diesel S10"],["diesel","Diesel comum"],["gnv","GNV"]];
 function prodKey(p){ const n=norm(p); if(n.includes("etanol")) return "etanol"; if(n.includes("aditivada")) return "aditivada"; if(n.includes("gasolina")) return "gasolina"; if(n.includes("s10")) return "dieselS10"; if(n.includes("diesel")) return "diesel"; if(n.includes("gnv")) return "gnv"; if(n.includes("glp")) return "glp"; return null; }
 /* leitor de .xlsx próprio (zip + XML), sem depender de internet ou biblioteca externa */
@@ -3155,26 +3271,27 @@ async function lerPlanilhaANP(dados,nomeArq){
     const cM=col(c=>c.includes("munic")), cP=col(c=>c.includes("produto")), cE=col(c=>c.includes("estado")||c==="uf");
     const cMed=col(c=>c.includes("medio")&&c.includes("revenda")), cMin=col(c=>c.includes("minimo")&&c.includes("revenda")), cMax=col(c=>c.includes("maximo")&&c.includes("revenda"));
     const cN=col(c=>c.includes("postos")), cDi=col(c=>c.includes("data")&&c.includes("inicial")), cDf=col(c=>c.includes("data")&&c.includes("final"));
-    const achados=[];
-    for(const row of rows.slice(h+1)){
-      if(norm(row[cM]).trim()!==CIDADE) continue;
-      if(cE>=0){ const e=norm(row[cE]).trim(); if(e && e!=="mt" && !(e.includes(UF)&&!e.includes("sul"))) continue; }
+    const AL=anpLoc(), ufN=norm(AL.uf).trim(), nomeN=norm(AL.nome).trim(); let achados=[], cidUsada=AL.cidade;
+    const varre=cid=>{ const cn=norm(cid).trim(), out=[]; for(const row of rows.slice(h+1)){
+      if(norm(row[cM]).trim()!==cn) continue;
+      if(cE>=0){ const e=norm(row[cE]).trim(); if(e && e!==ufN && e!==nomeN) continue; }
       const k=prodKey(row[cP]); if(!k) continue;
-      achados.push({k, med:num(row[cMed]), min:cMin>=0?num(row[cMin]):null, max:cMax>=0?num(row[cMax]):null, n:cN>=0?num(row[cN]):null, di:dataISO(row[cDi]), df:dataISO(row[cDf])});
-    }
+      out.push({k, med:num(row[cMed]), min:cMin>=0?num(row[cMin]):null, max:cMax>=0?num(row[cMax]):null, n:cN>=0?num(row[cN]):null, di:dataISO(row[cDi]), df:dataISO(row[cDf])});
+    } return out; };
+    achados=varre(AL.cidade); if(!achados.length&&AL.capital&&norm(AL.capital)!==norm(AL.cidade)){ achados=varre(AL.capital); cidUsada=AL.capital; }
     if(!achados.length) continue;
     const ult=achados.map(a=>a.df||a.di).sort().pop();
     const sem=achados.filter(a=>(a.df||a.di)===ult && isFinite(a.med));
     const precos={}; sem.forEach(a=>{ precos[a.k]={med:a.med,min:a.min,max:a.max,n:a.n}; });
     let di=sem[0]&&sem[0].di, df=sem[0]&&sem[0].df;
     if(!di||!df){ const ds=String(nomeArq||"").match(/(\d{4})[_-](\d{2})[_-](\d{2})[_-](\d{4})[_-](\d{2})[_-](\d{2})/); if(ds){ di=`${ds[1]}-${ds[2]}-${ds[3]}`; df=`${ds[4]}-${ds[5]}-${ds[6]}`; } }
-    return {precos, di, df};
+    return {precos, di, df, cidade: cidUsada+"/"+AL.uf+(cidUsada!==AL.cidade?" (a ANP não pesquisa "+AL.cidade+")":"")};
   }
-  throw new Error("a planilha não trouxe preços de Cuiabá/MT");
+  { const AL=anpLoc(); throw new Error("a planilha não trouxe preços de "+AL.cidade+"/"+AL.uf+" nem da capital"); }
 }
 function aplicarANP(r,url){
   const antes=S.anp&&S.anp.precos||{};
-  S.anp={precos:r.precos, prev:(S.anp&&S.anp.df!==r.df)? antes : (S.anp&&S.anp.prev)||{}, di:r.di, df:r.df, url:url||null, atualizado:Date.now()};
+  S.anp={precos:r.precos, prev:(S.anp&&S.anp.df!==r.df)? antes : (S.anp&&S.anp.prev)||{}, di:r.di, df:r.df, url:url||null, atualizado:Date.now(), cidade:r.cidade||""};
   S.anpChecado=Date.now();
   if(S.app.usarANP!==false){ if(r.precos.etanol) S.app.etanol=Math.round(r.precos.etanol.med*100)/100; if(r.precos.gasolina) S.app.gasolina=Math.round(r.precos.gasolina.med*100)/100; }
   save(); render();
@@ -3203,9 +3320,9 @@ async function atualizarANP(auto){
     if(url && S.anp && S.anp.url===url){ S.anpChecado=Date.now(); save(); const t=`Combustíveis já estão atualizados: semana ${dBR(S.anp.di)} a ${dBR(S.anp.df)} (a ANP publica uma vez por semana). ✔`; msg.textContent=t; const tm=$("bcTopMsg"); if(tm&&!auto) tm.textContent="⛽ "+t; return t; }
     let r=null, fonte=url;
     let erroSem="";
-    if(url){ passo("2/3 Baixando a planilha da semana…"); try{ const f=await curlBaixar(url,"anp-semana.xlsx",null,60); passo("3/3 Lendo os preços de Cuiabá…"); r=await lerPlanilhaANP(await DK.fs.readFile(f), url); }catch(e){ r=null; erroSem=e.message; } }
+    if(url){ passo("2/3 Baixando a planilha da semana…"); try{ const f=await curlBaixar(url,"anp-semana.xlsx",null,60); passo("3/3 Lendo os preços da sua cidade…"); r=await lerPlanilhaANP(await DK.fs.readFile(f), url); }catch(e){ r=null; erroSem=e.message; } }
     if(!r){ passo("Tentando o arquivo anual da ANP (é maior, pode levar até 2 min)…"); fonte=ANP_ANO(new Date().getFullYear());
-      try{ const f=await curlBaixar(fonte,"anp-ano.xlsx",null,120); passo("Lendo os preços de Cuiabá…"); r=await lerPlanilhaANP(await DK.fs.readFile(f), fonte); }
+      try{ const f=await curlBaixar(fonte,"anp-ano.xlsx",null,120); passo("Lendo os preços da sua cidade…"); r=await lerPlanilhaANP(await DK.fs.readFile(f), fonte); }
       catch(e){ throw new Error([erroPag&&("página: "+erroPag), erroSem&&("planilha da semana: "+erroSem), "arquivo anual: "+e.message].filter(Boolean).join(" | ")); } }
     const t=aplicarANP(r,fonte); msg.textContent=t+" ✔"; const tm=$("bcTopMsg"); if(tm&&!auto) tm.textContent="⛽ "+t;
     if(auto && DK && perms.notifications==="granted") DK.notification.show({body:"Kuruma — "+t}).catch(()=>{});
@@ -3225,7 +3342,7 @@ function anpUI(){
     return `<tr><td>${nome}</td><td class="n"><b>${fm(p.med)}</b></td><td class="n">${p.min!=null&&isFinite(p.min)?fm(p.min)+" – "+fm(p.max):"—"}</td><td class="n">${v}</td><td class="n">${p.n!=null&&isFinite(p.n)?p.n:"—"}</td></tr>`; }).join("");
   const e=A.precos.etanol, g=A.precos.gasolina, rel= e&&g? e.med/g.med : null;
   box.innerHTML=`<div class="tbl-wrap"><table><thead><tr><th>Semana ${dBR(A.di)} a ${dBR(A.df)}</th><th class="n">Preço médio</th><th class="n">Mín – máx</th><th class="n">vs. semana anterior</th><th class="n">Postos</th></tr></thead><tbody>${linhas}</tbody></table></div>`+
-    (rel? `<p class="small" style="margin:8px 0 0">Etanol está a <b>${pc(rel,0)}</b> do preço da gasolina em Cuiabá.</p>`:"");
+    (rel? `<p class="small" style="margin:8px 0 0">Etanol está a <b>${pc(rel,0)}</b> do preço da gasolina em ${esc(((S.anp&&S.anp.cidade)||"sua cidade").replace(/ \(.*$/,""))}.</p>`:"");
 }
 $("btnANP").onclick=()=>atualizarANP(false);
 $("fileANP").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const msg=$("anpMsg"); msg.textContent="Lendo a planilha…";
@@ -3242,7 +3359,7 @@ function topUI(){
   if(A&&A.precos){
     [["etanol","Etanol"],["gasolina","Gasolina"],["aditivada","Aditivada"],["dieselS10","Diesel S10"],["diesel","Diesel"],["gnv","GNV"]].forEach(([k,n])=>{ const p=A.precos[k]; if(!p) return; const pv=A.prev&&A.prev[k]; it2.push(`${n} <b>${fm(p.med)}</b>${vr(pv?p.med-pv.med:null,v=>fm(v).replace("R$ ","R$"))}`); });
   } else { it2.push(`Etanol <b>${fm(S.app.etanol)}</b>`,`Gasolina <b>${fm(S.app.gasolina)}</b>`); }
-  const fixo=`<span class="grp">⛽ ${A&&A.precos?"Cuiabá ("+dBR(A.df)+")":"Preços digitados"}: ${it2.join(' <i>•</i> ')}</span>`;
+  const fixo=`<span class="grp">⛽ ${A&&A.precos?((A.cidade||"ANP").replace(/\/.*$/,"").replace(/ \(.*$/,""))+" ("+dBR(A.df)+")":"Preços digitados"}: ${it2.join(' <i>•</i> ')}</span>`;
   const t2=$("tbTrilha2"); if(t2.dataset.h!==fixo){ t2.dataset.h=fixo; t2.innerHTML=fixo; }
   const auto=DK&&perms["full-access"]==="granted"&&S.bcAuto!==false;
   $("btnBCTop").title= auto? "Atualiza sozinho todo dia às 00h00. Clique para buscar agora as taxas do BC e os preços da ANP." : "Atualizar as taxas do Banco Central e os preços de combustível";
@@ -3690,8 +3807,8 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
     "carro.preco":"Preço que você fechou ou espera fechar na loja. É dele que sai o valor financiado.",
     "carros.*.anunciado":"Preço do anúncio. Serve para calcular o desconto que você conseguiu.",
     "carro.anunciado":"Preço do anúncio. Serve para calcular o desconto que você conseguiu.",
-    "carros.*.venal":"Valor venal da Sefaz-MT, a base do IPVA. Dá para consultar no site da Sefaz pelo modelo e ano.",
-    "carros.*.aliq":"Alíquota do IPVA em MT para esse carro, em %. O IPVA do ano é o valor venal vezes a alíquota.",
+    "carros.*.venal":"Valor venal, a base do IPVA. Na maioria dos estados é o valor da Tabela FIPE; confira no site da Sefaz do seu estado.",
+    "carros.*.aliq":"Alíquota do IPVA no seu estado para esse carro, em %. O IPVA do ano é o valor venal vezes a alíquota.",
     "carros.*.consEt":"Consumo na cidade com etanol, em km por litro. Entra no custo de combustível e na renda extra.",
     "carros.*.consGas":"Consumo na cidade com gasolina, em km por litro.",
     "carros.*.tanque":"Capacidade do tanque em litros. Serve para calcular a autonomia e quanto custa encher.",
@@ -3772,7 +3889,7 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
     "app.desgaste":"Custo de desgaste por km: pneus, freios, suspensão e a desvalorização extra do carro.",
     "app.outros":"Outros custos fixos do trabalho por mês, como celular, internet e lavagem.",
     "app.comb":"Combustível usado nas contas: etanol, gasolina ou o que sair mais barato por km.",
-    "app.usarANP":"Ligado, os preços de etanol e gasolina das contas vêm sozinhos da pesquisa da ANP em Cuiabá.",
+    "app.usarANP":"Ligado, os preços de etanol e gasolina das contas vêm sozinhos da pesquisa da ANP na sua cidade.",
     "app.etanol":"Preço do litro do etanol usado nas contas. Com a ANP ligada, é preenchido sozinho.",
     "app.gasolina":"Preço do litro da gasolina usado nas contas. Com a ANP ligada, é preenchido sozinho.",
     "ferias.inicio":"Primeiro dia das férias.",
@@ -3824,7 +3941,7 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
     "rotina":"Como vai ser sua rotina no aplicativo.",
     "resultado do mes":"Ganho, combustível, desgaste e o lucro que sobra no mês com o app.",
     "troca de oleo do motor":"De quantos em quantos km trocar o óleo do carro escolhido, quando será a próxima e quanto custa.",
-    "precos medios em cuiaba/mt (anp)":"Preços médios da última pesquisa semanal da ANP em Cuiabá.",
+    "precos medios na sua cidade (anp)":"Preços médios da última pesquisa semanal da ANP na sua cidade (ou na capital do estado, quando a ANP não pesquisa a sua).",
     "precos usados nos calculos":"Os preços de combustível que entram nas contas do app.",
     "etanol ou gasolina?":"Qual combustível sai mais barato por km em cada carro.",
     "tanque e autonomia":"Quantos km cada carro roda com um tanque e quanto custa encher.",
@@ -3850,7 +3967,7 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
    kpi:{"entrada":"Quanto você vai dar de entrada e quanto isso representa do preço.","parcela":"A parcela do carro escolhido, com a taxa usada e quanto pesa no salário.","quita em":"Em quantos meses você quita, já contando o extra de Quitar antes.","sobra no mes":"O que sobra no mês só com os salários, e com a renda extra do app."},
    botao:{addConta:"Inclui mais uma conta fixa da casa.",addCarro:"Inclui mais um carro na comparação.",btnFipeTodos:"Atualiza o valor FIPE de todos os carros e do Logan de uma vez.",
     addManut:"Inclui mais um reparo do Logan.",btnBC:"Busca agora as taxas no site do Banco Central.",btnBCPaste:"Importa as taxas a partir do texto colado.",addBanco:"Inclui uma instituição à mão.",
-    btnANP:"Busca agora os preços da ANP em Cuiabá.",btnFile:"Baixa um arquivo com todos os seus dados.",btnExport:"Gera o backup em texto.",btnCopy:"Copia o backup para colar onde quiser.",
+    btnANP:"Busca agora os preços da ANP na sua cidade.",btnFile:"Baixa um arquivo com todos os seus dados.",btnExport:"Gera o backup em texto.",btnCopy:"Copia o backup para colar onde quiser.",
     btnImport:"Restaura os dados a partir do texto colado.",btnReset:"Volta todos os valores aos da planilha original.",btnBCTop:"Atualiza taxas do BC, preços da ANP e FIPE agora."},
    fipe:{auto:"Procura sozinho este carro na Tabela FIPE pelo nome e pelo ano.",abrir:"Escolha marca, modelo e ano na FIPE, se a busca automática errar.",atual:"Busca de novo o valor FIPE deste carro."},
    seg:{segLogan:"Escolhe qual valor do Logan entra nas contas: o desejado ou o provável.",segModo:"Amortizar abate o saldo com um valor extra; antecipar paga as últimas parcelas com desconto.",segCen:"Escolhe qual cenário mostrar no celular."}
