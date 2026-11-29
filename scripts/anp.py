@@ -39,9 +39,22 @@ def data(v):
     return f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else None
 
 def baixar(url, tempo=90):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=tempo) as r:
-        return r.read()
+    """Tenta algumas vezes; o gov.br às vezes derruba a conexão. Se falhar, tenta com o curl (HTTP/1.1)."""
+    import subprocess, time
+    erro = None
+    for tentativa in range(3):
+        try:
+            req = urllib.request.Request(url, headers={**UA, "Accept": "*/*", "Accept-Language": "pt-BR,pt;q=0.9"})
+            with urllib.request.urlopen(req, timeout=tempo) as r:
+                return r.read()
+        except Exception as e:
+            erro = e; print(f"tentativa {tentativa+1} falhou: {e}"); time.sleep(5 * (tentativa + 1))
+    for extra in (["--http1.1"], ["--http1.1", "-4"], ["--http2"]):
+        r = subprocess.run(["curl", "-sSL", "--fail", "--retry", "3", "--retry-all-errors", "--max-time", str(tempo), "-A", UA["User-Agent"],
+                            "-H", "Accept-Language: pt-BR,pt;q=0.9", *extra, url], capture_output=True)
+        if r.returncode == 0 and r.stdout: return r.stdout
+        print("curl", extra, "falhou:", r.stderr.decode(errors="ignore").strip()[:200])
+    raise SystemExit(f"não consegui baixar {url}: {erro}")
 
 def link_planilha():
     html = baixar(PAG).decode("utf-8", "ignore")
