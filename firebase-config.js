@@ -1,18 +1,17 @@
 /* ==============================================================
-   CONFIGURAÇÃO DO FIREBASE — preencha seguindo o passo 3 do LEIA-ME
-   Cole aqui os valores que o Firebase mostra em
-   Configurações do projeto › Seus apps › App da Web (firebaseConfig).
+   CONFIGURAÇÃO DO FIREBASE (projeto kuruma-216b0)
    Esses valores não são senha: podem ficar públicos no site.
+   A segurança dos dados vem das regras do Firestore e do login.
    ============================================================== */
 window.KURUMA_FIREBASE = {
-  apiKey: "COLE_AQUI_A_apiKey",
-  authDomain: "COLE_AQUI.firebaseapp.com",
-  projectId: "COLE_AQUI_O_projectId",
-  storageBucket: "COLE_AQUI.appspot.com",
-  messagingSenderId: "COLE_AQUI",
-  appId: "COLE_AQUI_O_appId",
+  apiKey: "AIzaSyAu7yiuTb5w44-XkBdZ-PdWCuvPpEF8BR0",
+  authDomain: "kuruma-216b0.firebaseapp.com",
+  projectId: "kuruma-216b0",
+  storageBucket: "kuruma-216b0.firebasestorage.app",
+  messagingSenderId: "726683792697",
+  appId: "1:726683792697:web:70124f81c404d74d88a4e8",
 
-  /* Seu e-mail de login. A conta com este e-mail é a "dona" do app:
-     ela nunca vê o cadastro inicial (você importa seu backup). */
-  donoEmail: "seu-email@gmail.com"
+  /* E-mail de login do dono do app: essa conta nunca vê o cadastro
+     inicial (os dados dela vêm do backup importado). */
+  donoEmail: "marcomontalvaoo@gmail.com"
 };
