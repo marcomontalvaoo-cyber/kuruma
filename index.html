@@ -811,6 +811,32 @@ body.ajuda-mascote .tab > h1{cursor:help}
 #bv .bvOpc label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#bv .bvSol,#bv .vt,#bv .conteudo,#bv .bvBtn:hover .roda{animation:none}}
 </style>
+<style id="estiloJp">
+/* ===== toques japoneses (mantendo preto, vermelho do sol e branco) ===== */
+:root{--jp-red:#d4211b;--jp-ink:#111;--jp-serif:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP","Noto Sans CJK JP","MS Mincho",serif}
+body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2256%22%20height%3D%2228%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%2828%2C27%2C25%2C0.045%29%22%20stroke-width%3D%221%22%3E%3Cg%20transform%3D%22translate%2828%200%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%280%2014%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2856%2014%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2828%2028%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-size:56px 28px;background-attachment:fixed}
+:root[data-theme="dark"] body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2256%22%20height%3D%2228%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%28239%2C238%2C233%2C0.04%29%22%20stroke-width%3D%221%22%3E%3Cg%20transform%3D%22translate%2828%200%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%280%2014%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2856%2014%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2828%2028%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])) body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2256%22%20height%3D%2228%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%28239%2C238%2C233%2C0.04%29%22%20stroke-width%3D%221%22%3E%3Cg%20transform%3D%22translate%2828%200%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%280%2014%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2856%2014%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2828%2028%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}}
+/* título de cada aba com um selo (hanko) em kanji */
+section.tab > h1[data-jp]{display:flex;align-items:center;gap:14px;letter-spacing:.01em}
+section.tab > h1[data-jp]::before{content:attr(data-jp);flex:none;font:700 14px/1 var(--jp-serif);color:#fff;background:var(--jp-red);writing-mode:vertical-rl;text-orientation:upright;letter-spacing:3px;padding:7px 5px 4px;border-radius:5px;box-shadow:inset 0 0 0 2px var(--jp-red),inset 0 0 0 3px rgba(255,255,255,.7);transform:rotate(-4deg)}
+section.tab > h1[data-jp] + .sub{position:relative;padding-top:10px}
+section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top:0;width:180px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--jp-red) 0 28%,transparent 28% 32%,var(--border) 32% 100%)}
+/* títulos dos quadros com o sol */
+.card h2::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--jp-red);margin:0 8px 0 1px;vertical-align:.08em;box-shadow:0 0 0 2px rgba(212,33,27,.15)}
+/* números do Painel com a faixa vermelha */
+.card.kpi{border-top:3px solid var(--jp-red)}
+/* menu: item aberto marcado como uma cortina noren */
+#nav button.on{box-shadow:inset 3px 0 0 var(--jp-red)}
+.side-foot{position:relative;padding-top:22px}
+.side-foot::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2256%22%20height%3D%2228%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%28212%2C33%2C27%2C0.35%29%22%20stroke-width%3D%221%22%3E%3Cg%20transform%3D%22translate%2828%200%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%280%2014%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2856%2014%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2828%2028%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-size:28px 14px;opacity:.55;border-radius:3px}
+/* rodapé com assinatura */
+.jpRodape{display:flex;align-items:center;justify-content:center;gap:10px;margin:34px 0 8px;color:var(--text-3);font:600 13px/1 var(--jp-serif);letter-spacing:.35em}
+.jpRodape i{width:44px;height:1px;background:var(--border)}
+.jpRodape b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--jp-red);color:#fff;font:700 14px/1 var(--jp-serif);letter-spacing:0}
+@media (max-width:820px){section.tab > h1[data-jp]::before{font-size:12.5px;padding:6px 4px 3px} section.tab > h1[data-jp]{gap:11px}}
+@media print{body{background-image:none} section.tab > h1[data-jp]::before,.card h2::before,.jpRodape{display:none}}
+</style>
 </head>
 <body>
 <div id="otto" aria-live="polite">
@@ -2901,6 +2927,16 @@ function localRender(){ const L=LOC();
   const nf0=novosFull; novosFull=function(){ nf0(); try{ montarLocalCard(); montarAddFipe(); montarLocalAviso(); }catch(e){ console.warn("local",e); } }; }
 }catch(e){ console.error("localizacao",e); }
 
+
+/* ---- selos em kanji nos títulos das abas + assinatura no rodapé ---- */
+try{
+const JP={painel:"総覧",renda:"収支",entrada:"頭金",carros:"車",ficha:"詳細",comparar:"比較",fin:"融資",prop:"提案",neg:"交渉",cen:"想定",app:"副業",comb:"燃料",ferias:"休暇",logan:"愛車",taxas:"金利",check:"確認",conq:"実績",dados:"記録"};
+function jpSelos(){ document.querySelectorAll("section.tab").forEach(sec=>{ const h=sec.querySelector(":scope > h1"), k=JP[sec.dataset.tab]; if(h&&k&&h.dataset.jp!==k) h.dataset.jp=k; });
+  const m=document.querySelector("main"); if(m&&!document.querySelector(".jpRodape")) m.insertAdjacentHTML("beforeend",`<div class="jpRodape" aria-hidden="true"><i></i><b>車</b>夢の車へ<i></i></div>`); }
+{ const nf0=novosFull; novosFull=function(){ nf0(); try{ jpSelos(); }catch(e){} }; }
+jpSelos();
+}catch(e){ console.warn("jp",e); }
+
 montarNovos();
 try{ fullRender(); }catch(e){ console.warn("1º desenho adiado:",e&&e.message); }
 fontesIcone().then(()=>{ const u=drawIcon(); $("brandIco").src=u; $("mIco").src=drawIcon(true); });
@@ -3076,16 +3112,15 @@ async function atualizarBC(auto){
     let t=extrairTaxas(await baixar(urlBC(true)));
     if(!t) t=extrairTaxas(await baixar(urlBC(false)));
     if(!t) throw new Error("a resposta não trouxe taxas de veículos para pessoa física");
-    const txt=aplicarTaxas(t);
+    const txt=aplicarTaxas(t); S.bcViaNav=!(DK&&perms["full-access"]==="granted"); save();
     try{ const sg=await baixar(URL_SGS); if(Array.isArray(sg)&&sg.length){ const aa=num(sg[sg.length-1].valor); S.bcMedia={aa, am:(Math.pow(1+aa/100,1/12)-1)*100, ref:sg[sg.length-1].data}; save(); } }catch(e){}
     if(msg) msg.textContent= bcMudou? txt : `Conferido em ${new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}: o Banco Central ainda não publicou taxas novas (período ${S.periodoBC}).`;
     if(auto && bcMudou && DK && perms.notifications==="granted") DK.notification.show({body:"Kuruma: "+txt}).catch(()=>{});
     bcUI();
   }catch(e){
-    if(msg) msg.textContent= (DK&&perms["full-access"]==="granted") ? "Não consegui atualizar: "+e.message : "";
-    if(!(DK&&perms["full-access"]==="granted")){ const m=$("bcManual"); if(m) m.hidden=false; if(msg&&!auto) msg.textContent="Use a atualização pelo navegador abaixo — ou instale o app."; }
-    if(!(DK&&perms["full-access"]==="granted") && !auto && S.tab!=="taxas") showTab("taxas");
-  }finally{ bcRodando=false; if(btn) btn.disabled=false; $("btnBCTop").disabled=false; $("bcTopMsg").textContent= msg? msg.textContent : ""; if(!(DK&&perms["full-access"]==="granted")) $("bcTopMsg").textContent= DK? "Ative os recursos do app (aba Dados) para atualizar com um clique." : "No navegador: siga o passo a passo da aba Taxas do BC."; topUI(); }
+    if(msg) msg.textContent="Não consegui falar com o Banco Central agora: "+e.message+(DK?"":" — dá para usar o passo a passo abaixo.");
+    if(!DK){ const m=$("bcManual"); if(m) m.hidden=false; }
+  }finally{ bcRodando=false; if(btn) btn.disabled=false; $("btnBCTop").disabled=false; $("bcTopMsg").textContent= msg? msg.textContent : ""; if(DK&&perms["full-access"]!=="granted") $("bcTopMsg").textContent="Ative os recursos do app (aba Dados) para atualizar com um clique."; topUI(); }
 }
 function bcUI(){
   const st=$("bcStatus"); if(!st) return;
@@ -3093,10 +3128,10 @@ function bcUI(){
   const c=carroSel(), b=S.bancos.find(x=>x.nome===c.banco);
   st.innerHTML=split("Período das taxas",esc(S.periodoBC))+split("Última atualização",quando)+(b?split(esc(c.banco),`<b>${nf(b.am)}% a.m.</b> · ${nf(b.aa)}% a.a.`):"")+(S.bcModalidade?split("Modalidade",esc(S.bcModalidade)):"");
   const app=DK&&perms["full-access"]==="granted";
-  $("bcManual").hidden= app;
+  $("bcManual").hidden= app || !!(S.bcViaNav&&S.bcAtualizado&&Date.now()-S.bcAtualizado<10*864e5);
   $("bcLink").href=urlBC(true);
   const auto=$("bcAutoInfo"); if(auto) auto.textContent= app&&S.bcAuto!==false? "Próxima atualização: "+new Date(meiaNoite()+864e5).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}) : "";
-  if(!app && !$("bcMsg").textContent) $("bcMsg").textContent= DK? "Ative os recursos do app para atualizar com um clique." : "No navegador, use o passo a passo abaixo.";
+  if(!app && !$("bcMsg").textContent) $("bcMsg").textContent= DK? "Ative os recursos do app para atualizar com um clique." : "Use “Atualizar dados” no topo para buscar as taxas no Banco Central.";
   if(S.bcMedia){ const m=S.bcMedia; const dif=b? b.am-m.am:null;
     $("bcMedia").innerHTML=split("Média PF — aquisição de veículos",`<b>${nf(m.am)}% a.m.</b> · ${nf(m.aa)}% a.a.`)+split("Mês de referência",esc(m.ref))+(b?split(`${esc(c.banco)} vs. média`,`<span style="color:${dif>0?"var(--bad)":"var(--good)"}">${dif>0?"+":""}${nf(dif)} p.p.</span>`):"")+`<p class="small muted" style="margin:8px 0 0">Série 20749 do SGS/Banco Central (taxa anual convertida para mensal).</p>`; }
 }
@@ -3105,9 +3140,14 @@ $("btnBC").onclick=()=>atualizarBC(false);
 let avManual=false;
 new MutationObserver(()=>{ const t=$("bcTopMsg").textContent.trim(); $("avisoTop").hidden=!(avManual&&t); }).observe($("bcTopMsg"),{childList:true,characterData:true,subtree:true});
 $("avisoFechar").onclick=()=>{ avManual=false; $("avisoTop").hidden=true; };
+setTimeout(()=>{ try{ if(DK) return; if(Date.now()-(S.atualizadoTudo||0)<12*36e5) return; S.atualizadoTudo=Date.now(); save();
+  Promise.allSettled([atualizarBC(true), atualizarANP(true), atualizarFIPE(true)]).then(()=>{ try{ render(); }catch(_){} }); }catch(_){} },5000);
 $("btnBCTop").onclick=async()=>{
   const b=$("btnBCTop"); b.disabled=true; avManual=true;
-  try{ await atualizarBC(false); const t1=$("bcMsg").textContent; const t2=await atualizarANP(false); const t3=await atualizarFIPE(false).catch(()=>"");
+  $("bcTopMsg").textContent="Atualizando Banco Central, ANP e FIPE ao mesmo tempo…";
+  try{ const [r1,r2,r3]=await Promise.allSettled([atualizarBC(false).then(()=>$("bcMsg").textContent), atualizarANP(false), atualizarFIPE(false)]);
+    const v=r=>r.status==="fulfilled"? (r.value||"") : "erro: "+((r.reason&&r.reason.message)||r.reason);
+    const t1=v(r1), t2=v(r2), t3=v(r3); S.atualizadoTudo=Date.now(); save();
     const fim=[t1&&"🏦 "+t1, t2&&(t2.startsWith("⛽")?t2:"⛽ "+t2), t3&&"🚗 "+t3].filter(Boolean).join("\n\n"); if(avManual){ $("bcTopMsg").textContent=fim; $("avisoTop").hidden=!fim; } }
   finally{ b.disabled=false; topUI(); }
 };
@@ -3255,6 +3295,17 @@ document.addEventListener("input",e=>{ const el=e.target; if(!el.dataset||el.dat
 const ANP_PAG="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas";
 const ANP_ANO=y=>`https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-municipios-${y}.xlsx`;
 const anpLoc=()=>{ const L=window.zwLoc? window.zwLoc() : {uf:"MT",cidade:"Cuiabá",nome:"Mato Grosso",capital:"Cuiabá"}; const uf=L.uf||"MT", cid=L.cidade||L.capital||"Cuiabá"; return {uf, nome:L.nome||"Mato Grosso", cidade:cid, capital:L.capital||cid}; };
+/* Preços da ANP já organizados por cidade e estado: um robô no GitHub baixa a planilha oficial toda semana
+   (o navegador não consegue baixar direto do gov.br) e publica este arquivo junto com o site. */
+const ANP_JSON="https://marcomontalvaoo-cyber.github.io/kuruma/data/combustivel.json";
+const chaveCid=t=>norm(t).toUpperCase().replace(/\s+/g," ").trim();
+async function anpDoJson(){ let r; try{ r=await fetch(ANP_JSON+"?t="+Date.now(),{cache:"no-store"}); }catch(e){ throw new Error("sem acesso ao arquivo da ANP"); }
+  if(!r.ok) throw new Error("arquivo da ANP indisponível ("+r.status+")"); const j=await r.json(), AL=anpLoc();
+  let precos=j.municipios&&j.municipios[AL.uf+"|"+chaveCid(AL.cidade)], cidade=AL.cidade+"/"+AL.uf;
+  if(!precos&&j.estados&&j.estados[AL.uf]){ precos=j.estados[AL.uf]; cidade="Média de "+AL.nome+" (a ANP não pesquisa "+AL.cidade+")"; }
+  if(!precos&&j.municipios&&j.municipios[AL.uf+"|"+chaveCid(AL.capital)]){ precos=j.municipios[AL.uf+"|"+chaveCid(AL.capital)]; cidade=AL.capital+"/"+AL.uf+" (a ANP não pesquisa "+AL.cidade+")"; }
+  if(!precos) throw new Error("a ANP não trouxe preços de "+AL.cidade+"/"+AL.uf);
+  return {precos, di:j.di, df:j.df, cidade, url:j.url||ANP_JSON}; }
 const PRODS=[["gasolina","Gasolina comum"],["aditivada","Gasolina aditivada"],["etanol","Etanol"],["dieselS10","Diesel S10"],["diesel","Diesel comum"],["gnv","GNV"]];
 function prodKey(p){ const n=norm(p); if(n.includes("etanol")) return "etanol"; if(n.includes("aditivada")) return "aditivada"; if(n.includes("gasolina")) return "gasolina"; if(n.includes("s10")) return "dieselS10"; if(n.includes("diesel")) return "diesel"; if(n.includes("gnv")) return "gnv"; if(n.includes("glp")) return "glp"; return null; }
 /* leitor de .xlsx próprio (zip + XML), sem depender de internet ou biblioteca externa */
@@ -3349,9 +3400,15 @@ async function atualizarANP(auto){
       passo("Pedindo permissão para acessar a internet pelo computador…");
       try{ perms=await DK.permissions.request(["full-access","notifications","menu-bar"]); deskUI(); }catch(e){}
     }
+    let erroJson="";
+    passo("Buscando o levantamento semanal da ANP…");
+    try{ const r=await anpDoJson();
+      if(S.anp&&S.anp.df===r.df&&S.anp.cidade===r.cidade&&S.anp.precos){ S.anpChecado=Date.now(); save(); const t=`Combustíveis já estão atualizados: ${r.cidade.replace(/ \(.*$/,"")}, semana ${dBR(r.di)} a ${dBR(r.df)} (a ANP publica uma vez por semana). ✔`; msg.textContent=t; const tm=$("bcTopMsg"); if(tm&&!auto) tm.textContent="⛽ "+t; return t; }
+      const t=aplicarANP(r,r.url); msg.textContent=t+" ✔"; const tm=$("bcTopMsg"); if(tm&&!auto) tm.textContent="⛽ "+t; return t;
+    }catch(e){ erroJson=e.message; }
     if(!(DK&&perms["full-access"]==="granted")){
-      msg.textContent= DK? "Ative os recursos do app (aba Dados) para buscar os preços com um clique." : "No navegador, baixe a planilha no site da ANP e use “Importar planilha da ANP”.";
-      return auto? "" : "Combustíveis: use a importação da planilha (aba Renda extra).";
+      msg.textContent="Não consegui buscar os preços da ANP agora ("+erroJson+"). Dá para importar a planilha da ANP abaixo.";
+      return auto? "" : "Combustíveis: não consegui buscar agora ("+erroJson+").";
     }
     let url=null;
     let erroPag="";
@@ -3374,8 +3431,7 @@ async function atualizarANP(auto){
 function anpUI(){
   const box=$("anpTabela"); if(!box) return;
   const A=S.anp, app=DK&&perms["full-access"]==="granted";
-  $("anpAjuda").innerHTML= app? "Atualiza sozinho todo dia às 00h00 junto com as taxas do BC (a ANP publica uma vez por semana)." :
-    `Fora do app instalado: abra a <a href="${ANP_PAG}" target="_blank" rel="noopener">página da ANP</a>, baixe a planilha <b>Preços médios semanais: Brasil, regiões, estados e municípios</b> da semana mais recente e importe aqui.`;
+  $("anpAjuda").innerHTML= `Fonte oficial: <a href="${ANP_PAG}" target="_blank" rel="noopener">Levantamento de Preços da ANP</a>, publicado uma vez por semana, com a média de cada cidade pesquisada. Se a ANP não pesquisa a sua cidade, uso a média do estado. O botão “Atualizar dados” busca tudo de uma vez` + (app? "; no app instalado também atualiza sozinho todo dia às 00h00." : ".");
   if(!A){ box.innerHTML=`<p class="small muted" style="margin:0">Ainda sem dados da ANP — os cálculos usam os preços digitados abaixo (etanol ${fm(S.app.etanol)}, gasolina ${fm(S.app.gasolina)}).</p>`; return; }
   const linhas=PRODS.filter(([k])=>A.precos[k]).map(([k,nome])=>{ const p=A.precos[k], pv=A.prev&&A.prev[k]; const d=pv? p.med-pv.med : null;
     const v= d==null? "—" : Math.abs(d)<0.005? "=" : `<span style="color:${d>0?"var(--bad)":"var(--good)"}">${d>0?"▲":"▼"} ${fm(Math.abs(d))}</span>`;
