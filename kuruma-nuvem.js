@@ -75,7 +75,29 @@
     if(nome==="db") return Object.freeze({ doc:function(caminho){ var ref=fs.doc(caminho);
       return { onSnapshot:function(ok,err){ return ref.onSnapshot(function(s){ ok({exists:s.exists, metadata:{fromCache:s.metadata.fromCache}, data:function(){ return s.data(); }}); }, err); },
                set:function(v){ return ref.set(v); }, delete:function(){ return ref.delete(); } }; } });
+    if(nome==="assets") return Object.freeze({ upload:function(blob){ return fotoGuardar(u,blob); }, delete:function(id){ delete FOTOS[id]; return fs.doc("data/users/"+u.uid+"/"+id).delete(); } });
     return null; }); }};
+
+  /* ---- fotos dos carros: cada foto é um documento próprio no Firestore (data/users/{uid}/f…),
+     comprimida para caber no limite das regras. O app pede a imagem por window.kurumaFoto(id). ---- */
+  var FOTOS={}, BUSCANDO={}, VAZIO="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", redesenho=null;
+  function redesenha(){ clearTimeout(redesenho); redesenho=setTimeout(function(){ try{ window.zwRender&&window.zwRender(); }catch(e){} },120); }
+  window.kurumaFoto=function(id){ if(!id) return ""; if(FOTOS[id]) return FOTOS[id];
+    if(!BUSCANDO[id]){ BUSCANDO[id]=true; userP.then(function(u){ return fs.doc("data/users/"+u.uid+"/"+id).get(); })
+      .then(function(d){ var v=d.exists&&d.data().dados; if(v){ FOTOS[id]=v; redesenha(); } }).catch(function(){}); }
+    return VAZIO; };
+  function lerImagem(blob){ return new Promise(function(ok,er){ var url=URL.createObjectURL(blob), img=new Image();
+    img.onload=function(){ URL.revokeObjectURL(url); ok(img); }; img.onerror=function(e){ URL.revokeObjectURL(url); er(e); }; img.src=url; }); }
+  function comprimir(img){ var lado=1100, q=.85, out="";
+    for(var volta=0; volta<10; volta++){ var k=Math.min(1,lado/Math.max(img.naturalWidth,img.naturalHeight)), cv=document.createElement("canvas");
+      cv.width=Math.max(1,Math.round(img.naturalWidth*k)); cv.height=Math.max(1,Math.round(img.naturalHeight*k)); cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      out=cv.toDataURL("image/webp",q); if(out.indexOf("data:image/webp")!==0) out=cv.toDataURL("image/png");
+      if(out.length<280000) return out; lado=Math.round(lado*.8); q=Math.max(.6,q-.05); }
+    return out; }
+  function fotoGuardar(u,blob){ return lerImagem(blob).then(function(img){ var dado=comprimir(img);
+      if(dado.length>=290000) throw {code:"quota_or_state"};
+      var id="f"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+      return fs.doc("data/users/"+u.uid+"/"+id).set({dados:dado, v:1}).then(function(){ FOTOS[id]=dado; return {id:id}; }); }); }
 
   /* ---- Dados: sair da conta e apagar a conta ---- */
   function ligaBotoesConta(u){ var t=setInterval(function(){ var c=document.getElementById("perfilCard"); if(!c||document.getElementById("kConta")) return; clearInterval(t);
@@ -85,7 +107,7 @@
       document.getElementById("kSair").onclick=function(){ try{ CHAVES_LOCAIS.forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} auth.signOut().then(function(){ location.reload(); }); };
       var ap=document.getElementById("kApagar");
       ap.onclick=function(){ if(!ap.dataset.conf){ ap.dataset.conf="1"; ap.textContent="Confirmar: apagar tudo para sempre?"; ap.classList.add("pri"); document.getElementById("kMsg").textContent="Seus dados e sua conta no Kuruma serão apagados. Não dá para desfazer."; setTimeout(function(){ delete ap.dataset.conf; ap.textContent="Apagar minha conta"; ap.classList.remove("pri"); document.getElementById("kMsg").textContent=""; },6000); return; }
-        ap.disabled=true; fs.doc("data/users/"+u.uid+"/estado").delete().catch(function(){}).then(function(){ return u.delete(); })
+        ap.disabled=true; fs.collection("data/users/"+u.uid).get().then(function(q){ return Promise.all(q.docs.map(function(d){ return d.ref.delete(); })); }).catch(function(){}).then(function(){ return u.delete(); })
           .then(function(){ try{ CHAVES_LOCAIS.concat(["kuruma-uid"]).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} location.reload(); })
           .catch(function(e){ ap.disabled=false; document.getElementById("kMsg").textContent= e&&e.code==="auth/requires-recent-login"? "Por segurança, saia, entre de novo e repita." : "Não deu para apagar agora. Tente de novo."; }); }; },1500); }
 })();
