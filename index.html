@@ -815,6 +815,12 @@ body.ajuda-mascote .tab > h1{cursor:help}
 .bvAbre .abDica{position:static;margin-top:12px}
 </style>
 <style id="estiloJp">
+/* logo do cabeçalho: só o nome KURUMA com o sol atrás */
+.topbar .tb-brand img#mIco,.topbar .tbJp{display:none}
+.topbar .tb-brand b.marca.mini{position:relative;display:inline-block;isolation:isolate;font-size:21px;letter-spacing:4px;padding:6px 2px;color:#f4f4f2}
+.topbar .tb-brand b.marca.mini::after{display:none}
+.topbar .tb-brand b.marca.mini .sol{position:absolute;display:block;z-index:-1;border-radius:50%;width:40px;height:40px;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 50% 42%,#ff4a3d,#c8170f)}
+@media (max-width:600px){.topbar .tb-brand b.marca.mini{font-size:19px;letter-spacing:3.5px}.topbar .tb-brand b.marca.mini .sol{width:36px;height:36px}}
 /* kitsune do fundo (raposa das lendas japonesas): só contorno, 50% de transparência, atrás de tudo.
    As formas por cima levam a cor do fundo só para esconder os traços de trás; o desenho continua sem preenchimento. */
 .raposaFundo{position:fixed;bottom:0;right:0;height:min(88vh,860px);width:auto;max-width:70vw;opacity:.5;color:var(--text-3);pointer-events:none;z-index:0}
@@ -2957,29 +2963,24 @@ fontesIcone().then(()=>{ const u=drawIcon(); $("brandIco").src=u; $("mIco").src=
 var DK=null, DL=null, fileOn=false, deskState="loading", perms={};
 const DIR="~/Documents/Kuruma", FILE=DIR+"/dados.json", FILES_ANTIGOS=["~/Documents/Zweitwagen/dados.json","~/Documents/Nidaime/dados.json","~/Documents/Segundo Carro/dados.json"];
 var writeFile=function(j){ if(!fileOn||!DK) return; DK.fs.mkdir(DIR,{recursive:true}).then(()=>DK.fs.writeFile(FILE,j,"utf8")).catch(e=>{ $("saveWhere").textContent="Não consegui salvar o arquivo: "+e.message; }); };
-async function fontesIcone(){ try{ await Promise.race([Promise.all([document.fonts.load('100px "SC JP"','車クルマ'),document.fonts.load('40px "SC Anton"','SEGUNDO')]), new Promise(r=>setTimeout(r,2500))]); }catch(e){} }
-function drawIcon(semFundo){
+async function fontesIcone(){ try{ await Promise.race([Promise.all([document.fonts.load('100px "SC JP"','車クルマ'),document.fonts.load('40px "SC Anton"','SEGUNDO'),document.fonts.load('900 40px "SC Wide"','KURUMA')]), new Promise(r=>setTimeout(r,2500))]); }catch(e){} }
+function drawIcon(semFundo,cheio){
+  /* ícone do app: um K branco sobre o sol vermelho, em fundo preto */
   const S=512, cv=document.createElement("canvas"); cv.width=cv.height=S; const x=cv.getContext("2d"); x.scale(S/256,S/256);
-  const RED="#d4211b", INK="#111111";
-  // fundo preto (igual à abertura)
-  if(!semFundo){ x.fillStyle="#0b0b0b"; x.beginPath(); x.roundRect(8,8,240,240,54); x.fill();
-  x.lineWidth=2; x.strokeStyle="#2a2a2a"; x.stroke(); }
-  // sol vermelho grande, com o mesmo degradê da abertura
-  const g=x.createRadialGradient(128,118,8,128,128,100); g.addColorStop(0,"#ff4a3d"); g.addColorStop(1,"#c8170f");
-  x.fillStyle=g; x.beginPath(); x.arc(128,128,96,0,7); x.fill();
-  // linhas de velocidade claras à esquerda
-  [[18,70,30,6],[12,86,20,4],[14,178,32,7],[22,194,18,4]].forEach(([a,b,w,h])=>{ x.fillStyle="#f4f4f2"; x.beginPath(); x.roundRect(a,b,w,h,h/2); x.fill(); });
-  // kanji 車 branco com contorno escuro, como na abertura
-  x.save(); x.translate(130,134); x.transform(1,0,-0.12,1,0,0);
-  x.font='900 184px "SC JP","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif'; x.textAlign="center"; x.textBaseline="middle";
-  x.lineJoin="round"; x.lineWidth=5; x.strokeStyle="#0b0b0b"; x.strokeText("車",0,4); x.fillStyle="#f4f4f2"; x.fillText("車",0,4);
+  if(!semFundo){ x.fillStyle="#0b0b0b"; if(cheio){ x.fillRect(0,0,256,256); } else { x.beginPath(); x.roundRect(8,8,240,240,54); x.fill(); x.lineWidth=2; x.strokeStyle="#2a2a2a"; x.stroke(); } }
+  const r=cheio? 78 : 96;
+  const g=x.createRadialGradient(128,118,8,128,128,r+4); g.addColorStop(0,"#ff4a3d"); g.addColorStop(1,"#c8170f");
+  x.fillStyle=g; x.beginPath(); x.arc(128,128,r,0,7); x.fill();
+  x.save(); x.translate(128,132); x.transform(1,0,-0.08,1,0,0);
+  x.font=(cheio?'900 128px':'900 156px')+' "SC Wide","Arial Black","Helvetica Neue",sans-serif'; x.textAlign="center"; x.textBaseline="middle";
+  x.lineJoin="round"; x.lineWidth=cheio?5:6; x.strokeStyle="#0b0b0b"; x.strokeText("K",4,2); x.fillStyle="#f4f4f2"; x.fillText("K",4,2);
   x.restore();
   return cv.toDataURL("image/png");
 }
+window.zwDrawIcon=drawIcon;
 function drawTray(){
   const S=64, cv=document.createElement("canvas"); cv.width=cv.height=S; const x=cv.getContext("2d");
-  x.fillStyle="#000"; [[2,22,14,4],[0,38,18,5]].forEach(([a,b,w,h])=>x.fillRect(a,b,w,h));
-  x.save(); x.translate(38,34); x.transform(1,0,-0.22,1,0,0); x.font='900 64px "SC JP","Hiragino Sans",sans-serif'; x.textAlign="center"; x.textBaseline="middle"; x.fillText("車",0,3); x.restore();
+  x.fillStyle="#000"; x.font='900 52px "SC Wide","Arial Black",sans-serif'; x.textAlign="center"; x.textBaseline="middle"; x.fillText("K",33,35);
   return cv.toDataURL("image/png");
 }
 function proxParcela(){
