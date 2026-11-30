@@ -1277,7 +1277,7 @@ section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top
     <div class="card">
       <h2>Rotina</h2>
       <div class="fields">
-        <label class="f">Ganho por dia (já sem a taxa do app)<input class="num" data-p="app.ganhoDia" data-t="money"></label>
+        <label class="f">Ganho por dia (já sem a taxa do app)<input class="num" data-p="app.ganhoDia" data-t="money"><small id="gdMeta"></small></label>
         <label class="f">Dias trabalhados no mês<input class="num" data-p="app.dias" data-t="int"></label>
         <label class="f">Km rodados por dia<input class="num" data-p="app.kmDia" data-t="num"></label>
         <label class="f">Desgaste extra (R$ por km)<input class="num" data-p="app.desgaste" data-t="money"><small>Pneus, óleo, freios e revisões antecipadas.</small></label>
@@ -1722,6 +1722,8 @@ function appCalc(o){ // o: ganhoDia,dias,kmDia,kml,preco,desgaste,outros
   const lucro=ganho-comb-desg-(o.outros||0); return {ganho,km,comb,desg,outros:o.outros||0,lucro,porDia:o.dias?lucro/o.dias:0};
 }
 function calc(){
+  /* motorista de app com meta do mês: o ganho por dia da Rotina vem da meta (meta ÷ dias trabalhados) */
+  try{ const mv=S.metaApp&&S.metaApp.valor; if(mv>0&&S.app) S.app.ganhoDia=Math.round(mv/Math.max(1,S.app.dias||1)*100)/100; }catch(_){}
   const c=carroSel(), n=S.fin.prazo, taxa=taxaPrincipal(c,n), ent=entradaTotal();
   const C=custoFin(Math.max(0,c.preco-ent),taxa,n,c);
   const modo=S.fin.modo, extra= modo==="antecipar"? (S.fin.antecipN||0) : (S.fin.extra||0);
@@ -3403,6 +3405,9 @@ document.addEventListener("change",e=>{ if(e.target.id==="fdAtivo"){ FD().ativo=
   if(e.target.id==="fdHora"&&e.target.value){ const [h,m]=e.target.value.split(":").map(Number); let t=h*60+m-15; if(t<0) t+=1440; FD().hora=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); save(); render(); } });
 window.zwFimDia=abrePergunta;
 }catch(e){ console.warn("fimdia",e); }
+document.addEventListener("change",e=>{ const t=e.target; if(!t||!t.dataset) return;
+  if(t.dataset.p==="app.ganhoDia"&&S.metaApp&&S.metaApp.valor>0){ S.metaApp.valor=Math.round((S.app.ganhoDia||0)*Math.max(1,S.app.dias||1)); save(); render(); } });
+{ const nr=novosRender; novosRender=function(t,R){ nr(t,R); if(t!=="app") return; const h=$("gdMeta"); if(h) h.textContent= S.metaApp&&S.metaApp.valor>0? `Vem da meta do mês: ${fm0(S.metaApp.valor)} ÷ ${S.app.dias} dias. Se mudar aqui, a meta muda junto.` : ""; }; }
 }catch(e){ console.warn("novidades3",e); }
 
 
