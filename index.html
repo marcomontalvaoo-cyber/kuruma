@@ -1842,6 +1842,11 @@ document.addEventListener("click",e=>{
     if(c.pagas[m]) delete c.pagas[m]; else c.pagas[m]=hojeISO(); save(); renderContas(); syncInputs(); return; }
   if(e.target.closest("#pagaTodas")){ const m=mesAtual(), h=hojeISO(); let n=0; S.contas.forEach(c=>{ c.pagas=c.pagas||{}; if(!c.pagas[m]){ c.pagas[m]=h; n++; } }); save(); renderContas(); syncInputs();
     if(n) mikaR("festa","Contas pagas!",`Marquei ${n} ${n===1?"conta":"contas"} como paga${n===1?"":"s"} hoje (${dataBR(h)}). Mês em dia! 🦊`); } });
+/* virada do mês: se o app ficar aberto (ou voltar do segundo plano) num mês novo, as contas voltam a aparecer em aberto na hora */
+(function(){ let mesVisto=mesAtual();
+  const confere=()=>{ const m=mesAtual(); if(m===mesVisto) return; mesVisto=m;
+    try{ renderContas(); syncInputs(); }catch(e){} try{ render(); }catch(e){} };
+  setInterval(confere,60000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) confere(); }); window.addEventListener("focus",confere); })();
 function renderManut(){
   $("tManut").innerHTML=S.logan.manut.map((m,i)=>`<tr><td style="width:48px"><input type="checkbox" data-p="logan.manut.${i}.feito" data-t="bool"></td><td><input data-p="logan.manut.${i}.item" data-t="text"></td><td class="n" style="width:110px"><input class="num" data-p="logan.manut.${i}.peca" data-t="money"></td><td class="n" style="width:110px"><input class="num" data-p="logan.manut.${i}.mo" data-t="money"></td><td class="n" data-mt="${i}"></td><td style="width:36px"><button class="btn x" data-del="logan.manut" data-i="${i}">✕</button></td></tr>`).join("");
 }
