@@ -868,7 +868,7 @@ body.ajuda-mascote .tab > h1{cursor:help}
 </style>
 <style id="estiloJp">
 /* escrita KURUMA em pincel */
-b.marca.emPincel{letter-spacing:0!important}
+b.marca.emPincel{letter-spacing:0!important;cursor:pointer}
 b.marca .mpincel{display:block;position:relative;height:1.05em;width:auto;background:currentColor;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .topbar .tb-brand b.marca.mini.emPincel{font-size:23px;padding:7px 2px}
 @media (max-width:600px){.topbar .tb-brand b.marca.mini.emPincel{font-size:21px}}
@@ -3251,6 +3251,8 @@ function kanjiPincel(S){
 function fundoPincel(){ try{ const el=document.querySelector(".kanjiFundo"); if(!el||el.dataset.ok) return; const u=kanjiPincel(1024).toDataURL("image/png");
   el.style.webkitMaskImage=el.style.maskImage="url("+u+")"; el.dataset.ok="1"; }catch(e){} }
 fundoPincel();
+document.addEventListener("click",e=>{ const m=e.target.closest("b.marca"); if(!m) return; e.preventDefault();
+  try{ if(typeof fechaSheet==="function") fechaSheet(); }catch(_){} try{ showTab("painel"); }catch(_){} if(window.kurumaAbertura) window.kurumaAbertura(); });
 function marcaPincel(){
   /* troca o texto "KURUMA" das marcas da interface pela escrita em pincel; a cor vem do tema (máscara sobre currentColor) */
   try{ const cv=palavraPincel("KURUMA",120), url=cv.toDataURL("image/png"), ar=(cv.width/cv.height).toFixed(4);
@@ -3924,11 +3926,17 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
 <script>
 /* ===== Tela de boas-vindas ===== */
 (function(){
-  const bv=document.getElementById("bv"); if(!bv) return;
+  const bv0=document.getElementById("bv"); if(!bv0) return;
+  const molde=bv0.cloneNode(true);
+  /* tocar no nome KURUMA abre a tela inicial de novo */
+  window.kurumaAbertura=function(){ if(document.getElementById("bv")) return; const n=molde.cloneNode(true); n.classList.remove("sai"); document.body.appendChild(n); inicia(n,true); };
+  inicia(bv0,false);
+  function inicia(bv,forcado){
   const KEY_BV="zweitwagen-bemvindo";
   let mostrar=true; try{ mostrar=localStorage.getItem(KEY_BV)!=="nao"; }catch(e){}
   let jaViu=false; try{ jaViu=sessionStorage.getItem(KEY_BV)==="1"; }catch(e){}
-  if(!mostrar||jaViu){ bv.remove(); return; }
+  if(!forcado&&(!mostrar||jaViu)){ bv.remove(); return; }
+  { const ck=bv.querySelector("#bvSempre"); if(ck) ck.checked=mostrar; }
   const btn=document.getElementById("bvBtn"), roda=btn.querySelector(".roda"), chk=document.getElementById("bvSempre");
   chk.onchange=()=>{ try{ localStorage.setItem(KEY_BV, chk.checked?"sim":"nao"); }catch(e){} };
   const reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3958,6 +3966,7 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
     requestAnimationFrame(quadro);
   };
   document.addEventListener("keydown",function k(e){ if(!document.getElementById("bv")){ document.removeEventListener("keydown",k); return; } if(e.key==="Escape"){ e.preventDefault(); fechar(); } else if(e.key==="Enter" && document.activeElement!==chk){ e.preventDefault(); btn.click(); } });
+  }
 })();
 /* ===== Seu Otto: explica cada parte ao passar o mouse (ou ao tocar no celular) ===== */
 (function(){
