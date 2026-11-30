@@ -1,6 +1,6 @@
 {
-  "name": "Kuruma — planejador de carro",
-  "short_name": "Kuruma",
+  "name": "Koban — planejador de carro",
+  "short_name": "Koban",
   "description": "Planejador de compra e financiamento de carro, com taxas, combustível e contas em um só lugar.",
   "lang": "pt-BR",
   "start_url": "./",
