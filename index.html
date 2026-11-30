@@ -880,11 +880,12 @@ b.marca .mpincel{display:block;position:relative;height:1.05em;width:auto;backgr
 @media (max-width:600px){.topbar .tb-brand b.marca.mini{font-size:19px;letter-spacing:3.5px}.topbar .tb-brand b.marca.mini .sol{width:36px;height:36px}}
 /* kitsune do fundo (raposa das lendas japonesas): só contorno, 50% de transparência, atrás de tudo.
    As formas por cima levam a cor do fundo só para esconder os traços de trás; o desenho continua sem preenchimento. */
-.raposaFundo{position:fixed;bottom:0;right:0;height:min(88vh,860px);width:auto;max-width:70vw;opacity:.5;color:var(--text-3);pointer-events:none;z-index:0}
-.raposaFundo .oc{fill:var(--bg)}
+/* fundo: 車 (kuruma) em traços de pincel, 40% de transparência; a cor segue o tema */
+.kanjiFundo{position:fixed;bottom:3vh;right:2vw;width:min(78vh,720px);aspect-ratio:1;opacity:.4;background:var(--text-3);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;pointer-events:none;z-index:0}
+
 .app{position:relative;z-index:1}
-@media (max-width:820px){.raposaFundo{max-width:none;right:50%;transform:translateX(50%);height:auto;width:118vw;bottom:70px}}
-@media print{.raposaFundo{display:none}}
+@media (max-width:820px){.kanjiFundo{right:50%;transform:translateX(50%);width:min(92vw,560px);bottom:90px}}
+@media print{.kanjiFundo{display:none}}
 /* ===== toques japoneses (mantendo preto, vermelho do sol e branco) ===== */
 :root{--jp-red:#d4211b;--jp-ink:#111;--jp-serif:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP","Noto Sans CJK JP","MS Mincho",serif}
 body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2256%22%20height%3D%2228%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%2828%2C27%2C25%2C0.045%29%22%20stroke-width%3D%221%22%3E%3Cg%20transform%3D%22translate%2828%200%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%280%2014%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2856%2014%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2828%2028%29%22%3E%3Ccircle%20r%3D%2226%22/%3E%3Ccircle%20r%3D%2219%22/%3E%3Ccircle%20r%3D%2212%22/%3E%3Ccircle%20r%3D%225%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-size:56px 28px;background-attachment:fixed}
@@ -912,7 +913,7 @@ section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top
 </style>
 </head>
 <body>
-<svg class="raposaFundo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="40 50 820 810" preserveAspectRatio="xMaxYMax meet" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="oc" d="M448,637 Q443,620 443,601 Q435,584 430,567 Q428,548 420,532 Q414,515 412,497 Q403,481 401,463 Q395,446 386,430 Q383,412 375,395 Q363,381 355,364 Q342,350 324,338 Q309,324 294,316 Q276,306 274,323 Q277,335 286,351 Q289,369 294,387 Q302,403 303,422 Q307,439 314,456 Q316,474 322,491 Q332,507 337,524 Q349,539 359,555 Q366,571 381,585 Q393,600 402,615 L432,643 Z"/><path d="M365,384 Q341,377 328,382 Q317,386 303,406"/><path d="M403,539 Q384,488 366,437"/><path d="M379,547 Q355,498 337,447"/><path class="oc" d="M440,648 Q458,650 475,657 Q493,656 511,658 Q529,663 547,662 Q565,663 583,668 Q601,666 619,670 Q637,671 655,669 Q673,673 691,672 Q709,666 727,665 Q746,658 764,646 Q782,637 795,626 Q811,613 796,605 Q784,603 765,606 Q748,601 730,600 Q712,601 694,595 Q676,592 658,592 Q640,587 622,586 Q604,590 586,588 Q568,594 550,597 Q532,597 513,606 Q495,611 477,614 L440,632 Z"/><path d="M706,666 Q721,647 721,633 Q722,621 708,601"/><path d="M548,644 Q602,645 656,648"/><path d="M549,618 Q603,615 657,617"/><path class="oc" d="M448,639 Q453,620 463,599 Q464,580 469,561 Q476,541 475,522 Q476,502 481,483 Q477,464 480,445 Q478,426 472,407 Q470,388 466,370 Q458,352 458,332 Q455,314 450,295 Q451,276 448,263 Q439,248 427,265 Q417,279 410,299 Q399,320 394,339 Q394,358 389,378 Q390,397 395,415 Q394,435 396,454 Q402,472 401,491 Q408,510 410,528 Q410,548 416,566 Q420,585 420,604 L432,641 Z"/><path d="M459,355 Q440,342 426,343 Q414,345 394,362"/><path d="M457,524 Q457,466 450,410"/><path d="M431,526 Q427,469 420,413"/><path class="oc" d="M442,648 Q462,651 483,658 Q502,658 522,660 Q542,665 561,662 Q581,662 601,664 Q619,659 638,659 Q657,655 675,647 Q693,644 711,637 Q729,628 748,626 Q766,621 784,614 Q803,613 816,609 Q830,598 812,588 Q796,579 776,575 Q754,566 734,563 Q715,565 695,562 Q677,565 659,572 Q639,573 621,577 Q603,585 584,586 Q566,594 548,599 Q529,600 511,609 Q493,614 474,617 L438,632 Z"/><path d="M725,629 Q736,609 733,595 Q731,583 712,565"/><path d="M558,645 Q614,638 670,626"/><path d="M552,619 Q608,609 664,596"/><path class="oc" d="M448,641 Q452,621 461,603 Q462,583 467,563 Q474,544 474,524 Q478,504 485,485 Q485,465 492,445 Q495,426 495,405 Q500,386 502,366 Q498,345 499,325 Q495,304 484,283 Q478,262 468,246 Q458,228 448,243 Q444,257 445,277 Q438,296 435,316 Q434,336 426,355 Q420,375 418,395 Q411,414 408,434 Q410,454 406,474 Q409,494 410,515 Q409,535 415,556 Q418,576 419,597 L432,639 Z"/><path d="M498,349 Q481,331 467,329 Q455,327 433,340"/><path d="M457,521 Q464,462 474,402"/><path d="M431,518 Q434,457 443,398"/><path class="oc" d="M444,647 Q462,640 483,637 Q500,627 519,619 Q539,614 556,603 Q574,595 594,590 Q611,579 630,574 Q648,566 665,554 Q684,548 702,538 Q717,523 734,513 Q749,497 761,477 Q775,460 782,443 Q791,425 773,424 Q760,429 744,441 Q724,446 706,455 Q689,465 668,469 Q649,475 631,485 Q611,490 593,498 Q577,511 559,519 Q544,533 527,545 Q510,555 496,572 Q481,586 464,598 L436,633 Z"/><path d="M714,526 Q719,501 713,488 Q708,477 685,467"/><path d="M548,587 Q601,560 656,535"/><path d="M537,564 Q588,533 642,507"/><path class="oc" d="M447,643 Q462,626 481,611 Q492,593 506,576 Q522,560 531,541 Q542,523 556,506 Q562,486 574,468 Q582,448 586,427 Q595,408 600,388 Q603,366 612,347 Q620,328 624,307 Q635,288 639,274 Q638,256 620,266 Q603,276 587,292 Q567,306 552,323 Q543,342 529,359 Q520,378 515,398 Q504,417 496,436 Q492,457 482,476 Q478,497 471,517 Q460,535 457,556 Q450,576 441,595 L433,637 Z"/><path d="M601,370 Q591,348 578,343 Q567,338 541,345"/><path d="M514,534 Q543,478 566,419"/><path d="M490,524 Q515,466 538,408"/><path class="oc" d="M445,646 Q466,638 489,634 Q508,623 528,614 Q550,608 567,595 Q585,584 605,576 Q620,561 639,551 Q656,538 669,521 Q685,508 700,492 Q712,474 730,462 Q745,448 759,432 Q777,421 788,411 Q795,394 774,394 Q755,395 733,401 Q709,405 688,413 Q671,425 650,433 Q633,446 619,462 Q601,473 585,487 Q572,503 554,515 Q541,531 525,545 Q507,557 494,574 Q479,589 462,601 L435,634 Z"/><path d="M709,477 Q711,453 702,442 Q694,433 667,427"/><path d="M555,581 Q607,545 655,504"/><path d="M539,562 Q588,522 635,481"/><path class="oc" d="M446,645 Q460,628 479,614 Q490,595 504,578 Q521,563 532,544 Q546,526 562,511 Q572,492 589,476 Q602,459 612,439 Q628,423 640,404 Q647,383 659,364 Q666,342 668,316 Q674,293 673,274 Q672,253 656,261 Q646,273 636,293 Q620,308 606,326 Q595,345 578,359 Q562,375 550,394 Q534,409 521,427 Q512,447 497,464 Q490,486 480,506 Q468,524 462,547 Q454,569 444,589 L434,635 Z"/><path d="M645,387 Q639,361 628,352 Q618,345 592,348"/><path d="M518,533 Q556,479 595,427"/><path d="M497,518 Q531,462 570,408"/><path class="oc" d="M182,322 Q205,306 236,300 Q258,292 272,278 L286,170 Q300,214 318,246 L352,184 Q362,232 368,268 Q392,296 400,330 Q412,372 440,418 Q480,480 492,560 Q500,640 486,712 Q474,770 430,800 L250,804 Q238,796 246,786 L282,782 Q290,720 282,640 Q270,590 258,560 Q240,600 244,700 Q246,760 236,790 Q232,804 208,804 L186,804 Q176,798 186,788 L206,784 Q214,700 208,620 Q200,540 214,470 Q222,420 238,382 Q214,370 200,354 Q186,340 182,322 Z"/><path d="M282,192 Q286,230 296,252"/><path d="M349,206 Q350,240 356,262"/><path d="M246,300 Q262,288 280,296 Q262,304 246,300"/><path d="M240,286 Q258,270 286,282"/><path d="M182,322 Q190,330 202,330"/><path d="M202,330 Q222,340 248,334"/><circle cx="186" cy="320" r="4"/><path d="M300,300 Q322,292 338,300"/><path d="M306,314 Q324,310 336,316"/><path d="M232,388 Q300,418 382,384 Q360,470 300,492 Q250,470 232,388 Z"/><path d="M246,404 Q300,428 368,402"/><circle cx="302" cy="470" r="12"/><path d="M291,466 L313,466"/><path d="M302,474 L302,482"/><path d="M430,800 Q400,760 392,700 Q392,630 436,600"/><path d="M392,700 Q370,740 380,790"/><path d="M282,782 L282,800"/><path d="M206,784 L206,800"/><path d="M258,790 L258,802"/><path d="M270,790 L270,802"/><path d="M220,790 L220,802"/><path d="M232,790 L232,802"/><path d="M246,510 Q238,540 250,560"/><path d="M260,516 Q252,548 264,568"/><path d="M274,522 Q266,556 278,576"/><path d="M288,528 Q280,564 292,584"/><path d="M150,514 Q162,530 180,546 Q190,570 176,586 Q150,604 124,586 Q110,570 120,546 Q138,530 150,514 Z"/><path d="M132,564 Q150,546 166,562"/><path d="M140,578 Q152,568 162,578"/><path d="M95,250 q-15,-13 -7,-33 q4,11 11,9 q0,-18 11,-29 q11,24 4,40 q-7,15 -20,13 Z"/><path d="M560,880 q-14,-12 -6,-30 q4,10 10,8 q0,-16 10,-26 q10,22 4,36 q-6,14 -18,12 Z"/><path d="M620,240 q-11,-10 -5,-24 q3,8 8,6 q0,-13 8,-21 q8,18 3,29 q-5,11 -14,10 Z"/><path d="M80,860 q-13,-11 -5,-27 q4,9 9,7 q0,-14 9,-23 q9,20 4,32 q-5,13 -16,11 Z"/><path d="M130,430 q-10,-8 -4,-21 q3,7 7,6 q0,-11 7,-18 q7,15 3,25 q-4,10 -13,8 Z"/><path d="M120,806 L640,806"/><path d="M150,822 L610,822"/></svg>
+<div class="kanjiFundo" aria-hidden="true"></div>
 
 <div id="otto" aria-live="polite">
   <div id="ottoBal" role="status"></div>
@@ -3207,6 +3208,49 @@ function palavraPincel(txt,H){
   return cv;
 }
 
+function kanjiPincel(S){
+  /* 車 (kuruma) em traços de pincel, no mesmo estilo do K e do KURUMA; tela 256x256 transparente */
+  const cv=document.createElement("canvas"); cv.width=cv.height=S; const x=cv.getContext("2d"); x.scale(S/256,S/256);
+  let sd=23; const rnd=()=>{ sd=(sd*16807)%2147483647; return (sd-1)/2147483646; };
+  const cr=(p0,p1,p2,p3,t)=>{ const t2=t*t,t3=t2*t; return [0,1].map(i=>.5*((2*p1[i])+(-p0[i]+p2[i])*t+(2*p0[i]-5*p1[i]+4*p2[i]-p3[i])*t2+(-p0[i]+3*p1[i]-3*p2[i]+p3[i])*t3)); };
+  function traco(pts,larg){
+    const P=[pts[0],...pts,pts[pts.length-1]], c=[], N=50;
+    for(let q=1;q<P.length-2;q++) for(let k=0;k<N;k++) c.push(cr(P[q-1],P[q],P[q+1],P[q+2],k/N));
+    c.push(pts[pts.length-1]);
+    const L=[],R=[], m=c.length, ph=rnd()*6;
+    for(let i=0;i<m;i++){ const a=c[Math.max(0,i-1)], b=c[Math.min(m-1,i+1)]; let dx=b[0]-a[0], dy=b[1]-a[1]; const d=Math.hypot(dx,dy)||1; dx/=d; dy/=d;
+      const u=i/(m-1), w=larg(u)*(1+.07*Math.sin(u*23+ph)+.04*Math.sin(u*57+ph*2))/2; L.push([c[i][0]-dy*w,c[i][1]+dx*w]); R.push([c[i][0]+dy*w,c[i][1]-dx*w]); }
+    x.beginPath(); x.moveTo(...L[0]); L.forEach(p=>x.lineTo(...p)); R.reverse().forEach(p=>x.lineTo(...p)); x.closePath(); x.fill();
+    return {c,larg};
+  }
+  function kasure(t,ini,fios){
+    x.save(); x.globalCompositeOperation="destination-out";
+    for(let f=0;f<fios;f++){ const off=(rnd()-.5)*.8, a0=ini+rnd()*(1-ini)*.5, a1=a0+(1-a0)*(.5+rnd()*.5);
+      const m=t.c.length, i0=Math.floor(a0*(m-1)), i1=Math.floor(a1*(m-1)); x.lineWidth=.4+rnd()*1.1; x.lineCap="round"; x.beginPath();
+      for(let i=i0;i<=i1;i++){ const a=t.c[Math.max(0,i-1)], b=t.c[Math.min(m-1,i+1)]; let dx=b[0]-a[0], dy=b[1]-a[1]; const d=Math.hypot(dx,dy)||1;
+        const w=t.larg(i/(m-1))*off; const p=[t.c[i][0]-dy/d*w,t.c[i][1]+dx/d*w]; i===i0?x.moveTo(...p):x.lineTo(...p); }
+      x.stroke(); }
+    x.restore();
+  }
+  const gota=(a,b,rx,ry,r)=>{ x.beginPath(); x.ellipse(a,b,rx,ry,r,0,7); x.fill(); };
+  x.fillStyle="#fff";
+  /* ordem dos traços do 車 */
+  /* horizontal: entra com pressão, afina no meio e fecha com uma leve pressão arredondada */
+  const H=(u,w)=>u<.08? w*.7+u*w*3.5 : u>.9? w*(1.05-(u-.9)*4) : w*(.95-.18*Math.sin(u*Math.PI));
+  let t;
+  t=traco([[66,40],[104,37],[144,35],[184,38]],u=>H(u,13)); gota(66,41,7,6,-.3); gota(183,39,6,5.5,.3); kasure(t,.55,4);
+  t=traco([[64,72],[66,102],[67,134],[66,164]],u=>u<.08?11+u*40:u>.88?14*(1-(u-.88)*3):14-u*2); gota(64,73,7,6,-.5); kasure(t,.55,4);
+  t=traco([[68,70],[122,67],[178,64],[190,71],[189,112],[187,166]],u=>u<.06?9+u*60:u>.4&&u<.5?17:u>.9?15*(1-(u-.9)*4):13.5); gota(188,166,6,7,0); kasure(t,.6,6);
+  t=traco([[76,116],[128,113],[180,112]],u=>H(u,11)); gota(179,112,5,4.5,.2); kasure(t,.5,3);
+  t=traco([[76,162],[128,159],[182,158]],u=>H(u,11)); gota(181,158,5,4.5,.2); kasure(t,.5,3);
+  t=traco([[24,206],[84,201],[162,197],[234,201]],u=>H(u,16)); gota(24,207,8,7,-.3); gota(232,201,8,7,.3); kasure(t,.55,7);
+  t=traco([[126,12],[129,52],[130,130],[129,200],[127,250]],u=>u<.05?12+u*80:u>.8?Math.max(.5,16*(1-(u-.8)/.2)):16-u*1.5); gota(126,15,8,7,-.4); kasure(t,.5,7);
+  [[214,210,1.4],[30,222,1],[140,252,1.2]].forEach(([a,b,r])=>{ x.beginPath(); x.arc(a,b,r,0,7); x.fill(); });
+  return cv;
+}
+function fundoPincel(){ try{ const el=document.querySelector(".kanjiFundo"); if(!el||el.dataset.ok) return; const u=kanjiPincel(1024).toDataURL("image/png");
+  el.style.webkitMaskImage=el.style.maskImage="url("+u+")"; el.dataset.ok="1"; }catch(e){} }
+fundoPincel();
 function marcaPincel(){
   /* troca o texto "KURUMA" das marcas da interface pela escrita em pincel; a cor vem do tema (máscara sobre currentColor) */
   try{ const cv=palavraPincel("KURUMA",120), url=cv.toDataURL("image/png"), ar=(cv.width/cv.height).toFixed(4);
