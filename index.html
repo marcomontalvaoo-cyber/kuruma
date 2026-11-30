@@ -1482,9 +1482,12 @@ function migrarCompra(){ if(!S.poloV24){ S.poloV24=1; const c=(S.carros||[]).fin
    if(S.fin&&!S.fin.v2){ S.fin.v2=1; S.fin.taxaFonte="carro"; if(S.fin.spreadSemi==null) S.fin.spreadSemi=0.15; } if(S.fin&&!S.fin.v3){ S.fin.v3=1; if(S.fin.spreadSemi==null||Math.abs(S.fin.spreadSemi-0.3)<1e-9) S.fin.spreadSemi=0.15; } (S.carros||[]).forEach(c=>{ compraDe(c); if(!(c.ipvaParc>=1&&c.ipvaParc<=8)) c.ipvaParc=Math.min(8,Math.max(1,Math.round(c.ipvaParc||8))); }); }
 function merge(d,o){ if(Array.isArray(d)) return Array.isArray(o)?o:d; if(d&&typeof d==="object"){ const r={...d}; if(o&&typeof o==="object") for(const k in o) r[k]= (k in d)? merge(d[k],o[k]) : o[k]; return r;} return o===undefined?d:o; }
 let saveT, baseDados=null;
+/* enquanto a nuvem ainda não respondeu, mudanças automáticas (taxas, combustível…) não contam como "edição":
+   assim um aparelho novo, ainda vazio, nunca passa por cima dos dados da conta */
+function nuvemPronta(){ try{ return !window.claude || typeof NV==="undefined" || NV.lido; }catch(e){ return true; } }
 const SO_LOCAL=["tab","ficha","zoomTela","ajOcultos","savedAt","editadoEm","nuvemVisto"];
 function parteDados(o){ const c=JSON.parse(JSON.stringify(o)); SO_LOCAL.forEach(k=>delete c[k]); (c.carros||[]).forEach(x=>{ delete x.foto; delete x.fotoCut; delete x._aparando; }); return c; }
-function save(){ clearTimeout(saveT); saveT=setTimeout(()=>{ S.savedAt=Date.now(); let d=null; try{ d=JSON.stringify(parteDados(S)); if(baseDados!==null && d!==baseDados) S.editadoEm=Date.now(); if(baseDados!==null) baseDados=d; }catch(e){}
+function save(){ clearTimeout(saveT); saveT=setTimeout(()=>{ S.savedAt=Date.now(); let d=null; try{ d=JSON.stringify(parteDados(S)); if(baseDados!==null && d!==baseDados && nuvemPronta()) S.editadoEm=Date.now(); if(baseDados!==null) baseDados=d; }catch(e){}
   const j=JSON.stringify(S); try{localStorage.setItem(KEY,j);}catch(e){} if(typeof writeFile==="function") writeFile(j); if(d && typeof nuvemEnviar==="function") nuvemEnviar(d); },300); }
 
 /* ================= FORMATAÇÃO ================= */
@@ -3636,7 +3639,7 @@ $("btnBCPaste").onclick=()=>{ const m=$("bcMsg"); try{ const t=extrairTaxas(JSON
 })();
 
 /* ================= NUVEM: sincroniza dados e fotos entre computador e celular ================= */
-const NV={dono:false,perguntou:false,ok:false,ref:null,assets:null,ultimo:"",escrevendo:false,pend:null,timer:null,estado:"",erro:""};
+const NV={lido:false,dono:false,perguntou:false,ok:false,ref:null,assets:null,ultimo:"",escrevendo:false,pend:null,timer:null,estado:"",erro:""};
 function textoSalvo(){
   let t;
   if(NV.ok) t= NV.estado==="offline"? "☁️ Sem conexão com a nuvem — salvando neste aparelho." : "☁️ Sincronizado com sua conta (computador e celular).";
@@ -3646,7 +3649,7 @@ function textoSalvo(){
   const a=$("saveWhere"); if(a) a.textContent=t; const b=$("sheetSave"); if(b) b.textContent=t; const c=$("nuvemInfo"); if(c) c.textContent=t;
 }
 function nuvemEnviar(d,ja){
-  if(!NV.ok||!NV.ref||!(S.editadoEm>0)) return;
+  if(!NV.ok||!NV.ref||!NV.lido||!(S.editadoEm>0)) return;
   if(d===NV.ultimo) return;
   if(d.length>240000){ NV.erro="(Dados grandes demais para a nuvem.)"; textoSalvo(); return; }
   clearTimeout(NV.timer);
@@ -3665,8 +3668,9 @@ function nuvemReceber(snap){
   if(!snap.exists){ if(!snap.metadata.fromCache && S.editadoEm>0){ const d=JSON.stringify(parteDados(S)); nuvemEnviar(d,true); } return; }
   const r=snap.data()||{}; if(typeof r.dados!=="string") return;
   const local=JSON.stringify(parteDados(S));
-  if(r.dados===local){ NV.ultimo=r.dados; return; }
-  if((r.editadoEm||0) > (S.editadoEm||0)){
+  if(r.dados===local){ NV.ultimo=r.dados; marcaVisto(); return; }
+  /* aparelho que nunca recebeu da nuvem: os dados da conta valem (o que havia aqui fica guardado e dá para voltar) */
+  if((r.editadoEm||0) > (S.editadoEm||0) || !S.nuvemVisto){
     let remoto; try{ remoto=JSON.parse(r.dados); }catch(e){ return; }
     const fotosLocais={}; S.carros.forEach(c=>{ fotosLocais[c.id]={foto:c.foto,fotoCut:c.fotoCut,fotoId:c.fotoId,fotoCutId:c.fotoCutId}; });
     const keep={tab:S.tab, zoomTela:S.zoomTela, ajOcultos:S.ajOcultos};
@@ -3680,8 +3684,9 @@ function nuvemReceber(snap){
     try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
     if(typeof writeFile==="function") writeFile(JSON.stringify(S));
     fullRender(); aplicaZoom(); avisoNuvem(); nuvemFotos();
-  } else { S.nuvemVisto=true; if((S.editadoEm||0) > (r.editadoEm||0)) nuvemEnviar(local,true); }
+  } else { marcaVisto(); if((S.editadoEm||0) > (r.editadoEm||0)) nuvemEnviar(local,true); }
 }
+function marcaVisto(){ if(S.nuvemVisto) return; S.nuvemVisto=true; try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function avisoNuvem(){ const el=$("syncAviso"); if(!el) return; if(!NV.aviso){ el.innerHTML=""; return; }
   el.innerHTML=`<div class="hint" style="margin:0 0 14px;border:1px solid var(--border)"><b>☁️ Dados sincronizados.</b> Este aparelho passou a usar os dados da sua conta (os mais recentes, vindos de outro aparelho). As fotos daqui foram mantidas. Se algum valor daqui sumiu, você pode voltar para os dados deste aparelho.<div class="row" style="margin-top:10px"><button class="btn sm pri" id="syncOk">Manter assim</button><button class="btn sm" id="syncVolta">Usar os dados deste aparelho</button></div></div>`;
   $("syncOk").onclick=()=>{ NV.aviso=false; avisoNuvem(); };
@@ -3727,9 +3732,9 @@ function apagarAssets(c){ const ids=[c.fotoId,c.fotoCutId].filter(Boolean); dele
   if(!db||!id){ window.zwPerfilDecidido=true; textoSalvo(); return; }
   try{ NV.ref=db.doc("data/users/"+id+"/estado"); }catch(e){ return; }
   NV.ok=true; textoSalvo();
-  const t=setTimeout(()=>{ NV.estado="offline"; textoSalvo(); },10000);
-  NV.ref.onSnapshot(snap=>{ if(!snap.metadata.fromCache){ clearTimeout(t); NV.estado=""; } nuvemReceber(snap); textoSalvo(); },
-    err=>{ clearTimeout(t); NV.ok=false; textoSalvo(); });
+  const t=setTimeout(()=>{ NV.estado="offline"; NV.lido=true; textoSalvo(); },10000);
+  NV.ref.onSnapshot(snap=>{ if(!snap.metadata.fromCache){ clearTimeout(t); NV.estado=""; } const antes=NV.lido; if(!snap.metadata.fromCache) NV.lido=true; nuvemReceber(snap); if(!antes&&NV.lido) save(); textoSalvo(); },
+    err=>{ clearTimeout(t); NV.ok=false; NV.lido=true; textoSalvo(); });
   nuvemFotos();
 })();
 try{ fullRender(); }catch(e){ console.error(e); throw e; }
