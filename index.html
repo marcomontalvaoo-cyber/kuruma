@@ -1659,11 +1659,14 @@ function calc(){
   return {c,n,taxa,ent,C,base,com,pagoCom,cn,ap,sal,casa,ipvaM,extraOrc,carroMes,sobra,sobraApp:sobra+ap.lucro,
     jurosBase:C.total-C.saldo, jurosCom:pagoCom-C.saldo};
 }
-function situacao(ratio,sobra,comApp){
+function situacao(ratio,sobra,comApp,cobre){
+  /* com renda extra: o que importa é quanto do carro o app paga e se o mês fecha com folga */
   if(comApp){ if(sobra<0) return ["bad","Não fecha o mês nem com a renda extra"];
-    if(ratio>0.4) return ["warn","Com a renda extra fecha, mas a parcela ainda pesa"];
-    if(ratio>0.3) return ["warn","Com a renda extra fecha; parcela acima de 30% da renda"];
-    return ["good","Com a renda extra, fica tranquilo"]; }
+    const p=Math.round(Math.min(1,cobre||0)*100);
+    if(cobre>=1) return ["good","Com a renda extra, não pesa: o app paga o carro todo e ainda sobra"];
+    if(cobre>=0.6&&ratio<=0.4) return ["good",`Com a renda extra fica leve: o app paga ${p}% do carro`];
+    if(ratio<=0.3) return ["good","Com a renda extra, fica tranquilo"];
+    return ["warn",`A renda extra ajuda (paga ${p}% do carro), mas a parcela ainda pesa`]; }
   if(sobra<0) return ["bad","Não fecha o mês sem renda extra"];
   if(ratio>0.4) return ["warn","Fecha o mês, mas a parcela pesa"];
   if(ratio>0.3) return ["warn","Atenção: parcela acima de 30% do salário"];
@@ -2556,7 +2559,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.classList&
 { const nr=novosRender; novosRender=function(t,R){ nr(t,R);
     if(t==="entrada") rMeta(R); if(t==="logan") rLoganVenda(R); if(t==="fin") eSeIni(R);
     if(t==="painel"){ const comApp=S.painelRenda==="app", renda=R.sal+(comApp?Math.max(0,R.ap.lucro||0):0), ratio=renda?R.C.parcela/renda:0;
-      rFrase(R,situacao(ratio,comApp?R.sobraApp:R.sobra,comApp),ratio); }
+      rFrase(R,situacao(ratio,comApp?R.sobraApp:R.sobra,comApp,R.carroMes?Math.max(0,R.ap.lucro||0)/R.carroMes:0),ratio); }
     glAgenda(); };
   const nf0=novosFull; novosFull=function(){ montarNovos2(); nf0(); }; }
 /* ---- alertas de mudança: FIPE e taxas (Mika se surpreende e o app avisa no computador) ---- */
