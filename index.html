@@ -626,7 +626,17 @@ body.ajuda-mascote .tab > h1{cursor:help}
 [data-olhos="hetero"] :is(#otto,.mkPrev) .olhoD [fill="#e3202a"],[data-olhos="hetero"] :is(#otto,.mkPrev) .olD,[data-olhos="hetero"] :is(#otto,.mkPrev) circle[cx="115"][fill="#e3202a"],[data-olhos="hetero"] .mikaVoo ellipse[cx="311"]{fill:#f0a22e}
 [data-olhos="hetero"] :is(#otto,.mkPrev) .olhosFeliz path[d^="M106"]{stroke:#f0a22e}
 
-/* ---- Mika dançando (contagem das férias) ---- */
+/* ---- Mika na praia (contagem das férias): cadeira, guarda-sol, óculos e água de coco ---- */
+#mkPalco .fundoPraia,#mkPalco .cadeira,#mkPalco .coco,#mkPalco .oculosPraia{display:none}
+#otto.praia #mkPalco{display:block}#otto.praia #ottoAv{display:none}
+#otto.praia #mkPalco .fundoPraia,#otto.praia #mkPalco .cadeira,#otto.praia #mkPalco .coco,#otto.praia #mkPalco .oculosPraia{display:inline}
+#otto.praia #mkPalco .acc,#otto.praia #mkPalco .pBroche,#otto.praia #mkPalco .aceno,#otto.praia #mkPalco .brilhos,#otto.praia #mkPalco .gota{display:none!important}
+#otto.praia #mkPalco .olhos,#otto.praia #mkPalco .olhosFeliz,#otto.praia #mkPalco .olhosSurp{opacity:0!important}
+#otto.praia #mkPalco .mkCorpo{mask:none;transform-box:view-box;transform-origin:100px 250px;transform:translate(8px,-12px) rotate(-12deg) scale(.8)}
+#otto.praia #mkPalco .ondas{animation:mkOnda 2.6s ease-in-out infinite alternate}
+#otto.praia #mkPalco .solPraia{transform-box:fill-box;transform-origin:center;animation:mkSolP 2.4s ease-in-out infinite alternate}
+@keyframes mkOnda{to{transform:translateX(7px)}}@keyframes mkSolP{to{transform:scale(1.25);opacity:.25}}
+/* ---- Mika dançando ---- */
 #mkPalco .fundoDanca,#mkPalco .terno,#mkPalco .fedora,#mkPalco .notas{display:none}
 #otto.danca #mkPalco{display:block}#otto.danca #ottoAv{display:none}
 #otto.danca #mkPalco .fundoDanca,#otto.danca #mkPalco .terno,#otto.danca #mkPalco .fedora,#otto.danca #mkPalco .notas{display:inline}
@@ -2719,9 +2729,9 @@ function msgFerias(x){ const quando=fmtD(x.i);
 window.zwDiasFerias=diasFerias;
 window.zwAvisoFerias=function(forcar){ const x=diasFerias(); if(!x) return; const hoje=new Date().toISOString().slice(0,10);
   if(!forcar){ try{ if(localStorage.getItem("zweitwagen-ferias-aviso")===hoje) return; localStorage.setItem("zweitwagen-ferias-aviso",hoje); }catch(_){} }
-  const [t,m]=msgFerias(x); mikaR("danca",t,m); };
+  const [t,m]=msgFerias(x); mikaR("praia",t,m); };
 function rPillFerias(){ const st=$("pStatus"); if(!st) return; let el=$("pillFerias"); const x=diasFerias();
-  if(!x){ if(el) el.remove(); return; } if(!el){ st.insertAdjacentHTML("afterend",`<button type="button" class="pillFerias" id="pillFerias" title="Ver a Mika comemorar"></button>`); el=$("pillFerias"); }
+  if(!x){ if(el) el.remove(); return; } if(!el){ st.insertAdjacentHTML("afterend",`<button type="button" class="pillFerias" id="pillFerias" title="Ver a Mika na praia"></button>`); el=$("pillFerias"); }
   el.innerHTML= x.durante? "🏖️ <b>De férias!</b>" : x.d===0? "🏖️ <b>Férias hoje!</b>" : `🏖️ <b>${x.d}</b> ${x.d===1?"dia":"dias"} para as férias`; }
 document.addEventListener("click",e=>{ if(e.target.closest("#pillFerias")) window.zwAvisoFerias(true); });
 { const nr=novosRender; novosRender=function(t,R){ nr(t,R); if(t==="painel") rPillFerias(); }; }
@@ -3786,12 +3796,27 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
     <radialGradient id="${p}Nub" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#eef1f6"/><stop offset="1" stop-color="#c9d0dc"/></radialGradient>
     <linearGradient id="${p}Fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <linearGradient id="${p}Lente" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a5e"/><stop offset="1" stop-color="#c2306a"/></linearGradient>
+    <linearGradient id="${p}Ceu2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8ee"/><stop offset="1" stop-color="#d4f0ff"/></linearGradient>
+    <clipPath id="${p}Cir"><circle cx="100" cy="142" r="98"/></clipPath>
     <mask id="${p}M"><rect x="-40" y="-20" width="280" height="300" fill="${u("Fade")}"/></mask>
   </defs>
   ${fundo||""}
   ${grande?`<g class="fundoDanca"><circle cx="100" cy="142" r="98" fill="#1d1036"/><path d="M100 30L40 232H160Z" fill="#fff" opacity=".13"/><path d="M100 30L66 232H134Z" fill="#fff" opacity=".12"/><circle cx="100" cy="30" r="6" fill="#fff8c4"/>
     <g class="estrelas" fill="#f2b600"><path class="e1" d="M30 90l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path class="e2" d="M170 80l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#ff5fa2"/><path class="e3" d="M162 170l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#8fd3ff"/></g>
     <ellipse cx="100" cy="252" rx="86" ry="10" fill="#3a2466"/><path d="M20 250h160" stroke="#f2b600" stroke-width="1.4" opacity=".6"/></g>
+  <g class="fundoPraia" clip-path="url(#${p}Cir)"><rect x="0" y="40" width="200" height="130" fill="${u("Ceu2")}"/>
+    <circle class="solPraia" cx="160" cy="80" r="20" fill="#fff3a8" opacity=".45"/><circle cx="160" cy="80" r="13" fill="#ffd84d"/>
+    <path d="M118 66q6-4 12 0 5-3 9 1" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+    <rect x="0" y="158" width="200" height="44" fill="#2a86cf"/><rect x="0" y="158" width="200" height="7" fill="#63b6ec"/>
+    <g class="ondas" stroke="#e8f7ff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".85"><path d="M14 174q6-4 12 0t12 0"/><path d="M128 170q6-4 12 0t12 0"/><path d="M70 186q6-4 12 0t12 0"/><path d="M158 190q6-4 12 0"/></g>
+    <path d="M0 200Q60 190 100 194T200 196V260H0Z" fill="#f2d29a"/><path d="M0 206Q70 198 120 204T200 204" stroke="#e2bc78" stroke-width="1.4" fill="none"/>
+    <g fill="#d9b06c"><circle cx="30" cy="226" r="1.3"/><circle cx="58" cy="236" r="1"/><circle cx="150" cy="228" r="1.2"/><circle cx="176" cy="216" r="1"/><circle cx="120" cy="238" r="1.1"/></g>
+    <path d="M168 230l6-6 6 6" fill="none" stroke="#e07a5f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44 240L58 66" stroke="#7a4a22" stroke-width="3.4" stroke-linecap="round"/>
+    <g stroke="#1a1a1a" stroke-width="1.3" stroke-linejoin="round"><path d="M58 52L-6 96Q8 92 22 97Z" fill="#d4211b"/><path d="M58 52L22 97Q38 91 52 97Z" fill="#fff7ec"/><path d="M58 52L52 97Q68 91 84 97Z" fill="#d4211b"/><path d="M58 52L84 97Q100 91 116 98Z" fill="#fff7ec"/><path d="M58 52L116 98Q128 94 132 100Z" fill="#d4211b"/></g>
+    <circle cx="58" cy="51" r="3" fill="#f2b600" stroke="#1a1a1a" stroke-width="1"/>
+    <g class="cadeiraPe"><path d="M150 226L198 214" stroke="#7a4a22" stroke-width="3" stroke-linecap="round"/><path d="M150 233L198 221" stroke="#f2b600" stroke-width="9"/><path d="M150 233L198 221" stroke="#d4211b" stroke-width="9" stroke-dasharray="6 6"/><path d="M158 238l-6 12M190 230l6 12" stroke="#7a4a22" stroke-width="3" stroke-linecap="round"/></g>
+  </g>
   <g class="fundoFesta"><circle cx="100" cy="142" r="98" fill="${u("Ceu")}"/>
     <g class="estrelas" fill="#fff"><path class="e1" d="M28 86l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path class="e2" d="M172 110l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#ffd6ef"/><path class="e3" d="M156 60l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/><path class="e1" d="M30 170l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#ffd86e"/>
     <circle class="e2" cx="60" cy="56" r="1.3"/><circle class="e3" cx="166" cy="178" r="1.4"/><circle class="e1" cx="182" cy="146" r="1"/><circle class="e2" cx="18" cy="128" r="1.1"/><circle class="e3" cx="112" cy="46" r="1"/></g>
@@ -3801,6 +3826,7 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
     <g class="chuva" stroke="#9aa6bb" stroke-width="1.6" stroke-linecap="round"><path d="M30 76l-4 10M48 56l-4 10M160 66l-4 10M176 102l-4 10M22 136l-4 10M180 156l-4 10"/></g>
     <path d="M36 62q4-12 18-10 6-10 20-4 14-2 14 10 8 4 2 12H40q-10-2-4-8z" fill="#aeb7c7"/></g>`:""}
   <g ${grande?`mask="url(#${p}M)"`:""} class="mkCorpo">
+  ${grande?`<g class="cadeira"><path d="M38 262L34 140M162 262L166 140" stroke="#7a4a22" stroke-width="4.5" stroke-linecap="round"/><path d="M38 146H162L160 258H40Z" fill="#f2b600" stroke="#1a1a1a" stroke-width="1.4" stroke-linejoin="round"/><path d="M58 146V258M96 146V258M134 146V258" stroke="#d4211b" stroke-width="14"/><path d="M38 146H162" stroke="#7a4a22" stroke-width="5" stroke-linecap="round"/></g>`:""}
   <g class="rgRabo"><path class="raboO" d="M60 246C30 246 16 220 24 190c4-16 0-28-8-36" fill="none" stroke="#000" stroke-width="30" stroke-linecap="round"/><path class="raboI" d="M60 246C30 246 16 220 24 190c4-16 0-28-8-36" fill="none" stroke="${u("Pelo")}" stroke-width="26" stroke-linecap="round"/><path class="raboP" d="M20 170c0-8-2-12-4-16" fill="none" stroke="#fff7ec" stroke-width="25" stroke-linecap="round"/></g>
   <g class="rgTronco">
     <path d="M60 252C50 216 64 170 100 166 136 170 150 216 140 252Z" fill="${u("Pelo")}" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/>
@@ -3845,6 +3871,7 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
         <g class="olhos">${olho(85,"E")}${olho(115,"D")}</g>
         <g class="palp">${meio(85)}${meio(115)}</g>
         <g class="acc ac-sol"><path d="M66 99h30q3 0 3 3v4q-1 12-16 12-14 0-17-11v-5q0-3 0-3z" fill="${u("Lente")}" stroke="#d4211b" stroke-width="3" stroke-linejoin="round"/><path d="M134 99h-30q-3 0-3 3v4q1 12 16 12 14 0 17-11v-5q0-3 0-3z" fill="${u("Lente")}" stroke="#d4211b" stroke-width="3" stroke-linejoin="round"/><path d="M98 102q2-3 4 0" stroke="#d4211b" stroke-width="3" fill="none"/><path d="M66 101l-20-6M134 101l20-6" stroke="#d4211b" stroke-width="3" stroke-linecap="round"/><path d="M71 103l9 10M76 102l5 6M109 103l9 10M114 102l5 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></g>
+        ${grande?`<g class="oculosPraia"><path d="M64 98h32q3 0 3 3v5q-1 13-17 13-15 0-18-12v-6q0-3 0-3z" fill="#141418" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/><path d="M136 98h-32q-3 0-3 3v5q1 13 17 13 15 0 18-12v-6q0-3 0-3z" fill="#141418" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/><path d="M98 101q2-3 4 0" stroke="#000" stroke-width="3" fill="none"/><path d="M64 100l-20-6M136 100l20-6" stroke="#000" stroke-width="3" stroke-linecap="round"/><path d="M70 103l8 9M75 102l4 5M108 103l8 9M113 102l4 5" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>`:""}
         <g class="acc ac-redondo"><circle cx="85" cy="108" r="13.5" fill="#fff" fill-opacity=".16" stroke="#f2b600" stroke-width="2.8"/><circle cx="115" cy="108" r="13.5" fill="#fff" fill-opacity=".16" stroke="#f2b600" stroke-width="2.8"/><path d="M98 105q2-3 4 0" stroke="#f2b600" stroke-width="2.6" fill="none"/><path d="M71.5 105l-24-7M128.5 105l24-7" stroke="#f2b600" stroke-width="2.6" stroke-linecap="round"/><path d="M78 100q4-3 8-2M108 100q4-3 8-2" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/></g>
         <g class="acc ac-coracao"><path d="M85 120c-12-8-17-14-17-20 0-5 4-8 8-8 4 0 7 3 9 6 2-3 5-6 9-6 4 0 8 3 8 8 0 6-5 12-17 20z" fill="#ff5fa2" fill-opacity=".92" stroke="#b0144f" stroke-width="2.2" stroke-linejoin="round"/><path d="M115 120c-12-8-17-14-17-20 0-5 4-8 8-8 4 0 7 3 9 6 2-3 5-6 9-6 4 0 8 3 8 8 0 6-5 12-17 20z" fill="#ff5fa2" fill-opacity=".92" stroke="#b0144f" stroke-width="2.2" stroke-linejoin="round"/><path d="M68 100l-20-5M132 100l20-5" stroke="#b0144f" stroke-width="2.6" stroke-linecap="round"/><path d="M74 98q3-3 6-2M104 98q3-3 6-2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>
         <g class="olhosSurp"><circle cx="85" cy="107" r="10" fill="${VM}" stroke="#000" stroke-width="2"/><circle cx="115" cy="107" r="10" fill="${VM}" stroke="#000" stroke-width="2"/><circle cx="88.5" cy="104" r="3" fill="#fff"/><circle cx="111.5" cy="104" r="3" fill="#fff"/></g>
@@ -3869,6 +3896,10 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
       <g class="suspiro"><path d="M152 136q10-4 16 2 6 0 6 6-2 6-10 5-8 4-14-2-4-6 2-11z" fill="#fff" stroke="#9aa6bb" stroke-width="1.2"/><text x="162" y="146" font-size="8" text-anchor="middle" fill="#6b7590" font-family="system-ui,sans-serif" font-weight="700">ふぅ</text></g>`:""}
     </g>
   </g>
+  ${grande?`<g class="coco"><path d="M148 206C150 192 146 180 138 172" stroke="#000" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M148 206C150 192 146 180 138 172" stroke="${u("Pelo")}" stroke-width="13.5" fill="none" stroke-linecap="round"/>
+    <path d="M131 146L108 133" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M131 146L108 133" stroke="#d4211b" stroke-width="3.4" stroke-dasharray="3 3" stroke-linecap="round"/>
+    <circle cx="136" cy="156" r="14" fill="#5aa832" stroke="#1a1a1a" stroke-width="1.5"/><path d="M126 150q10 8 22 2" stroke="#3f7f22" stroke-width="1.4" fill="none"/><ellipse cx="134" cy="146" rx="6" ry="2.6" fill="#f5f1dc" stroke="#1a1a1a" stroke-width="1"/><path d="M142 150q3 4 2 9" stroke="#bde39a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="137" cy="169" rx="9.5" ry="8" fill="#3a2a22" stroke="#000" stroke-width="1.4"/><ellipse cx="137" cy="170.5" rx="4" ry="3.2" fill="#f4a9bd"/></g>`:""}
   <g class="aceno"><g transform="translate(-18 6)"><path d="M146 186L156 150" stroke="#000" stroke-width="17" stroke-linecap="round"/><path d="M146 186L156 150" stroke="${u("Pelo")}" stroke-width="13.5" stroke-linecap="round"/><ellipse cx="157" cy="146" rx="10" ry="9" fill="#3a2a22" stroke="#000" stroke-width="1.5"/><ellipse cx="157" cy="148" rx="4.2" ry="3.4" fill="#f4a9bd"/><circle cx="151.5" cy="141" r="1.9" fill="#f4a9bd"/><circle cx="157" cy="139" r="1.9" fill="#f4a9bd"/><circle cx="162.5" cy="141" r="1.9" fill="#f4a9bd"/></g></g>
   </g>
   <g class="brilhos" fill="#f2b600" stroke="#1a1a1a" stroke-width=".7" stroke-linejoin="round">
@@ -3899,7 +3930,7 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
     let piscaEm=0, piscaT=-1, duplo=false, orelhaEm=0, est="", rect=null, rectEm=-9, fase=0, olharEm=0, olharAlvo=[0,0], tEnt=0, dormia=false;
     const REST=[180,-158,-120,-96,-86,-98,-124], SEG=18;
     function rabo(dt,st,yaw){
-      M.rA.a=st==="danca"?12:st==="festa"?18:st==="relax"?4:st==="surpresa"?5:8; M.rW.a=st==="danca"?4.2:st==="festa"?8.5:st==="relax"?1.4:st==="surpresa"?14:2.4; M.rD.a=st==="relax"?1:0;
+      M.rA.a=st==="praia"?3:st==="danca"?12:st==="festa"?18:st==="relax"?4:st==="surpresa"?5:8; M.rW.a=st==="praia"?1.3:st==="danca"?4.2:st==="festa"?8.5:st==="relax"?1.4:st==="surpresa"?14:2.4; M.rD.a=st==="relax"?1:0;
       passo(M.rA,dt); passo(M.rW,dt); passo(M.rD,dt); fase+=M.rW.x*dt;
       let x=62-yaw*3,y=246; const pts=[[x,y]];
       for(let i=0;i<REST.length;i++){ const k=i/(REST.length-1);
@@ -3912,7 +3943,7 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
       if(P.rP){ const n=pts.length; let d2=`M${f2(pts[n-3][0])} ${f2(pts[n-3][1])}`; for(let i=n-3;i<n-1;i++){ const p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2; d2+=`C${f2(p1[0]+(p2[0]-p0[0])/6)} ${f2(p1[1]+(p2[1]-p0[1])/6)} ${f2(p2[0]-(p3[0]-p1[0])/6)} ${f2(p2[1]-(p3[1]-p1[1])/6)} ${f2(p2[0])} ${f2(p2[1])}`; } P.rP.setAttribute("d",d2); } }
     const esc2=(el,sx,cx,cy)=>el&&el.setAttribute("transform",`translate(${cx} ${cy}) scale(${f2(sx*1000)/1000} 1) translate(${-cx} ${-cy})`);
     return function(t,dt){
-      const st=otto.classList.contains("danca")?"danca":otto.classList.contains("festa")?"festa":otto.classList.contains("relax")?"relax":otto.classList.contains("surpresa")?"surpresa":"idle";
+      const st=otto.classList.contains("praia")?"praia":otto.classList.contains("danca")?"danca":otto.classList.contains("festa")?"festa":otto.classList.contains("relax")?"relax":otto.classList.contains("surpresa")?"surpresa":"idle";
       const dorme=otto.classList.contains("dorme"), pensa=otto.classList.contains("pensa"), acena=otto.classList.contains("acena");
       if(grande?st==="idle":st!=="idle"){ est=""; return; }
       const fala=otto.classList.contains("fala");
@@ -3931,6 +3962,7 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
         ty=-13*b; sq=1+.09*(b-.3); tr=5*sw; hr=-5*sw+4*Math.sin(Math.PI*p*.5); hy=-1.5*b; hx=2*sw; oe=10-20*b; od=-10+20*b; yaw=.75*sw; pit=-.25*b; }
       else if(st==="relax"){ const s=Math.sin(t*1.5), sus=Math.pow(Math.max(0,Math.sin(t*.85)),8);
         ty=3+1.4*s-5*sus; tr=-1.6+.8*s; hr=7+2*s-4*sus; hy=3-sus*1.5; hx=-1.2; oe=-34+3*s; od=34-3*s; sq=1-.012*s+.02*sus; yaw=-.35+.1*s; pit=.7-.3*sus; }
+      else if(st==="praia"){ const s=Math.sin(t*1.1); ty=0; tr=0; hr=-4+1.4*s; hy=0; hx=0; oe=-3+1.5*s; od=3-1.5*s; yaw=.18; pit=.06; sq=1+.012*Math.sin(t*1.6); }
       else if(st==="danca"){ const p=t*2.1, s1=Math.sin(Math.PI*p); ty=-2.2*Math.abs(s1); tr=-6+1.6*s1; hr=-4+7*Math.sin(Math.PI*p*.5); hy=-1*Math.abs(s1); hx=2*Math.sin(t*.9); oe=4-6*Math.abs(s1); od=-4+6*Math.abs(s1); yaw=-.55*Math.cos(t*.9); pit=-.15; sq=1+.02*Math.abs(s1); }
       else if(st==="surpresa"){ const k=Math.exp(-(t-tEnt)*2.2); ty=-3; sq=1.05; hr=Math.sin((t-tEnt)*26)*5*k; oe=9; od=-9; yaw=Math.sin((t-tEnt)*26)*.25*k; pit=-.2; tr=Math.sin((t-tEnt)*22)*2*k; }
       else { ty=resp*.8; sq=1+resp*.008; hr=M.lx.x*4+Math.sin(t*.7)*1.2; hx=M.lx.x*1.5; hy=M.ly.x*1.2+resp*.5; yaw=M.lx.x; pit=M.ly.x;
@@ -4233,14 +4265,14 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
     bal.innerHTML=`<div class="quem">${d.quem||"Mika explica"}</div>${d.tit?`<div class="tit">${esc(d.tit)}</div>`:""}<div class="txt">${d.html}</div>${d.extra||""}`;
     bal.classList.add("on"); otto.classList.add("fala"); clearTimeout(otto._f); otto._f=setTimeout(()=>otto.classList.remove("fala"),Math.min(7000,900+limpa(bal.textContent).length*40));
     fixo=!!manter; }
-  function esconde(){ if(reacaoAberta) otto.classList.remove("festa","relax","surpresa","danca"); reacaoAberta=false; bal.classList.remove("on"); otto.classList.remove("fala"); if(atual) atual.el.classList.remove("otto-alvo"); atual=null; fixo=false; }
+  function esconde(){ if(reacaoAberta) otto.classList.remove("festa","relax","surpresa","danca","praia"); reacaoAberta=false; bal.classList.remove("on"); otto.classList.remove("fala"); if(atual) atual.el.classList.remove("otto-alvo"); atual=null; fixo=false; }
   let tReacao=null;
-  bal.addEventListener("click",e=>{ if(e.target.closest("[data-fecha-reacao]")){ e.stopPropagation(); otto.classList.remove("festa","relax","surpresa","danca"); esconde(); } });
+  bal.addEventListener("click",e=>{ if(e.target.closest("[data-fecha-reacao]")){ e.stopPropagation(); otto.classList.remove("festa","relax","surpresa","danca","praia"); esconde(); } });
   window.mikaReage=function(tipo,tit,txt){ if(modo!=="mascote") return;
-    otto.classList.remove("festa","relax","surpresa","danca","dorme","acena"); void otto.offsetWidth; otto.classList.add(tipo); atividade();
-    som(tipo==="festa"||tipo==="danca"?"festa":tipo==="relax"?"triste":"susto");
+    otto.classList.remove("festa","relax","surpresa","danca","praia","dorme","acena"); void otto.offsetWidth; otto.classList.add(tipo); atividade();
+    som(tipo==="festa"||tipo==="danca"||tipo==="praia"?"festa":tipo==="relax"?"triste":"susto");
     clearTimeout(tShow); clearTimeout(tHide);
-    mostra({el:av, tit, html:esc(txt), quem: tipo==="danca"?"Mika dança!":tipo==="festa"?"Mika comemora!":tipo==="surpresa"?"Mika levou um susto!":"Mika suspira…", extra:`<div class="acoes"><button class="btn sm" type="button" data-fecha-reacao>Fechar</button></div>`},true);
+    mostra({el:av, tit, html:esc(txt), quem: tipo==="praia"?"Mika curte a praia!":tipo==="danca"?"Mika dança!":tipo==="festa"?"Mika comemora!":tipo==="surpresa"?"Mika levou um susto!":"Mika suspira…", extra:`<div class="acoes"><button class="btn sm" type="button" data-fecha-reacao>Fechar</button></div>`},true);
     reacaoAberta=true;
     clearTimeout(tReacao); if(!podeHover) tReacao=setTimeout(()=>{ if(reacaoAberta) esconde(); },12000);
     if((tipo==="festa"||tipo==="danca")&&!RM.matches) requestAnimationFrame(confete); };
@@ -4313,7 +4345,7 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
   let miniN=0; window.mikaMini=function(cab,ros){ miniN++; return `<div class="mkPrev" data-cab="${cab||""}" data-ros="${ros||""}">`+mikaArte("mP"+miniN,"22 8 156 156",`<rect x="22" y="8" width="156" height="156" fill="#fff"/><circle cx="152" cy="40" r="28" fill="#d4211b"/>`,false)+`</div>`; };
   try{ if(document.getElementById("acGrid")&&document.querySelector('section.tab[data-tab="conq"].on')) window.zwRender&&window.zwRender(); }catch(e){}
   // tour da primeira vez
-  window.mikaTour=function(forcar){ if(modo!=="mascote") return; if(reacaoAberta){ otto.classList.remove("festa","relax","surpresa","danca"); reacaoAberta=false; } const vis=el=>el&&el.offsetParent!==null;
+  window.mikaTour=function(forcar){ if(modo!=="mascote") return; if(reacaoAberta){ otto.classList.remove("festa","relax","surpresa","danca","praia"); reacaoAberta=false; } const vis=el=>el&&el.offsetParent!==null;
     const nav=vis($("nav"))?$("nav"):$("tabbar"), passos=[
       [av,"Oi, eu sou a Mika, a raposinha do Kuruma! 🦊","Vou te mostrar o app rapidinho. Leva menos de um minuto."],
       [nav,"Menu","Aqui ficam as abas. No <b>Modo simples</b> aparecem só as essenciais; “Mostrar tudo” traz o resto."],
