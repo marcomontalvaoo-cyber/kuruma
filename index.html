@@ -552,6 +552,8 @@ body.ajuda-mascote .tab > h1{cursor:help}
 .mkRosto[data-humor="bad"] .olhos,.mkRosto[data-humor="bad"] .sobr,.mkRosto[data-humor="bad"] .bocaF{display:none}.mkRosto[data-humor="bad"] .palp,.mkRosto[data-humor="bad"] .sobrT,.mkRosto[data-humor="bad"] .bocaT{display:inline}
 @media (max-width:600px){.frase{font-size:13.5px;padding:10px 12px}.frase .fPct,.frase .fExtra{display:none}.frase .fIco .mkPrev{width:38px;height:38px}}.frase.good{box-shadow:4px 4px 0 var(--good)}.frase.warn{box-shadow:4px 4px 0 #f2b600}.frase.bad{box-shadow:4px 4px 0 #d4211b}
 .frase b{color:#000}
+.frase .fRenda{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.frase .fRenda button{font:600 12.5px/1 inherit;font-family:inherit;padding:6px 10px;border-radius:99px;border:1.5px solid #111;background:#fff;color:#111;cursor:pointer}
+.frase .fRenda button.on{background:#111;color:#fff}.frase .fAviso{display:block;font-size:12.5px;color:#6b5a00;margin-top:4px}
 .eSe{display:grid;grid-template-columns:1fr 1fr;gap:14px}.eSe label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text-2)}.eSe label b{color:var(--text);font-size:14px}
 .eSe input[type=range]{width:100%;accent-color:#d4211b}
 .gl{border-bottom:2px dotted #d4211b;cursor:help;border-radius:2px}.gl:hover,.gl:focus{background:color-mix(in srgb,#d4211b 12%,transparent);outline:none}
@@ -1657,7 +1659,11 @@ function calc(){
   return {c,n,taxa,ent,C,base,com,pagoCom,cn,ap,sal,casa,ipvaM,extraOrc,carroMes,sobra,sobraApp:sobra+ap.lucro,
     jurosBase:C.total-C.saldo, jurosCom:pagoCom-C.saldo};
 }
-function situacao(ratio,sobra){
+function situacao(ratio,sobra,comApp){
+  if(comApp){ if(sobra<0) return ["bad","Não fecha o mês nem com a renda extra"];
+    if(ratio>0.4) return ["warn","Com a renda extra fecha, mas a parcela ainda pesa"];
+    if(ratio>0.3) return ["warn","Com a renda extra fecha; parcela acima de 30% da renda"];
+    return ["good","Com a renda extra, fica tranquilo"]; }
   if(sobra<0) return ["bad","Não fecha o mês sem renda extra"];
   if(ratio>0.4) return ["warn","Fecha o mês, mas a parcela pesa"];
   if(ratio>0.3) return ["warn","Atenção: parcela acima de 30% do salário"];
@@ -2512,8 +2518,12 @@ function rFrase(R,sit,ratio){ const el=$("pFrase"); if(!el) return; const c=R.c,
   let ic=emo; try{ if(window.mikaRosto) ic=window.mikaRosto(sit[0]); }catch(e){}
   el.className="frase "+sit[0];
   /* curta de propósito: no celular cabe em 2–3 linhas */
-  el.innerHTML=`<span class="fIco">${ic}</span><span><b>${esc(c.nome)}</b> · ${R.n}x de <b>${fm(R.C.parcela)}</b> <span class="fPct">(${pc(ratio,0)} do salário)</span> · sobra <b>${fm0(R.sobra)}</b>/mês. <span class="fSit">${sit[1]}.</span>`
-    +(melhor&&meu.total-melhor.r.total>1000?`<span class="fExtra"> ${esc(melhor.x.nome)}: ${fm0(meu.total-melhor.r.total)} mais barato no total.</span>`:"")+`</span>`; }
+  const comApp=S.painelRenda==="app", lucro=Math.max(0,R.ap.lucro||0), sobra=comApp?R.sobraApp:R.sobra;
+  const seg=`<span class="fRenda" role="group" aria-label="Renda usada na conta"><button type="button" data-prenda="sal" class="${comApp?"":"on"}">Só salário</button><button type="button" data-prenda="app" class="${comApp?"on":""}">Salário + renda extra</button></span>`;
+  const semApp= comApp&&!(lucro>0)? ` <span class="fAviso">Preencha a aba Renda extra para a Mika contar com esse dinheiro.</span>` : "";
+  el.innerHTML=`<span class="fIco">${ic}</span><span class="fTxt"><b>${esc(c.nome)}</b> · ${R.n}x de <b>${fm(R.C.parcela)}</b> <span class="fPct">(${pc(ratio,0)} ${comApp?"da renda":"do salário"})</span> · sobra <b>${fm0(sobra)}</b>/mês${comApp&&lucro>0?`<span class="fPct"> (com ${fm0(lucro)} do app)</span>`:""}. <span class="fSit">${sit[1]}.</span>${semApp}`
+    +(melhor&&meu.total-melhor.r.total>1000?`<span class="fExtra"> ${esc(melhor.x.nome)}: ${fm0(meu.total-melhor.r.total)} mais barato no total.</span>`:"")+seg+`</span>`; }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-prenda]"); if(!b) return; S.painelRenda=b.dataset.prenda; save(); render(); });
 /* ---- glossário com a Mika ---- */
 const GLOSS={
   "CET":"<b>Custo Efetivo Total</b>: o custo real do financiamento por mês ou ano, somando juros, IOF e tarifas. É o número certo para comparar propostas. Ex.: taxa de 1,8% pode virar CET de 2,1%.",
@@ -2545,7 +2555,8 @@ document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.classList&
 /* ---- ligar tudo ao render ---- */
 { const nr=novosRender; novosRender=function(t,R){ nr(t,R);
     if(t==="entrada") rMeta(R); if(t==="logan") rLoganVenda(R); if(t==="fin") eSeIni(R);
-    if(t==="painel"){ const ratio=R.sal?R.C.parcela/R.sal:0; rFrase(R,situacao(ratio,R.sobra),ratio); }
+    if(t==="painel"){ const comApp=S.painelRenda==="app", renda=R.sal+(comApp?Math.max(0,R.ap.lucro||0):0), ratio=renda?R.C.parcela/renda:0;
+      rFrase(R,situacao(ratio,comApp?R.sobraApp:R.sobra,comApp),ratio); }
     glAgenda(); };
   const nf0=novosFull; novosFull=function(){ montarNovos2(); nf0(); }; }
 /* ---- alertas de mudança: FIPE e taxas (Mika se surpreende e o app avisa no computador) ---- */
