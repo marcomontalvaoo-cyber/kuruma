@@ -3203,14 +3203,13 @@ function metaApp(R){
   const A=S.app, M=S.metaApp, m=mesAtual(), hoje=new Date(), diasMes=new Date(hoje.getFullYear(),hoje.getMonth()+1,0).getDate(), dHoje=hoje.getDate();
   const ini=A.inicio||"";
   if(!ini) return {meta:0,ganho:0,trab:0,restam:0,falta:0,porDia:0,media:0,prog:0,st:"sem",cls:"neu",txt:"",plano:A.dias||22,naoIniciado:true};
-  /* no mês em que começou, a meta automática é proporcional aos dias que sobravam */
-  let meta= M.valor>0? M.valor : Math.round((A.ganhoDia||0)*(A.dias||0));
-  if(!(M.valor>0)&&ini.slice(0,7)===m){ const dIni=+ini.slice(8,10); meta=Math.round(meta*(diasMes-dIni+1)/diasMes); }
+  /* meta do mês: o valor que a pessoa quer ganhar (ou ganho/dia × dias, se não digitou nada) */
+  const meta= M.valor>0? M.valor : Math.round((A.ganhoDia||0)*(A.dias||0));
   const doMes=(S.diario||[]).filter(d=>d&&d.data&&d.data.slice(0,7)===m&&d.data>=ini&&(d.ganho||0)>0);
   const ganho=doMes.reduce((a,d)=>a+(d.ganho||0),0), trab=new Set(doMes.map(d=>d.data)).size;
   const hojeFeito=doMes.some(d=>d.data===hojeISO());
-  let plano=Math.max(1,A.dias||22); const restamCal=diasMes-dHoje+(hojeFeito?0:1);
-  if(ini.slice(0,7)===m) plano=Math.max(1,Math.round(plano*(diasMes-(+ini.slice(8,10))+1)/diasMes));
+  /* dias de trabalho do mês, como a pessoa planejou (a meta diária é sempre meta ÷ esses dias) */
+  const plano=Math.max(1,A.dias||22); const restamCal=diasMes-dHoje+(hojeFeito?0:1);
   const restam=Math.max(0,Math.min(restamCal, plano-trab));
   const falta=Math.max(0,meta-ganho), media= trab? ganho/trab : 0, prog= meta? Math.min(1,ganho/meta) : 0;
   /* meta diária = meta do mês ÷ dias de trabalho. O que faltar num dia passa para o dia seguinte (e o que sobrar, desconta) */
@@ -3246,7 +3245,7 @@ function rMetaApp(R){ const el=$("appMetaRes"); if(!el) return; const card=$("ap
     <div class="mcGrid"><div class="mHoje"><span>${x.hojeFeito?"Meta de amanhã":"Meta de hoje"}</span><b>${x.falta?fm0(x.hojeFeito?x.metaAmanha:x.metaHoje):"—"}</b><small>${(()=>{ const aj=(x.hojeFeito?x.metaAmanha:x.metaHoje)-x.base; return !x.falta? "meta batida" : Math.abs(aj)<1? "meta normal do dia" : aj>0? `${fm0(x.base)} + ${fm0(aj)} que faltou` : `${fm0(x.base)} − ${fm0(-aj)} adiantado`; })()}</small></div>
       <div><span>Meta por dia</span><b>${fm0(x.base)}</b><small>${fm0(x.meta)} ÷ ${x.plano} dias</small></div>
       <div><span>Falta no mês</span><b>${fm0(x.falta)}</b><small>${x.trab} ${x.trab===1?"dia rodado":"dias rodados"}, ${x.restam} ${x.restam===1?"resta":"restam"}</small></div></div>
-    <p class="small muted" style="margin:10px 0 0">Rodando desde <b>${dataBR(A.inicio)}/${A.inicio.slice(0,4)}</b>. Conta com os ganhos do <b>Diário do app</b> e com os ${x.plano} dias de trabalho ${A.inicio.slice(0,7)===mesAtual()?"que sobraram neste primeiro mês":"por mês que você planeja"}. <button type="button" class="linkBtn" id="appPausar">Desfazer início</button></p>`;
+    <p class="small muted" style="margin:10px 0 0">Rodando desde <b>${dataBR(A.inicio)}/${A.inicio.slice(0,4)}</b>. A meta diária é a meta do mês dividida pelos ${x.plano} dias de trabalho que você planeja (mude em “Dias trabalhados no mês”, logo abaixo). O que faltar num dia passa para o seguinte. <button type="button" class="linkBtn" id="appPausar">Desfazer início</button></p>`;
   const b=$("metaAvisos"); if(b){ const p=("Notification" in window)?Notification.permission:"sem"; b.hidden= p==="granted"&&S.metaApp.avisos; b.textContent= p==="denied"? "🔕 Avisos bloqueados no navegador" : "🔔 Avisar no celular"; b.disabled=p==="denied"; }
   if(S.metaApp.avisos&&x.meta&&x.st!=="sem"){
     const corpo= x.st==="ok"? `Você bateu a meta de ${fm0(x.meta)} este mês!` : `Meta de ${x.hojeFeito?"amanhã":"hoje"}: ${fm0(x.hojeFeito?x.metaAmanha:x.metaHoje)}. Faltam ${fm0(x.falta)} para a meta do mês.`;
@@ -3324,7 +3323,7 @@ function rTestes(){ const el=$("testeRes"); if(!el) return; const T=testesContas
       <details class="fer"><summary><span>⏰ Se atrasar a parcela</span><span class="small muted">multa e juros</span></summary><div class="fields"><label class="f">Dias de atraso<input class="num" data-p="atraso.dias" data-t="int"></label></div><div id="ferAtraso"></div></details>
     </div></div>`;
     alvo? alvo.insertAdjacentHTML("beforebegin",h) : fin.insertAdjacentHTML("beforeend",h); }
-  const xa=$("xApp"); if(xa&&!$("appMetaCard")) xa.insertAdjacentHTML("afterbegin",`<div class="card" id="appMetaCard" style="margin-bottom:16px"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">🎯 Meta do mês</h2><label class="row small metaCab" style="gap:6px">Meta<input class="num" style="width:130px" data-p="metaApp.valor" data-t="money"></label></div>
+  const xa=$("xApp"); if(xa&&!$("appMetaCard")) xa.insertAdjacentHTML("afterbegin",`<div class="card" id="appMetaCard" style="margin-bottom:16px"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">🎯 Meta do mês</h2><label class="row small metaCab" style="gap:6px">Quanto quero ganhar no mês<input class="num" style="width:130px" data-p="metaApp.valor" data-t="money"></label></div>
       <div id="appMetaRes" style="margin-top:12px"></div><div class="row" style="margin-top:10px"><button class="btn sm" type="button" id="metaAvisos">🔔 Avisar no celular</button></div></div>`);
   const dados=sec("dados"); if(dados&&!$("testeCard")) dados.insertAdjacentHTML("beforeend",`<div class="card" id="testeCard" style="margin-top:16px"><h2>🧪 Conferência das contas</h2><div id="testeRes"></div></div>`);
 }; }
