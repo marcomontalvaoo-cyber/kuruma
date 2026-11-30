@@ -109,7 +109,7 @@ nav .ico{width:20px;text-align:center}
 .ferLin{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:6px 0;line-height:1.4}.ferLin .dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px;background:var(--text-3)}
 .ferLin .dot.good{background:#2e9e5b}.ferLin .dot.warn{background:#d99a1e}.ferLin .dot.bad{background:#d4211b}
 .metaBarra{position:relative;height:14px}.metaBarra>b{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:10.5px;color:var(--text-2)}
-#appMetaRes .mcGrid{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:520px){#appMetaRes .mcGrid{gap:6px}#appMetaRes .mcGrid>div{padding:8px 9px}#appMetaRes .mcGrid b{font-size:15px}#appMetaRes .mcGrid small{font-size:10.5px}}
+#appMetaRes .mcGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#appMetaRes .mHoje{background:rgba(212,33,27,.08);box-shadow:inset 0 0 0 1px rgba(212,33,27,.35)}#appMetaRes .mHoje b{color:#d4211b}@media (max-width:520px){#appMetaRes .mcGrid{gap:6px}#appMetaRes .mcGrid>div{padding:8px 9px}#appMetaRes .mcGrid b{font-size:15px}#appMetaRes .mcGrid small{font-size:10.5px}}
 .fdFundo{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;animation:fdIn .2s ease}
 @keyframes fdIn{from{opacity:0}to{opacity:1}}
 .fdCaixa{width:100%;max-width:400px;background:var(--surface,#fff);color:var(--text);border-radius:20px;padding:18px 18px 12px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px}
@@ -3212,16 +3212,24 @@ function metaApp(R){
   let plano=Math.max(1,A.dias||22); const restamCal=diasMes-dHoje+(hojeFeito?0:1);
   if(ini.slice(0,7)===m) plano=Math.max(1,Math.round(plano*(diasMes-(+ini.slice(8,10))+1)/diasMes));
   const restam=Math.max(0,Math.min(restamCal, plano-trab));
-  const falta=Math.max(0,meta-ganho), porDia= restam? falta/restam : falta, media= trab? ganho/trab : 0, prog= meta? Math.min(1,ganho/meta) : 0;
+  const falta=Math.max(0,meta-ganho), media= trab? ganho/trab : 0, prog= meta? Math.min(1,ganho/meta) : 0;
+  /* meta diária = meta do mês ÷ dias de trabalho. O que faltar num dia passa para o dia seguinte (e o que sobrar, desconta) */
+  const base=meta/plano, hojeS=hojeISO();
+  const antes=doMes.filter(d=>d.data<hojeS), ganhoAntes=antes.reduce((a,d)=>a+(d.ganho||0),0), trabAntes=new Set(antes.map(d=>d.data)).size;
+  const ganhoHoje=ganho-ganhoAntes;
+  const metaHoje=Math.min(falta+ganhoHoje, Math.max(0, base*(trabAntes+1)-ganhoAntes));      /* o que precisa fazer hoje */
+  const ajusteHoje=metaHoje-base;                                                             /* + faltou antes / − adiantou */
+  const metaAmanha=Math.min(falta, Math.max(0, base*(trab+1)-ganho));                          /* depois de anotar hoje */
+  const esperado=base*trab, saldo=ganho-esperado, porDia=metaHoje;
   let st, cls, txt;
   if(!meta){ st="sem"; cls="neu"; txt="Defina a meta do mês"; }
   else if(ganho>=meta){ st="ok"; cls="good"; txt="Meta batida! 🎉"; }
-  else if(!trab){ st="inicio"; cls="neu"; txt=`Comece: ${fm0(porDia)} por dia`; }
+  else if(!trab){ st="inicio"; cls="neu"; txt=`Comece: ${fm0(base)} por dia`; }
   else if(!restam){ st="longe"; cls="bad"; txt=`Faltam ${fm0(falta)} e acabaram os dias planejados`; }
-  else if(porDia<=media*1.02){ st="perto"; cls="good"; txt="No ritmo para bater"; }
-  else if(porDia<=media*1.2){ st="perto"; cls="warn"; txt="Perto: aperte um pouco"; }
-  else { st="longe"; cls="bad"; txt="Longe da meta"; }
-  return {meta,ganho,trab,restam,falta,porDia,media,prog,st,cls,txt,plano};
+  else if(saldo>=-1){ st="perto"; cls="good"; txt=saldo>1? `Adiantado ${fm0(saldo)}` : "No ritmo da meta"; }
+  else if(-saldo<=base*.25){ st="perto"; cls="warn"; txt=`Perto: faltou ${fm0(-saldo)}`; }
+  else { st="longe"; cls="bad"; txt=`Longe: faltou ${fm0(-saldo)}`; }
+  return {meta,ganho,trab,restam,falta,porDia,media,prog,st,cls,txt,plano,base,metaHoje,ajusteHoje,ganhoHoje,metaAmanha,saldo,hojeFeito};
 }
 function rMetaApp(R){ const el=$("appMetaRes"); if(!el) return; const card=$("appMetaCard"); if(card) card.style.display= tipoExtra()==="app"? "" : "none"; if(tipoExtra()!=="app") return;
   const x=metaApp(R), A=S.app, sug=Math.round((A.ganhoDia||0)*(A.dias||0));
@@ -3235,12 +3243,13 @@ function rMetaApp(R){ const el=$("appMetaRes"); if(!el) return; const card=$("ap
   const inp=document.querySelector('[data-p="metaApp.valor"]'); if(inp){ inp.placeholder=fm0(x.meta||sug); inp.title="Deixe vazio para usar ganho por dia × dias por mês"; if(!(S.metaApp.valor>0)&&document.activeElement!==inp) inp.value=""; }
   el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap"><div><span class="small muted">Ganho no mês</span><div style="font-size:26px;font-weight:750">${fm0(x.ganho)} <span class="small muted" style="font-weight:500">de ${fm0(x.meta)}</span></div></div><span class="pill ${x.cls}">${x.txt}</span></div>
     <div class="barra metaBarra" style="margin:10px 0 12px"><i style="width:${(x.prog*100).toFixed(1)}%"></i><b>${pc(x.prog,0)}</b></div>
-    <div class="mcGrid"><div><span>Falta</span><b>${fm0(x.falta)}</b></div><div><span>Precisa por dia</span><b>${x.falta?fm0(x.porDia):"—"}</b><small>${x.restam} ${x.restam===1?"dia":"dias"} de trabalho ${x.restam===1?"resta":"restam"}</small></div>
-      <div><span>Sua média por dia</span><b>${x.trab?fm0(x.media):"—"}</b><small>${x.trab} ${x.trab===1?"dia anotado":"dias anotados"} no mês</small></div></div>
+    <div class="mcGrid"><div class="mHoje"><span>${x.hojeFeito?"Meta de amanhã":"Meta de hoje"}</span><b>${x.falta?fm0(x.hojeFeito?x.metaAmanha:x.metaHoje):"—"}</b><small>${(()=>{ const aj=(x.hojeFeito?x.metaAmanha:x.metaHoje)-x.base; return !x.falta? "meta batida" : Math.abs(aj)<1? "meta normal do dia" : aj>0? `${fm0(x.base)} + ${fm0(aj)} que faltou` : `${fm0(x.base)} − ${fm0(-aj)} adiantado`; })()}</small></div>
+      <div><span>Meta por dia</span><b>${fm0(x.base)}</b><small>${fm0(x.meta)} ÷ ${x.plano} dias</small></div>
+      <div><span>Falta no mês</span><b>${fm0(x.falta)}</b><small>${x.trab} ${x.trab===1?"dia rodado":"dias rodados"}, ${x.restam} ${x.restam===1?"resta":"restam"}</small></div></div>
     <p class="small muted" style="margin:10px 0 0">Rodando desde <b>${dataBR(A.inicio)}/${A.inicio.slice(0,4)}</b>. Conta com os ganhos do <b>Diário do app</b> e com os ${x.plano} dias de trabalho ${A.inicio.slice(0,7)===mesAtual()?"que sobraram neste primeiro mês":"por mês que você planeja"}. <button type="button" class="linkBtn" id="appPausar">Desfazer início</button></p>`;
   const b=$("metaAvisos"); if(b){ const p=("Notification" in window)?Notification.permission:"sem"; b.hidden= p==="granted"&&S.metaApp.avisos; b.textContent= p==="denied"? "🔕 Avisos bloqueados no navegador" : "🔔 Avisar no celular"; b.disabled=p==="denied"; }
   if(S.metaApp.avisos&&x.meta&&x.st!=="sem"){
-    const corpo= x.st==="ok"? `Você bateu a meta de ${fm0(x.meta)} este mês!` : `Faltam ${fm0(x.falta)} para a meta de ${fm0(x.meta)}: ${fm0(x.porDia)} por dia nos ${x.restam} dias que restam.`;
+    const corpo= x.st==="ok"? `Você bateu a meta de ${fm0(x.meta)} este mês!` : `Meta de ${x.hojeFeito?"amanhã":"hoje"}: ${fm0(x.hojeFeito?x.metaAmanha:x.metaHoje)}. Faltam ${fm0(x.falta)} para a meta do mês.`;
     avisoWeb("meta-"+x.st, x.st==="ok"?"Meta batida! 🎉": x.st==="perto"?"Você está perto da meta":"Meta do mês: atenção", corpo); }
 }
 
@@ -3326,7 +3335,7 @@ function rTestes(){ const el=$("testeRes"); if(!el) return; const T=testesContas
   /* aviso da parcela: 3 dias antes e no dia do vencimento */
   { const b=$("btnAvParc"); if(b&&("Notification" in window)&&Notification.permission==="granted"){ b.textContent="🔔 Avisos ligados"; b.disabled=true; } }
   if(S.comprado&&S.comprado.ativo) try{ const pp=proxParcela(); if(pp&&pp.dias>=0&&pp.dias<=3) avisoWeb("parcela-"+pp.r.m+"-"+pp.dias, pp.dias? `Parcela ${pp.r.m} vence em ${pp.dias} ${pp.dias===1?"dia":"dias"}` : `Parcela ${pp.r.m} vence hoje`, `${fm(pp.r.total)}. Pague em dia para não cair em multa de 2% e juros de mora.`); }catch(e){}
-  if(t!=="app"&&S.metaApp&&S.metaApp.avisos&&tipoExtra()==="app") try{ const x=metaApp(R); if(x.meta&&x.st==="longe"&&new Date().getHours()>=7) avisoWeb("meta-longe",`Meta do mês: faltam ${fm0(x.falta)}`,`${fm0(x.porDia)} por dia nos ${x.restam} dias que restam.`); }catch(e){}
+  if(t!=="app"&&S.metaApp&&S.metaApp.avisos&&tipoExtra()==="app") try{ const x=metaApp(R); if(x.meta&&x.st==="longe"&&new Date().getHours()>=7) avisoWeb("meta-longe",`Meta de hoje: ${fm0(x.metaHoje)}`,`Inclui ${fm0(Math.max(0,x.ajusteHoje))} que faltou antes. Faltam ${fm0(x.falta)} para a meta do mês.`); }catch(e){}
 }; }
 document.addEventListener("click",async e=>{
   if(e.target.closest("[data-irprop]")){ showTab("prop"); return; }
@@ -3376,7 +3385,7 @@ document.addEventListener("click",e=>{ const box=$("fdBox"); if(!box) return; co
     d.ganho=g; if(km>0) d.km=Math.round(km); delete FD().pulos[iso]; save(); fechaPergunta(); try{ renderDiario(); }catch(_){} render();
     const x=metaApp(calc());
     if(x.st==="ok") mikaR("festa","Meta batida!! 🎉",`Com os ${fm0(g)} de ${iso===isoDe(new Date())?"hoje":"ontem"} você chegou a ${fm0(x.ganho)} no mês.`);
-    else mikaR(x.cls==="bad"?"relax":"festa", x.cls==="bad"?"Anotado. Bora recuperar!":"Anotado! Bom trabalho", `${fm0(g)} anotados. Faltam ${fm0(x.falta)} para a meta: ${fm0(x.porDia)} por dia nos ${x.restam} ${x.restam===1?"dia":"dias"} que restam.`);
+    else mikaR(x.cls==="bad"?"relax":"festa", x.cls==="bad"?"Anotado. Bora recuperar!":"Anotado! Bom trabalho", `${fm0(g)} anotados. ${x.saldo<-1?`Faltou ${fm0(-x.saldo)}, então a`:x.saldo>1?`Você adiantou ${fm0(x.saldo)}, então a`:"A"} meta do próximo dia é ${fm0(x.metaAmanha)}.`);
     return; }
 });
 document.addEventListener("keydown",e=>{ if(!$("fdBox")) return; if(e.key==="Escape") fechaPergunta(); if(e.key==="Enter"){ const b=$("fdSalva"); if(b) b.click(); } });
