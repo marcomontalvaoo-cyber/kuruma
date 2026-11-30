@@ -1659,6 +1659,9 @@ function calc(){
   return {c,n,taxa,ent,C,base,com,pagoCom,cn,ap,sal,casa,ipvaM,extraOrc,carroMes,sobra,sobraApp:sobra+ap.lucro,
     jurosBase:C.total-C.saldo, jurosCom:pagoCom-C.saldo};
 }
+/* situação do carro em análise conforme a escolha do Painel: só salário ou salário + renda extra */
+function sitModo(R){ const comApp=S.painelRenda==="app", lucro=Math.max(0,(R.ap&&R.ap.lucro)||0), renda=R.sal+(comApp?lucro:0), ratio=renda?R.C.parcela/renda:0;
+  return situacao(ratio, comApp?R.sobraApp:R.sobra, comApp, R.carroMes?lucro/R.carroMes:0); }
 function situacao(ratio,sobra,comApp,cobre){
   /* com renda extra: o que importa é quanto do carro o app paga e se o mês fecha com folga */
   if(comApp){ if(sobra<0) return ["bad","Não fecha o mês nem com a renda extra"];
@@ -1885,7 +1888,7 @@ function render(src){
   try{ const auto=S.app.usarANP!==false && !!(S.anp&&S.anp.precos); document.querySelectorAll('[data-p="app.etanol"],[data-p="app.gasolina"]').forEach(el=>{ el.disabled=auto; el.title= auto? "Preenchido automaticamente com o preço médio da ANP" : ""; }); const n=$("precoFonte"); if(n) n.textContent= auto? `Preenchidos automaticamente com os preços médios da ANP em ${(S.anp&&S.anp.cidade)||"sua cidade"} (semana ${dBR(S.anp.di)} a ${dBR(S.anp.df)}).` : "Digitados por você. Marque a opção da ANP acima para preencher automaticamente."; }catch(e){}
   // seletor do carro
   $("selCarro").innerHTML=S.carros.map(x=>`<option value="${x.id}"${x.id===S.sel?" selected":""}>${esc(x.nome)}${x.tag?" · "+esc(x.tag):""}</option>`).join("");
-  const ratio=R.sal?C.parcela/R.sal:0, sit=situacao(ratio,R.sobra);
+  const ratio=R.sal?C.parcela/R.sal:0, sit=sitModo(R);
   if(t==="painel") rPainel(R,sit,ratio);
   if(t==="renda") rRenda(R,ratio);
   if(t==="entrada") rEntrada(R);
@@ -2562,7 +2565,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.classList&
 { const nr=novosRender; novosRender=function(t,R){ nr(t,R);
     if(t==="entrada") rMeta(R); if(t==="logan") rLoganVenda(R); if(t==="fin") eSeIni(R);
     if(t==="painel"){ const comApp=S.painelRenda==="app", renda=R.sal+(comApp?Math.max(0,R.ap.lucro||0):0), ratio=renda?R.C.parcela/renda:0;
-      rFrase(R,situacao(ratio,comApp?R.sobraApp:R.sobra,comApp,R.carroMes?Math.max(0,R.ap.lucro||0)/R.carroMes:0),ratio); }
+      rFrase(R,sitModo(R),ratio); }
     glAgenda(); };
   const nf0=novosFull; novosFull=function(){ montarNovos2(); nf0(); }; }
 /* ---- alertas de mudança: FIPE e taxas (Mika se surpreende e o app avisa no computador) ---- */
