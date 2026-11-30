@@ -20,6 +20,7 @@
    +'#kLogin .kSol{width:132px;height:132px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#ff4a3d,#c8170f 72%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(224,38,31,.35)}'
    +'#kLogin .kSol span{font:900 96px/1 "SC JP","Yu Gothic","Noto Sans JP",sans-serif;color:#f4f4f2;-webkit-text-stroke:2px #0b0b0b;transform:skewX(-7deg) translateY(3px)}'
    +'#kLogin h1{margin:0;font:28px/1 "SC Wide","Arial Black",sans-serif;letter-spacing:.16em;display:flex;justify-content:center}'
+   +'#kLogin .kSol.kLogo{background:none;width:176px;height:176px;margin-bottom:6px;box-shadow:none;filter:drop-shadow(0 0 30px rgba(224,38,31,.35))}#kLogin .kSol.kLogo .kK{width:100%;height:100%;margin:0;filter:none}'
    +'#kLogin .kSol .kK{width:118%;height:118%;flex:none;margin-left:2%;filter:drop-shadow(1px 2px 2px rgba(60,0,0,.45))}'
    +'#kLogin .kPal{display:block;height:34px;background:#f4f4f2;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}'
    +'#kLogin .kBem{margin:18px 0 0;font:700 20px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f4f4f2}'
@@ -47,8 +48,8 @@
   /* a mesma logo do app: K em pincel sobre o sol e o KURUMA em pincel (desenhados pelo próprio app quando ele termina de carregar) */
   function pintaLogo(el,n){ if(!el.isConnected) return;
     if(!(window.zwKPincel&&window.zwPalavraPincel)){ if(n<60) setTimeout(function(){ pintaLogo(el,n+1); },120); return; }
-    try{ var sol=el.querySelector(".kSol"), k=window.zwKPincel(512).toDataURL("image/png");
-      if(sol){ sol.innerHTML='<img class="kK" alt="" src="'+k+'">'; }
+    try{ var sol=el.querySelector(".kSol"), k=window.zwLogo? window.zwLogo() : window.zwKPincel(512).toDataURL("image/png");
+      if(sol){ sol.innerHTML='<img class="kK" alt="" src="'+k+'">'; if(window.zwLogo) sol.classList.add("kLogo"); }
       var h=el.querySelector("h1"), pal=window.zwPalavraPincel("KURUMA",120), u=pal.toDataURL("image/png");
       if(h){ h.innerHTML='<span class="kPal" style="aspect-ratio:'+(pal.width/pal.height).toFixed(4)+';-webkit-mask-image:url('+u+');mask-image:url('+u+')"></span>'; }
     }catch(e){} }
