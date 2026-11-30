@@ -2240,7 +2240,7 @@ function blobDataUrl(b){ return new Promise((ok,er)=>{ const r=new FileReader();
 async function textoBackup(bonito){ const o=JSON.parse(JSON.stringify(S));
   for(const c of (o.carros||[])){ delete c._aparando;
     for(const [campo,idc] of [["foto","fotoId"],["fotoCut","fotoCutId"]]){
-      if(!c[campo] && c[idc]){ try{ const src=srcFoto(c,campo==="fotoCut"); const r=await fetch(src); if(r.ok) c[campo]=await blobDataUrl(await r.blob()); }catch(e){} } } }
+      if(!c[campo] && c[idc]){ try{ if(typeof window.kurumaFotoPega==="function"){ const v=await window.kurumaFotoPega(c[idc]); if(v) c[campo]=v; continue; } const src=srcFoto(c,campo==="fotoCut"); const r=await fetch(src); if(r.ok) c[campo]=await blobDataUrl(await r.blob()); }catch(e){} } } }
   return bonito? JSON.stringify(o,null,2) : JSON.stringify(o); }
 /* ao importar: a foto que veio dentro do backup vale mais que o endereço antigo dela na nuvem */
 function fotosDoBackup(){ (S.carros||[]).forEach(c=>{ if(c.foto){ delete c.fotoId; delete c.fotoCutId; c.fotoTrim=true; } else if(c.fotoCut){ delete c.fotoCutId; } }); setTimeout(()=>{ try{ if(typeof nuvemFotos==="function") nuvemFotos(); }catch(e){} },1500); }
