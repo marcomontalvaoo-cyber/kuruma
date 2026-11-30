@@ -4095,7 +4095,7 @@ const ANP_ANO=y=>`https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-conco
 const anpLoc=()=>{ const L=window.zwLoc? window.zwLoc() : {uf:"MT",cidade:"Cuiabá",nome:"Mato Grosso",capital:"Cuiabá"}; const uf=L.uf||"MT", cid=L.cidade||L.capital||"Cuiabá"; return {uf, nome:L.nome||"Mato Grosso", cidade:cid, capital:L.capital||cid}; };
 /* Preços da ANP já organizados por cidade e estado: um robô no GitHub baixa a planilha oficial toda semana
    (o navegador não consegue baixar direto do gov.br) e publica este arquivo junto com o site. */
-const ANP_JSON="https://planejador-financeiro.github.io/kuruma/data/combustivel.json";
+const ANP_JSON="https://planejador-financeiro.github.io/koban/data/combustivel.json";
 const chaveCid=t=>norm(t).toUpperCase().replace(/\s+/g," ").trim();
 async function anpDoJson(){ let r; try{ r=await fetch(ANP_JSON+"?t="+Date.now(),{cache:"no-store"}); }catch(e){ throw new Error("sem acesso ao arquivo da ANP"); }
   if(!r.ok) throw new Error("arquivo da ANP indisponível ("+r.status+")"); const j=await r.json(), AL=anpLoc();
