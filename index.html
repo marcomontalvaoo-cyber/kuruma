@@ -544,7 +544,13 @@ body.ajuda-mascote .tab > h1{cursor:help}
 #otto.acena #ottoAv .aceno{display:inline}
 @media (prefers-reduced-motion:reduce){#otto .zzz text{animation:none;opacity:1}#otto .pensaB circle{animation:none}}
 .frase{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:14px;border:2px solid #111;background:#fff;font-size:14.5px;line-height:1.45;color:#111}
-.frase .fIco{font-size:22px;line-height:1}.frase.good{box-shadow:4px 4px 0 var(--good)}.frase.warn{box-shadow:4px 4px 0 #f2b600}.frase.bad{box-shadow:4px 4px 0 #d4211b}
+.frase{align-items:center}.frase .fIco{font-size:22px;line-height:1;flex:none}
+.frase .fIco .mkPrev{width:42px;height:42px;display:block;border-radius:50%;overflow:hidden;background:#fff3e6;box-shadow:0 0 0 1.5px #111}.frase .fIco .mkPrev svg{width:100%;height:100%;display:block}
+.frase.warn .fIco .mkPrev{background:#fff6d6}.frase.bad .fIco .mkPrev{background:#ffe3e1}
+.mkRosto[data-humor="good"] .olhos{display:none}.mkRosto[data-humor="good"] .olhosFeliz{display:inline;opacity:1}
+.mkRosto[data-humor="warn"] .gota{display:inline;opacity:1}.mkRosto[data-humor="warn"] .sobr{display:none}.mkRosto[data-humor="warn"] .sobrT{display:inline}
+.mkRosto[data-humor="bad"] .olhos,.mkRosto[data-humor="bad"] .sobr,.mkRosto[data-humor="bad"] .bocaF{display:none}.mkRosto[data-humor="bad"] .palp,.mkRosto[data-humor="bad"] .sobrT,.mkRosto[data-humor="bad"] .bocaT{display:inline}
+@media (max-width:600px){.frase{font-size:13.5px;padding:10px 12px}.frase .fPct,.frase .fExtra{display:none}.frase .fIco .mkPrev{width:38px;height:38px}}.frase.good{box-shadow:4px 4px 0 var(--good)}.frase.warn{box-shadow:4px 4px 0 #f2b600}.frase.bad{box-shadow:4px 4px 0 #d4211b}
 .frase b{color:#000}
 .eSe{display:grid;grid-template-columns:1fr 1fr;gap:14px}.eSe label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text-2)}.eSe label b{color:var(--text);font-size:14px}
 .eSe input[type=range]{width:100%;accent-color:#d4211b}
@@ -2481,10 +2487,12 @@ document.addEventListener("click",e=>{ if(e.target.closest("#eSeVolta")){ eSe.en
 /* ---- frase-resumo do Painel ---- */
 function rFrase(R,sit,ratio){ const el=$("pFrase"); if(!el) return; const c=R.c, loja=c.loja? " na "+esc(c.loja):"";
   const outros=S.carros.filter(x=>x.id!==c.id&&x.preco>0).map(x=>({x,r:carResumo(x,R)})), meu=carResumo(c,R), melhor=outros.reduce((a,b)=>!a||b.r.total<a.r.total?b:a,null);
-  const ic=sit[0]==="good"?"🦊":sit[0]==="warn"?"😬":"😟";
+  const emo=sit[0]==="good"?"🦊":sit[0]==="warn"?"😬":"😟";
+  let ic=emo; try{ if(window.mikaRosto) ic=window.mikaRosto(sit[0]); }catch(e){}
   el.className="frase "+sit[0];
-  el.innerHTML=`<span class="fIco">${ic}</span><span>Hoje, o caminho é o <b>${esc(c.nome)}</b>${loja} em ${R.n}x: parcela de <b>${fm(R.C.parcela)}</b> (${pc(ratio,0)} do salário) e sobra de <b>${fm0(R.sobra)}</b> no mês. ${sit[1]}.`
-    +(melhor&&meu.total-melhor.r.total>1000?` O ${esc(melhor.x.nome)} sairia ${fm0(meu.total-melhor.r.total)} mais barato no total.`:"")+`</span>`; }
+  /* curta de propósito: no celular cabe em 2–3 linhas */
+  el.innerHTML=`<span class="fIco">${ic}</span><span><b>${esc(c.nome)}</b> · ${R.n}x de <b>${fm(R.C.parcela)}</b> <span class="fPct">(${pc(ratio,0)} do salário)</span> · sobra <b>${fm0(R.sobra)}</b>/mês. <span class="fSit">${sit[1]}.</span>`
+    +(melhor&&meu.total-melhor.r.total>1000?`<span class="fExtra"> ${esc(melhor.x.nome)}: ${fm0(meu.total-melhor.r.total)} mais barato no total.</span>`:"")+`</span>`; }
 /* ---- glossário com a Mika ---- */
 const GLOSS={
   "CET":"<b>Custo Efetivo Total</b>: o custo real do financiamento por mês ou ano, somando juros, IOF e tarifas. É o número certo para comparar propostas. Ex.: taxa de 1,8% pode virar CET de 2,1%.",
@@ -4367,6 +4375,10 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
 
   window.mikaAcessorio=function(cab,ros){ otto.dataset.cab=cab||""; otto.dataset.ros=ros||""; };
   try{ window.zwAplicaVisual&&window.zwAplicaVisual(); }catch(e){}
+  /* rosto da Mika para a frase do Painel: feliz, preocupada (gotinha) ou triste */
+  let rostoN=0; window.mikaRosto=function(humor){ rostoN++; const cab=otto.dataset.cab||"", ros=otto.dataset.ros||"";
+    return `<div class="mkPrev mkRosto" data-humor="${humor}" data-cab="${cab}" data-ros="${ros}">`+mikaArte("mR"+rostoN,"32 34 136 136","",false)+`</div>`; };
+  setTimeout(()=>{ try{ window.zwRender&&window.zwRender(); }catch(e){} },0);
   let miniN=0; window.mikaMini=function(cab,ros){ miniN++; return `<div class="mkPrev" data-cab="${cab||""}" data-ros="${ros||""}">`+mikaArte("mP"+miniN,"22 8 156 156",`<rect x="22" y="8" width="156" height="156" fill="#fff"/><circle cx="152" cy="40" r="28" fill="#d4211b"/>`,false)+`</div>`; };
   try{ if(document.getElementById("acGrid")&&document.querySelector('section.tab[data-tab="conq"].on')) window.zwRender&&window.zwRender(); }catch(e){}
   // tour da primeira vez
