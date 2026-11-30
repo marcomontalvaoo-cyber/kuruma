@@ -552,6 +552,8 @@ body.ajuda-mascote .tab > h1{cursor:help}
 .mkRosto[data-humor="bad"] .olhos,.mkRosto[data-humor="bad"] .sobr,.mkRosto[data-humor="bad"] .bocaF{display:none}.mkRosto[data-humor="bad"] .palp,.mkRosto[data-humor="bad"] .sobrT,.mkRosto[data-humor="bad"] .bocaT{display:inline}
 @media (max-width:600px){.frase{font-size:13.5px;padding:10px 12px}.frase .fPct,.frase .fExtra{display:none}.frase .fIco .mkPrev{width:38px;height:38px}}.frase.good{box-shadow:4px 4px 0 var(--good)}.frase.warn{box-shadow:4px 4px 0 #f2b600}.frase.bad{box-shadow:4px 4px 0 #d4211b}
 .frase b{color:#000}
+#tContas .cPagar{white-space:nowrap;font-size:12.5px}#tContas .cPagar.pago{background:rgba(31,157,85,.14);color:#1f9d55;border-color:rgba(31,157,85,.35)}
+#tContas tr.cPaga input{opacity:.7}
 .frase .fRenda{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.frase .fRenda button{font:600 12.5px/1 inherit;font-family:inherit;padding:6px 10px;border-radius:99px;border:1.5px solid #111;background:#fff;color:#111;cursor:pointer}
 .frase .fRenda button.on{background:#111;color:#fff}.frase .fAviso{display:block;font-size:12.5px;color:#6b5a00;margin-top:4px}
 .eSe{display:grid;grid-template-columns:1fr 1fr;gap:14px}.eSe label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text-2)}.eSe label b{color:var(--text);font-size:14px}
@@ -1018,9 +1020,10 @@ section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top
       <div class="hint" id="rTeste"></div>
     </div>
     <div class="card">
-      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Contas fixas da casa</h2><button class="btn sm" id="addConta">+ Adicionar conta</button></div>
-      <div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>Conta</th><th class="n">R$ / mês</th><th></th></tr></thead><tbody id="tContas"></tbody>
-      <tfoot><tr class="tot"><td>Total</td><td class="n" id="tContasTot"></td><td></td></tr></tfoot></table></div>
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Contas fixas da casa</h2><div class="row" style="gap:6px"><button class="btn sm pri" id="pagaTodas" type="button">✔ Contas pagas</button><button class="btn sm" id="addConta">+ Adicionar conta</button></div></div>
+      <div class="small" id="pagasResumo" style="margin-top:10px"></div>
+      <div class="tbl-wrap" style="margin-top:8px"><table><thead><tr><th>Conta</th><th class="n">R$ / mês</th><th>Paga</th><th></th></tr></thead><tbody id="tContas"></tbody>
+      <tfoot><tr class="tot"><td>Total</td><td class="n" id="tContasTot"></td><td></td><td></td></tr></tfoot></table></div>
       <p class="small muted" style="margin-top:10px">Valores do seu controle de contas (água, energia e internet pelas últimas faturas pagas).</p>
     </div>
   </div>
@@ -1744,9 +1747,24 @@ document.addEventListener("change",e=>{ const el=e.target; if(!el.dataset||!el.d
 function syncInputs(skip){ document.querySelectorAll("[data-p]").forEach(el=>{ if(el!==skip && el!==document.activeElement) show(el); }); }
 
 /* ================= LISTAS EDITÁVEIS ================= */
+/* contas pagas: a data do pagamento fica guardada por mês (c.pagas["2026-11"]="2026-11-30"); cada mês começa em aberto */
+const mesAtual=()=>{ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); };
+const hojeISO=()=>{ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const dataBR=iso=>{ const [y,m,d]=String(iso||"").split("-"); return d? `${d}/${m}` : ""; };
+const pagaEm=c=>(c.pagas||{})[mesAtual()]||"";
+function pagasResumo(){ const el=$("pagasResumo"); if(!el) return; const tot=S.contas.length, pg=S.contas.filter(pagaEm), v=pg.reduce((a,c)=>a+(c.valor||0),0), falta=S.contas.filter(c=>!pagaEm(c)).reduce((a,c)=>a+(c.valor||0),0);
+  const mes=new Date().toLocaleDateString("pt-BR",{month:"long"});
+  el.innerHTML= !tot? "" : pg.length===tot? `<span class="pill good">✔ Todas as contas de ${mes} pagas (${fm(v)})</span>` : `<span class="pill ${pg.length?"warn":""}">${pg.length} de ${tot} pagas em ${mes}</span> <span class="muted">Falta pagar ${fm(falta)}</span>`;
+  const b=$("pagaTodas"); if(b){ b.disabled= tot>0&&pg.length===tot; b.textContent= tot>0&&pg.length===tot? "✔ Tudo pago" : "✔ Contas pagas"; } }
 function renderContas(){
-  $("tContas").innerHTML=S.contas.map((c,i)=>`<tr><td><input data-p="contas.${i}.nome" data-t="text"></td><td class="n" style="width:150px"><input class="num" data-p="contas.${i}.valor" data-t="money"></td><td style="width:36px"><button class="btn x" data-del="contas" data-i="${i}" title="Remover">✕</button></td></tr>`).join("");
+  $("tContas").innerHTML=S.contas.map((c,i)=>{ const p=pagaEm(c); return `<tr class="${p?"cPaga":""}"><td><input data-p="contas.${i}.nome" data-t="text"></td><td class="n" style="width:120px"><input class="num" data-p="contas.${i}.valor" data-t="money"></td><td style="width:84px"><button type="button" class="btn sm cPagar${p?" pago":""}" data-paga="${i}" title="${p?"Paga em "+dataBR(p)+" — toque para desfazer":"Marcar como paga hoje"}">${p?"✔ "+dataBR(p):"Pagar"}</button></td><td style="width:36px"><button class="btn x" data-del="contas" data-i="${i}" title="Remover">✕</button></td></tr>`; }).join("");
+  pagasResumo();
 }
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-paga]"); if(b){ const c=S.contas[+b.dataset.paga]; if(!c) return; c.pagas=c.pagas||{}; const m=mesAtual();
+    if(c.pagas[m]) delete c.pagas[m]; else c.pagas[m]=hojeISO(); save(); renderContas(); syncInputs(); return; }
+  if(e.target.closest("#pagaTodas")){ const m=mesAtual(), h=hojeISO(); let n=0; S.contas.forEach(c=>{ c.pagas=c.pagas||{}; if(!c.pagas[m]){ c.pagas[m]=h; n++; } }); save(); renderContas(); syncInputs();
+    if(n) mikaR("festa","Contas pagas!",`Marquei ${n} ${n===1?"conta":"contas"} como paga${n===1?"":"s"} hoje (${dataBR(h)}). Mês em dia! 🦊`); } });
 function renderManut(){
   $("tManut").innerHTML=S.logan.manut.map((m,i)=>`<tr><td style="width:48px"><input type="checkbox" data-p="logan.manut.${i}.feito" data-t="bool"></td><td><input data-p="logan.manut.${i}.item" data-t="text"></td><td class="n" style="width:110px"><input class="num" data-p="logan.manut.${i}.peca" data-t="money"></td><td class="n" style="width:110px"><input class="num" data-p="logan.manut.${i}.mo" data-t="money"></td><td class="n" data-mt="${i}"></td><td style="width:36px"><button class="btn x" data-del="logan.manut" data-i="${i}">✕</button></td></tr>`).join("");
 }
