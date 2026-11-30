@@ -3252,7 +3252,8 @@ function fundoPincel(){ try{ const el=document.querySelector(".kanjiFundo"); if(
   el.style.webkitMaskImage=el.style.maskImage="url("+u+")"; el.dataset.ok="1"; }catch(e){} }
 fundoPincel();
 document.addEventListener("click",e=>{ const m=e.target.closest("b.marca"); if(!m) return; e.preventDefault();
-  try{ if(typeof fechaSheet==="function") fechaSheet(); }catch(_){} try{ showTab("painel"); }catch(_){} if(window.kurumaAbertura) window.kurumaAbertura(); });
+  /* tocar no KURUMA volta para a primeira aba do menu (na ordem que a pessoa arrumou) */
+  try{ if(typeof fechaSheet==="function") fechaSheet(); }catch(_){} try{ const t=tabsOrdenadas()[0]; showTab(t?t[0]:"painel"); }catch(_){ try{ showTab("painel"); }catch(__){} } });
 function marcaPincel(){
   /* troca o texto "KURUMA" das marcas da interface pela escrita em pincel; a cor vem do tema (máscara sobre currentColor) */
   try{ const cv=palavraPincel("KURUMA",120), url=cv.toDataURL("image/png"), ar=(cv.width/cv.height).toFixed(4);
