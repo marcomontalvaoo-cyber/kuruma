@@ -842,7 +842,8 @@ body.ajuda-mascote .tab > h1{cursor:help}
 @media (prefers-reduced-motion:reduce){#bv .bvSol,#bv .vt,#bv .conteudo,#bv .bvBtn:hover .roda{animation:none}}
 .abComecar{margin-top:26px;padding:13px 34px;border:0;border-radius:999px;background:#e0261f;color:#fff;font:700 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 24px rgba(224,38,31,.35),inset 0 0 0 2px rgba(255,255,255,.18);opacity:0;animation:abTagIn .6s ease-out 1.5s forwards}
 .abComecar:hover{background:#f0352c}.abComecar:focus-visible{outline:3px solid #f2b600;outline-offset:3px}
-.bvAbre .abDica{position:static;margin-top:12px}
+#bv .bvAbre .abDica{position:static;margin-top:30px;font-size:14px;letter-spacing:.06em;color:#c9c9c4;animation:abTagIn .5s ease-out 1.6s forwards,abPisca 2.2s ease-in-out 2.4s infinite}
+@keyframes abPisca{0%,100%{opacity:1}50%{opacity:.45}}
 </style>
 <style id="estiloJp">
 /* escrita KURUMA em pincel */
@@ -906,7 +907,7 @@ section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top
     <text class="abRom" x="100" y="200" text-anchor="middle" font-family="SC Wide, Arial Black, sans-serif" font-size="13" letter-spacing="9">KURUMA</text>
   </svg>
   <p class="abTag">Seu planejador de compra e financiamento de carro, com taxas, combustível e contas em um só lugar.</p>
-  <button type="button" class="abComecar">Começar <span aria-hidden="true">▸</span></button><small class="abDica">ou toque em qualquer lugar</small></div>
+  <small class="abDica">Toque em qualquer lugar para começar</small></div>
   <div class="bvFlash" aria-hidden="true"></div>
   <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
