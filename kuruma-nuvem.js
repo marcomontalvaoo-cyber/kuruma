@@ -65,7 +65,7 @@
     var antes=null; try{ antes=localStorage.getItem("kuruma-uid"); }catch(e){}
     if(antes&&antes!==u.uid){ try{ CHAVES_LOCAIS.forEach(function(k){ localStorage.removeItem(k); }); localStorage.setItem("kuruma-uid",u.uid); }catch(e){} location.reload(); return; }
     try{ localStorage.setItem("kuruma-uid",u.uid); }catch(e){}
-    logado=true; tiraLogin(); resolver(u); ligaBotoesConta(u); });
+    logado=true; tiraLogin(); resolver(u); ligaBotoesConta(u); mostraPerfil(u); });
 
   var dono=function(u){ return !!(cfg.donoEmail&&u.email&&u.email.toLowerCase()===String(cfg.donoEmail).toLowerCase()); };
   /* o app pede "user" e "db" como pediria ao Claude; aqui respondemos com o Firebase */
@@ -103,6 +103,29 @@
       if(dado.length>=290000) throw {code:"quota_or_state"};
       var id="f"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
       return fs.doc("data/users/"+u.uid+"/"+id).set({dados:dado, v:1}).then(function(){ FOTOS[id]=dado; return {id:id}; }); }); }
+
+  /* ---- quem está conectado: nome e foto da conta Google no fim da barra lateral (e no "Mais" do celular) ---- */
+  var cssP=document.createElement("style");
+  cssP.textContent='.kPerfil{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2,rgba(127,127,127,.06));color:var(--text)}'
+   +'.kPerfil img,.kPerfil .kIni{width:36px;height:36px;border-radius:50%;flex:none;object-fit:cover;box-shadow:0 0 0 2px #d4211b}'
+   +'.kPerfil .kIni{display:flex;align-items:center;justify-content:center;background:#d4211b;color:#fff;font:700 16px/1 system-ui,sans-serif}'
+   +'.kPerfil .kTx{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}.kPerfil .kTx b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+   +'.kPerfil .kTx small{font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+   +'.kPerfil .kSair2{border:0;background:none;color:var(--text-3);cursor:pointer;font-size:12px;padding:4px;text-decoration:underline}';
+  document.head.appendChild(cssP);
+  function cartaoPerfil(u){ var d=document.createElement("div"); d.className="kPerfil"; d.setAttribute("aria-label","Conta conectada");
+    var nome=u.displayName||(u.email||"").split("@")[0]||"Sua conta", ini=(nome.trim()[0]||"?").toUpperCase();
+    if(u.photoURL){ var im=document.createElement("img"); im.alt=""; im.referrerPolicy="no-referrer"; im.src=u.photoURL;
+      im.onerror=function(){ var s=document.createElement("span"); s.className="kIni"; s.textContent=ini; im.replaceWith(s); }; d.appendChild(im); }
+    else { var s=document.createElement("span"); s.className="kIni"; s.textContent=ini; d.appendChild(s); }
+    var tx=document.createElement("div"); tx.className="kTx"; var b=document.createElement("b"); b.textContent=nome; var sm=document.createElement("small"); sm.textContent=u.email||"Conectado"; tx.appendChild(b); tx.appendChild(sm); d.appendChild(tx);
+    var sair=document.createElement("button"); sair.type="button"; sair.className="kSair2"; sair.textContent="Sair"; sair.title="Sair da conta";
+    sair.onclick=function(){ try{ CHAVES_LOCAIS.forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} auth.signOut().then(function(){ location.reload(); }); };
+    d.appendChild(sair); return d; }
+  function mostraPerfil(u){ var n=0, t=setInterval(function(){ n++; var f=document.querySelector(".side-foot"), sh=document.getElementById("sheet");
+      if(f&&!document.getElementById("kPerfilSide")){ var c=cartaoPerfil(u); c.id="kPerfilSide"; f.appendChild(c); }
+      if(sh&&!document.getElementById("kPerfilSheet")){ var c2=cartaoPerfil(u); c2.id="kPerfilSheet"; sh.appendChild(c2); }
+      if((document.getElementById("kPerfilSide")&&document.getElementById("kPerfilSheet"))||n>60) clearInterval(t); },250); }
 
   /* ---- Dados: sair da conta e apagar a conta ---- */
   function ligaBotoesConta(u){ var t=setInterval(function(){ var c=document.getElementById("perfilCard"); if(!c||document.getElementById("kConta")) return; clearInterval(t);
