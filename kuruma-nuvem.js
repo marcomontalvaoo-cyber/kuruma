@@ -82,10 +82,15 @@
      comprimida para caber no limite das regras. O app pede a imagem por window.kurumaFoto(id). ---- */
   var FOTOS={}, BUSCANDO={}, VAZIO="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", redesenho=null;
   function redesenha(){ clearTimeout(redesenho); redesenho=setTimeout(function(){ try{ window.zwRender&&window.zwRender(); }catch(e){} },120); }
-  window.kurumaFoto=function(id){ if(!id) return ""; if(FOTOS[id]) return FOTOS[id];
-    if(!BUSCANDO[id]){ BUSCANDO[id]=true; userP.then(function(u){ return fs.doc("data/users/"+u.uid+"/"+id).get(); })
-      .then(function(d){ var v=d.exists&&d.data().dados; if(v){ FOTOS[id]=v; redesenha(); } }).catch(function(){}); }
-    return VAZIO; };
+  /* enquanto a foto não chega, devolve um marcador próprio dela; quando chega, troca em todas as <img> que já estão na tela */
+  function pega(id){ if(FOTOS[id]) return Promise.resolve(FOTOS[id]); if(BUSCANDO[id]) return BUSCANDO[id];
+    BUSCANDO[id]=userP.then(function(u){ return fs.doc("data/users/"+u.uid+"/"+id).get(); })
+      .then(function(d){ var v=d.exists&&d.data().dados; if(v){ FOTOS[id]=v; troca(id,v); redesenha(); } else delete BUSCANDO[id]; return v||""; })
+      .catch(function(){ delete BUSCANDO[id]; return ""; });
+    return BUSCANDO[id]; }
+  function troca(id,v){ var m=VAZIO+"#"+id, im=document.querySelectorAll("img"); for(var i=0;i<im.length;i++){ if(im[i].getAttribute("src")===m) im[i].src=v; } }
+  window.kurumaFotoPega=function(id){ return id? pega(id) : Promise.resolve(""); };
+  window.kurumaFoto=function(id){ if(!id) return ""; if(FOTOS[id]) return FOTOS[id]; pega(id); return VAZIO+"#"+id; };
   function lerImagem(blob){ return new Promise(function(ok,er){ var url=URL.createObjectURL(blob), img=new Image();
     img.onload=function(){ URL.revokeObjectURL(url); ok(img); }; img.onerror=function(e){ URL.revokeObjectURL(url); er(e); }; img.src=url; }); }
   function comprimir(img){ var lado=1100, q=.85, out="";
