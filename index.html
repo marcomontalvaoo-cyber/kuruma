@@ -16,7 +16,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script src="kuruma-nuvem.js?v=30bef85bde"></script>
+<script src="kuruma-nuvem.js?v=0efadc55ba"></script>
 
 <meta name="theme-color" content="#ffffff">
 <title>Kuruma</title>
@@ -3276,7 +3276,7 @@ function abrePincel(){
   }catch(e){}
 }
 abrePincel();
-window.zwDrawIcon=drawIcon;
+window.zwDrawIcon=drawIcon; window.zwKPincel=kPincel; window.zwPalavraPincel=palavraPincel;
 function drawTray(){
   const S=64, cv=document.createElement("canvas"); cv.width=cv.height=S; const x=cv.getContext("2d");
   const k=kPincel(256); x.drawImage(k,0,0,S,S); x.globalCompositeOperation="source-in"; x.fillStyle="#000"; x.fillRect(0,0,S,S);
