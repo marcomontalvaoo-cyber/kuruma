@@ -4518,6 +4518,6 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
       setTimeout(()=>{ try{ window.zwAvisoFerias&&window.zwAvisoFerias(); }catch(_){} },7200); },500); })();
 })();
 </script>
-<script>if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script>if("serviceWorker" in navigator){ const tinha=!!navigator.serviceWorker.controller; let rec=false; navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(tinha&&!rec){ rec=true; location.reload(); } }); addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})); }</script>
 </body>
 </html>
