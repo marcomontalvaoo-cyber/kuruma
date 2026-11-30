@@ -1,5 +1,5 @@
 /* Kuruma — funciona sem internet depois da primeira visita */
-const VERSAO = "kuruma-v5";
+const VERSAO = "kuruma-v6";
 const ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest", "./kuruma-nuvem.js", "./firebase-config.js",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./privacidade.html"];
 
@@ -15,7 +15,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request).then(r => { const copia = r.clone(); caches.open(VERSAO).then(c => c.put(e.request, copia)); return r; })
+    fetch(e.request, {cache: "no-cache"}).then(r => { const copia = r.clone(); caches.open(VERSAO).then(c => c.put(e.request, copia)); return r; })
       .catch(() => caches.match(e.request).then(r => r || caches.match("./index.html")))
   );
 });
