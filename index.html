@@ -102,6 +102,14 @@ nav .ico{width:20px;text-align:center}
 #nav .navEd.abaixo{box-shadow:0 3px 0 var(--accent)}
 .side-foot{margin-top:18px;padding:12px 10px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-3)}
 .side-foot button{font:inherit;font-size:12.5px}
+.fer{border-top:1px solid var(--border);padding:2px 0}.fer:first-child{border-top:0}
+.fer>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 2px;font-size:14.5px}
+.fer>summary::-webkit-details-marker{display:none}.fer>summary::after{content:"›";font-size:20px;color:var(--text-3);transition:transform .2s;margin-left:4px}
+.fer>summary>span:first-child{flex:1}.fer[open]>summary::after{transform:rotate(90deg)}.fer[open]{padding-bottom:12px}
+.ferLin{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:6px 0;line-height:1.4}.ferLin .dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px;background:var(--text-3)}
+.ferLin .dot.good{background:#2e9e5b}.ferLin .dot.warn{background:#d99a1e}.ferLin .dot.bad{background:#d4211b}
+.metaBarra{position:relative;height:14px}.metaBarra>b{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:10.5px;color:var(--text-2)}
+#appMetaRes .mcGrid{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:520px){#appMetaRes .mcGrid{gap:6px}#appMetaRes .mcGrid>div{padding:8px 9px}#appMetaRes .mcGrid b{font-size:15px}#appMetaRes .mcGrid small{font-size:10.5px}}
 .avisoErro{position:relative;z-index:1;margin:28px auto 8px;max-width:760px;text-align:center;font-size:12px;line-height:1.5;color:var(--text-2,var(--text-3));background:var(--surface,#fff);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
 @media (max-width:760px){.avisoErro{margin:20px 4px 16px}}
 #installBox:not(:empty){margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
@@ -2741,7 +2749,7 @@ function montarNovos3(){
   { const fin=document.querySelector('section.tab[data-tab="fin"]'); if(fin&&!$("icsCard")) fin.insertAdjacentHTML("beforeend",`<div class="card" id="icsCard" style="margin-top:16px"><h2>Lembretes na agenda</h2>
       <p class="small" style="margin:0 0 10px">Baixe um arquivo de agenda com todas as parcelas e o IPVA. Abra no celular ou no computador e ele entra no seu calendário, com aviso 2 dias antes.</p>
       <div class="fields"><label class="f">1ª parcela do IPVA (mês)<input type="month" data-p="comprado.ipvaMes" data-t="text"><small>Confira no calendário da Sefaz do seu estado.</small></label></div>
-      <button class="btn sm pri" id="btnIcs" type="button" style="margin-top:8px">📅 Baixar para a agenda</button> <span class="small muted" id="icsMsg"></span></div>`); }
+      <button class="btn sm pri" id="btnIcs" type="button" style="margin-top:8px">📅 Baixar para a agenda</button> <button class="btn sm" id="btnAvParc" type="button" style="margin-top:8px">🔔 Avisar das parcelas</button> <span class="small muted" id="icsMsg"></span></div>`); }
   { const d=$("chkSom"); if(d&&!$("btnTour")) d.closest("label").insertAdjacentHTML("afterend",`<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" id="btnTour" type="button">🐾 Rever o tour da Mika</button><button class="btn sm" id="btnDescomprei" type="button" hidden>↺ Desfazer “Já comprei”</button></div>`); }
 }
 /* ---- proposta rápida ---- */
@@ -2808,6 +2816,9 @@ async function baixarAgenda(){ const R=calc(), c=R.c, dia=Math.min(Math.max(1,S.
     ev.push(["BEGIN:VEVENT",`UID:${uid}@kuruma`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${dt}`,`DTEND;VALUE=DATE:${dt2}`,`SUMMARY:${tit}`,`DESCRIPTION:${desc}`,"BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${tit}`,"TRIGGER:-P2D","END:VALARM","END:VEVENT"].join("\r\n")); };
   R.com.forEach(r=>{ if(S.fin.pagos[r.m]) return; const d=addM(S.fin.primeira,r.m-1); add(d.y,d.m,dia,`Parcela ${r.m}/${R.com.length} do ${c.nome} — ${fm(r.total)}`,`Kuruma: parcela ${r.m} do financiamento.`,`parc-${c.id}-${r.m}`); });
   const iM=S.comprado.ipvaMes, nI=ipvaN(c); if(iM){ for(let k=0;k<nI;k++){ const d=addM(iM,k); add(d.y,d.m,10,`IPVA ${k+1}/${nI} — ${fm(ipvaAno(c)/nI)}`,"Kuruma: confira a data exata no calendário da Sefaz do seu estado.",`ipva-${c.id}-${iM}-${k}`); } }
+  /* licenciamento anual (mesmo mês da 1ª parcela do IPVA) e revisão a cada 12 meses, pelos próximos 5 anos */
+  if(iM) for(let k=0;k<5;k++){ const d=addM(iM,12*k); add(d.y,d.m,20,"Licenciamento anual do "+c.nome,"Kuruma: pague o licenciamento (CRLV) no Detran do seu estado. O prazo exato depende do final da placa.",`lic-${c.id}-${iM}-${k}`); }
+  { const em=(S.comprado.em||new Date().toISOString().slice(0,10)).slice(0,7); for(let k=1;k<=5;k++){ const d=addM(em,12*k); add(d.y,d.m,15,"Revisão anual do "+c.nome,"Kuruma: revisão de 12 meses (ou pela quilometragem do manual, o que vier primeiro). Revisão em dia mantém a garantia.",`rev-${c.id}-${em}-${k}`); } }
   const txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Kuruma//PT-BR","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n");
   const msg=await baixarArquivo("kuruma-agenda.ics",txt,"text/calendar"); const m=$("icsMsg"); if(m) m.textContent=msg+(iM?"":" (sem IPVA: informe o mês da 1ª parcela).");
   mikaR("festa","Agenda pronta!",`${ev.length} lembretes no arquivo. Abra ele no celular ou no computador para entrar no seu calendário. 📅`); }
@@ -3113,7 +3124,7 @@ function montarLocalAviso(){ const p=document.querySelector('section.tab[data-ta
   h.insertAdjacentHTML("afterend",`<div class="card" id="locAviso" hidden style="margin-bottom:14px;border-color:#f2b600"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>📍 Onde você mora?</b><div class="small muted">Com o seu estado e a sua cidade, o IPVA, o seguro, as lojas e o combustível ficam certos para você.</div></div><button type="button" class="btn sm pri" id="locIr">Informar</button></div></div>`); }
 
 /* ---- a cada desenho: textos da cidade, dicas do IPVA, seguro e links de busca ---- */
-const slug=t=>norm(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const slug=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function linksDe(c){ const L=LOC(); const nome=String(c.nome||"").replace(/\b(19|20)\d\d\b/g,"").replace(/\(.*?\)/g,"").trim(); const marca=nome.split(" ")[0]||"";
   const modelo=nome.split(" ").slice(0,3).join(" "), onde=L.cidade? L.cidade+" "+L.uf : (L.nome||"");
   const a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
@@ -3147,6 +3158,156 @@ function jpSelos(){ document.querySelectorAll("section.tab").forEach(sec=>{ cons
 { const nf0=novosFull; novosFull=function(){ nf0(); try{ jpSelos(); }catch(e){} }; }
 jpSelos();
 }catch(e){ console.warn("jp",e); }
+
+/* =====================================================================
+   NOVIDADES 3: ferramentas do contrato (aprovação, quitar/portabilidade,
+   custos de tirar o carro, seguro estimado, atraso), conferência das contas
+   e a meta do mês do motorista de app com avisos
+   ===================================================================== */
+try{
+Object.assign(NOVO_DEF,{ quit:{mes:12, novaTaxa:0}, tirar:{emplac:900, frete:0, transf:350, vistoria:150, desp:250}, segEst:{idade:30}, atraso:{dias:10}, metaApp:{valor:0, avisos:false} });
+
+/* ---- avisos do navegador (site e app instalado); no app de desktop, usa o aviso do sistema ---- */
+async function avisoWeb(chave,titulo,corpo){
+  const k=KEY+"-aviso-"+chave+"-"+new Date().toDateString(); try{ if(localStorage.getItem(k)) return; }catch(e){}
+  let ok=false;
+  try{ if(typeof DK!=="undefined"&&DK&&DK.notification&&perms&&perms.notifications==="granted"){ await DK.notification.show({body:titulo+" — "+corpo}); ok=true; } }catch(e){}
+  if(!ok) try{ if("Notification" in window&&Notification.permission==="granted"){
+    const o={body:corpo,icon:"icon-192.png",badge:"icon-192.png",tag:"kuruma-"+chave};
+    const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration().catch(()=>null);
+    if(reg&&reg.showNotification) await reg.showNotification(titulo,o); else new Notification(titulo,o); ok=true; } }catch(e){}
+  if(ok) try{ localStorage.setItem(k,"1"); }catch(e){}
+}
+async function pedeAvisos(){ try{ if(!("Notification" in window)) return "sem";
+  const p= Notification.permission==="default"? await Notification.requestPermission() : Notification.permission; return p; }catch(e){ return "sem"; } }
+
+/* ---- meta do mês do motorista de app ---- */
+function metaApp(R){
+  const A=S.app, M=S.metaApp, m=mesAtual(), hoje=new Date(), diasMes=new Date(hoje.getFullYear(),hoje.getMonth()+1,0).getDate(), dHoje=hoje.getDate();
+  const meta= M.valor>0? M.valor : Math.round((A.ganhoDia||0)*(A.dias||0));
+  const doMes=(S.diario||[]).filter(d=>d&&d.data&&d.data.slice(0,7)===m&&(d.ganho||0)>0);
+  const ganho=doMes.reduce((a,d)=>a+(d.ganho||0),0), trab=new Set(doMes.map(d=>d.data)).size;
+  const hojeFeito=doMes.some(d=>d.data===hojeISO());
+  const plano=Math.max(1,A.dias||22), restamCal=diasMes-dHoje+(hojeFeito?0:1);
+  const restam=Math.max(0,Math.min(restamCal, plano-trab));
+  const falta=Math.max(0,meta-ganho), porDia= restam? falta/restam : falta, media= trab? ganho/trab : 0, prog= meta? Math.min(1,ganho/meta) : 0;
+  let st, cls, txt;
+  if(!meta){ st="sem"; cls="neu"; txt="Defina a meta do mês"; }
+  else if(ganho>=meta){ st="ok"; cls="good"; txt="Meta batida! 🎉"; }
+  else if(!trab){ st="inicio"; cls="neu"; txt=`Comece: ${fm0(porDia)} por dia`; }
+  else if(!restam){ st="longe"; cls="bad"; txt=`Faltam ${fm0(falta)} e acabaram os dias planejados`; }
+  else if(porDia<=media*1.02){ st="perto"; cls="good"; txt="No ritmo para bater"; }
+  else if(porDia<=media*1.2){ st="perto"; cls="warn"; txt="Perto: aperte um pouco"; }
+  else { st="longe"; cls="bad"; txt="Longe da meta"; }
+  return {meta,ganho,trab,restam,falta,porDia,media,prog,st,cls,txt,plano};
+}
+function rMetaApp(R){ const el=$("appMetaRes"); if(!el) return; const card=$("appMetaCard"); if(card) card.style.display= tipoExtra()==="app"? "" : "none"; if(tipoExtra()!=="app") return;
+  const x=metaApp(R), A=S.app, sug=Math.round((A.ganhoDia||0)*(A.dias||0));
+  const inp=document.querySelector('[data-p="metaApp.valor"]'); if(inp){ inp.placeholder=fm0(sug); inp.title="Deixe vazio para usar ganho por dia × dias por mês"; if(!(S.metaApp.valor>0)&&document.activeElement!==inp) inp.value=""; }
+  el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap"><div><span class="small muted">Ganho no mês</span><div style="font-size:26px;font-weight:750">${fm0(x.ganho)} <span class="small muted" style="font-weight:500">de ${fm0(x.meta)}</span></div></div><span class="pill ${x.cls}">${x.txt}</span></div>
+    <div class="barra metaBarra" style="margin:10px 0 12px"><i style="width:${(x.prog*100).toFixed(1)}%"></i><b>${pc(x.prog,0)}</b></div>
+    <div class="mcGrid"><div><span>Falta</span><b>${fm0(x.falta)}</b></div><div><span>Precisa por dia</span><b>${x.falta?fm0(x.porDia):"—"}</b><small>${x.restam} ${x.restam===1?"dia":"dias"} de trabalho ${x.restam===1?"resta":"restam"}</small></div>
+      <div><span>Sua média por dia</span><b>${x.trab?fm0(x.media):"—"}</b><small>${x.trab} ${x.trab===1?"dia anotado":"dias anotados"} no mês</small></div></div>
+    <p class="small muted" style="margin:10px 0 0">Conta com os ganhos do <b>Diário do app</b> (abaixo) e com os ${x.plano} dias por mês que você planeja rodar.</p>`;
+  const b=$("metaAvisos"); if(b){ const p=("Notification" in window)?Notification.permission:"sem"; b.hidden= p==="granted"&&S.metaApp.avisos; b.textContent= p==="denied"? "🔕 Avisos bloqueados no navegador" : "🔔 Avisar no celular"; b.disabled=p==="denied"; }
+  if(S.metaApp.avisos&&x.meta&&x.st!=="sem"){
+    const corpo= x.st==="ok"? `Você bateu a meta de ${fm0(x.meta)} este mês!` : `Faltam ${fm0(x.falta)} para a meta de ${fm0(x.meta)}: ${fm0(x.porDia)} por dia nos ${x.restam} dias que restam.`;
+    avisoWeb("meta-"+x.st, x.st==="ok"?"Meta batida! 🎉": x.st==="perto"?"Você está perto da meta":"Meta do mês: atenção", corpo); }
+}
+
+/* ---- ferramentas do contrato (aba Financiamento) ---- */
+function aprovacao(R){ const c=R.c, sal=R.sal||0, parc=R.C.parcela||0, r= sal? parc/sal : 1, entPct= c.preco? (R.ent||0)/c.preco : 0, idade= c.ano? new Date().getFullYear()-(+String(c.ano).slice(0,4)) : 0;
+  let pts=0; const itens=[];
+  if(!sal){ return {nv:["neu","—"],itens:[["warn","Coloque seu salário na aba <b>Renda e contas</b> para eu estimar a chance de aprovação."]]}; }
+  if(r<=0.25){ pts+=2; itens.push(["good",`Parcela é ${pc(r,0)} do salário: dentro do que os bancos aceitam bem (até 30%).`]); }
+  else if(r<=0.30){ pts+=1; itens.push(["good",`Parcela é ${pc(r,0)} do salário: no limite comum dos bancos (30%).`]); }
+  else if(r<=0.35){ itens.push(["warn",`Parcela é ${pc(r,0)} do salário: acima de 30%; alguns bancos recusam.`]); }
+  else { pts-=2; itens.push(["bad",`Parcela é ${pc(r,0)} do salário: acima de 35%, a maioria dos bancos recusa. Aumente a entrada ou o prazo.`]); }
+  if(entPct>=0.3){ pts+=2; itens.push(["good",`Entrada de ${pc(entPct,0)}: ótima, ajuda na aprovação e na taxa.`]); }
+  else if(entPct>=0.2){ pts+=1; itens.push(["good",`Entrada de ${pc(entPct,0)}: boa.`]); }
+  else if(entPct>=0.1){ itens.push(["warn",`Entrada de ${pc(entPct,0)}: baixa; muitos bancos pedem 20% ou mais.`]); }
+  else { pts-=1; itens.push(["bad",`Entrada de ${pc(entPct,0)}: muito baixa; a aprovação fica difícil e a taxa sobe.`]); }
+  if(semi(c)&&idade>10){ pts-=1; itens.push(["warn",`Carro com ${idade} anos: muitos bancos não financiam acima de 10 anos.`]); }
+  else if(semi(c)&&idade>0) itens.push(["good",`Carro com ${idade} ${idade===1?"ano":"anos"}: aceito pela maioria dos bancos.`]);
+  const nv= pts>=3? ["good","Alta"] : pts>=1? ["warn","Média"] : ["bad","Baixa"];
+  return {nv,itens}; }
+function rFerramentas(R){ const box=$("ferRes"); if(!box) return; const c=R.c, C=R.C, n=R.n, com=R.com||[];
+  const a=aprovacao(R); $("ferAprovS").innerHTML=`<span class="pill ${a.nv[0]}">${a.nv[1]}</span>`;
+  $("ferAprov").innerHTML=a.itens.map(([k,t])=>`<div class="ferLin"><span class="dot ${k}"></span>${t}</div>`).join("")+`<p class="small muted" style="margin:8px 0 0">É uma estimativa pelas regras comuns dos bancos. A aprovação real depende também do seu score e do histórico de crédito.</p>`;
+  /* quitar ou trocar de banco */
+  const k=Math.max(1,Math.min(n-1,S.quit.mes||1)), row=com[k-1], saldo=row? row.fim : 0, restante=com.slice(k).reduce((s,r)=>s+(r.total||0),0);
+  let q=split(`Para quitar logo depois da parcela ${k}`,`<b>${fm(saldo)}</b>`)+split(`Se seguir pagando as ${n-k} parcelas`,fm(restante))+split("Você economiza quitando",`<b class="good">${fm(Math.max(0,restante-saldo))}</b>`);
+  const nt=S.quit.novaTaxa||0; if(nt>0&&saldo>0){ const np=pmt(nt/100,n-k,saldo), eco=(C.parcela-np)*(n-k);
+    q+=split(`Levando para outro banco a ${nf(nt)}% a.m.`,`parcela ${fm(np)}`)+split("Economia até o fim", eco>0?`<b class="good">${fm(eco)}</b>`:`<b class="bad">não compensa</b>`); }
+  $("ferQuit").innerHTML=q+`<p class="small muted" style="margin:8px 0 0">Pelo Código de Defesa do Consumidor (art. 52), quem antecipa tem direito ao desconto dos juros. Peça ao banco o "boleto de quitação" e confira com este valor. A portabilidade é gratuita: o banco novo paga o antigo.</p>`;
+  /* custos para tirar o carro */
+  const T=S.tirar, us=semi(c), itens= us? [["Transferência no Detran",T.transf],["Vistoria",T.vistoria],["Despachante (opcional)",T.desp]] : [["Emplacamento e 1º licenciamento",T.emplac],["Frete / preparação da loja",T.frete]];
+  document.querySelectorAll("[data-tirar]").forEach(e=>e.style.display= e.dataset.tirar===(us?"usado":"0km")? "" : "none");
+  const tot=itens.reduce((s,[,v])=>s+(v||0),0); $("ferTirarS").textContent=fm0(tot);
+  $("ferTirar").innerHTML=split(`Total para ${us?"transferir o usado":"tirar o 0 km"}`,`<b>${fm(tot)}</b>`)
+    +`<p class="small muted" style="margin:8px 0 0">${us?"Antes de fechar, consulte multas, IPVA atrasado e restrições do carro no site do Detran do seu estado: dívida do carro passa para o dono novo.":"Pergunte se o emplacamento está incluso no preço. A “taxa de preparação” não é obrigatória: dá para negociar."}</p>`;
+  /* seguro estimado */
+  const id=S.segEst.idade||30, base=c.fipe||c.preco||0, fx= id<25? [.06,.10] : id<=35? [.04,.07] : [.03,.055], lo=base*fx[0]/12, hi=base*fx[1]/12, cur=S.custos.seguro||0;
+  $("ferSegS").textContent= base? `${fm0(lo)}–${fm0(hi)}/mês` : "—";
+  $("ferSeg").innerHTML= base? split("Faixa estimada por mês",`<b>${fm0(lo)} a ${fm0(hi)}</b>`)+split("Por ano",`${fm0(lo*12)} a ${fm0(hi*12)}`)+split("Você colocou nas contas",fm0(cur)+"/mês")
+    +`<p class="small muted" style="margin:8px 0 0">${cur&&cur<lo*0.8?"⚠️ O valor que você colocou está abaixo da faixa: faça uma cotação antes de fechar. ":cur>hi*1.2?"O valor que você colocou está acima da faixa: vale cotar em outras seguradoras. ":""}Estimativa pelo valor do carro e pela idade do motorista. O preço real muda com o CEP, a garagem e o histórico. Cote em 2 ou 3 seguradoras ou com um corretor.</p>` : `<span class="muted small">Coloque o preço ou a FIPE do carro.</span>`;
+  /* atraso */
+  const d=Math.max(0,S.atraso.dias||0), p=C.parcela||0, multa=p*0.02, mora=p*0.01*d/30, iofA=p*0.000082*d;
+  $("ferAtraso").innerHTML=split("Parcela",fm(p))+split("Multa (2%)",fm(multa))+split(`Juros de mora (1% ao mês, ${d} dias)`,fm(mora))+split("IOF do atraso",fm(iofA))+split(`Total para pagar com ${d} dias de atraso`,`<b>${fm(p+multa+mora+iofA)}</b>`)
+    +`<p class="small muted" style="margin:8px 0 0">O contrato ainda pode cobrar os juros remuneratórios do período. Com 60 a 90 dias de atraso o banco pode pedir a busca e apreensão do carro. Se apertar, negocie antes de atrasar.</p>`;
+  box.hidden=false;
+}
+
+/* ---- conferência das contas (aba Dados) ---- */
+function testesContas(){ const T=[], ok=(nm,v,esp,tol)=>T.push([nm,Math.abs(v-esp)<=(tol||0.01),v,esp]);
+  ok("Parcela Price: R$ 50.000, 1,99% a.m., 48x",pmt(0.0199,48,50000),1626.78);
+  ok("Parcela Price: R$ 80.000, 1,50% a.m., 60x",pmt(0.015,60,80000),2031.47);
+  ok("Parcela Price: R$ 30.000, 2,49% a.m., 36x",pmt(0.0249,36,30000),1271.58);
+  ok("Taxa escondida: R$ 50.000 em 48x de R$ 1.650",taxaImplicita(50000,1650,48)*100,2.0598,0.001);
+  ok("1,99% a.m. em taxa ao ano",(Math.pow(1.0199,12)-1)*100,26.6751,0.001);
+  ok("Sem juros: R$ 12.000 em 12x",pmt(0,12,12000),1000);
+  return T; }
+function rTestes(){ const el=$("testeRes"); if(!el) return; const T=testesContas(), bom=T.every(t=>t[1]);
+  el.innerHTML=`<div style="margin-bottom:8px"><span class="pill ${bom?"good":"bad"}">${bom?"✔ Todas as contas conferem":"✖ Alguma conta não bateu"}</span></div>`+T.map(([nm,b,v])=>`<div class="ferLin"><span class="dot ${b?"good":"bad"}"></span>${nm}: <b>${nm.includes("Taxa")||nm.includes("ano")?nf(v,2)+"%":fm(v)}</b></div>`).join("")
+   +`<p class="small muted" style="margin:8px 0 0">Valores conferidos com a Calculadora do Cidadão do Banco Central (financiamento com prestações fixas). Este teste roda sozinho toda vez que você abre esta aba.</p>`; }
+
+/* ---- montagem ---- */
+{ const mn=montarNovos; montarNovos=function(){ mn();
+  const sec=t=>document.querySelector(`section.tab[data-tab="${t}"]`);
+  const fin=sec("fin"); if(fin&&!$("ferCard")){ const alvo=fin.querySelector("#camCard")||null;
+    const h=`<div class="card" id="ferCard" style="margin-top:16px"><h2>Antes e depois de assinar</h2><div id="ferRes" hidden>
+      <details class="fer"><summary><span>✅ Chance de aprovação</span><span id="ferAprovS"></span></summary><div id="ferAprov"></div></details>
+      <details class="fer"><summary><span>🔎 Conferir a proposta do banco</span><span class="small muted">taxa escondida</span></summary><p class="small" style="margin:0 0 8px">Na aba <b>Propostas</b> você coloca o que a loja ou o banco passou (valor, parcelas, valor da parcela). Eu descubro o juro real e aviso se tiver seguro ou serviço embutido na parcela.</p><button class="btn sm" type="button" data-irprop>Abrir Propostas</button></details>
+      <details class="fer"><summary><span>💸 Quitar antes ou trocar de banco</span><span class="small muted">economia</span></summary><div class="fields"><label class="f">Quitar depois da parcela nº<input class="num" data-p="quit.mes" data-t="int"></label><label class="f">Taxa do outro banco (% a.m.)<input class="num" data-p="quit.novaTaxa" data-t="pct" placeholder="opcional"></label></div><div id="ferQuit"></div></details>
+      <details class="fer"><summary><span>🧾 Custos para tirar o carro</span><b id="ferTirarS"></b></summary><div class="fields">
+        <label class="f" data-tirar="0km">Emplacamento e 1º licenciamento<input class="num" data-p="tirar.emplac" data-t="money"></label><label class="f" data-tirar="0km">Frete / preparação<input class="num" data-p="tirar.frete" data-t="money"></label>
+        <label class="f" data-tirar="usado">Transferência no Detran<input class="num" data-p="tirar.transf" data-t="money"></label><label class="f" data-tirar="usado">Vistoria<input class="num" data-p="tirar.vistoria" data-t="money"></label><label class="f" data-tirar="usado">Despachante<input class="num" data-p="tirar.desp" data-t="money"></label></div><div id="ferTirar"></div></details>
+      <details class="fer"><summary><span>🛡️ Seguro do carro: estimativa</span><b id="ferSegS"></b></summary><div class="fields"><label class="f">Idade do motorista principal<input class="num" data-p="segEst.idade" data-t="int"></label></div><div id="ferSeg"></div></details>
+      <details class="fer"><summary><span>⏰ Se atrasar a parcela</span><span class="small muted">multa e juros</span></summary><div class="fields"><label class="f">Dias de atraso<input class="num" data-p="atraso.dias" data-t="int"></label></div><div id="ferAtraso"></div></details>
+    </div></div>`;
+    alvo? alvo.insertAdjacentHTML("beforebegin",h) : fin.insertAdjacentHTML("beforeend",h); }
+  const xa=$("xApp"); if(xa&&!$("appMetaCard")) xa.insertAdjacentHTML("afterbegin",`<div class="card" id="appMetaCard" style="margin-bottom:16px"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">🎯 Meta do mês</h2><label class="row small" style="gap:6px">Meta<input class="num" style="width:130px" data-p="metaApp.valor" data-t="money"></label></div>
+      <div id="appMetaRes" style="margin-top:12px"></div><div class="row" style="margin-top:10px"><button class="btn sm" type="button" id="metaAvisos">🔔 Avisar no celular</button></div></div>`);
+  const dados=sec("dados"); if(dados&&!$("testeCard")) dados.insertAdjacentHTML("beforeend",`<div class="card" id="testeCard" style="margin-top:16px"><h2>🧪 Conferência das contas</h2><div id="testeRes"></div></div>`);
+}; }
+{ const nr=novosRender; novosRender=function(t,R){ nr(t,R);
+  if(t==="fin") try{ rFerramentas(R); }catch(e){ console.warn("fer",e); }
+  if(t==="app") try{ rMetaApp(R); }catch(e){ console.warn("meta",e); }
+  if(t==="dados") try{ rTestes(); }catch(e){ console.warn("teste",e); }
+  /* aviso da parcela: 3 dias antes e no dia do vencimento */
+  { const b=$("btnAvParc"); if(b&&("Notification" in window)&&Notification.permission==="granted"){ b.textContent="🔔 Avisos ligados"; b.disabled=true; } }
+  if(S.comprado&&S.comprado.ativo) try{ const pp=proxParcela(); if(pp&&pp.dias>=0&&pp.dias<=3) avisoWeb("parcela-"+pp.r.m+"-"+pp.dias, pp.dias? `Parcela ${pp.r.m} vence em ${pp.dias} ${pp.dias===1?"dia":"dias"}` : `Parcela ${pp.r.m} vence hoje`, `${fm(pp.r.total)}. Pague em dia para não cair em multa de 2% e juros de mora.`); }catch(e){}
+  if(t!=="app"&&S.metaApp&&S.metaApp.avisos&&tipoExtra()==="app") try{ const x=metaApp(R); if(x.meta&&x.st==="longe"&&new Date().getHours()>=7) avisoWeb("meta-longe",`Meta do mês: faltam ${fm0(x.falta)}`,`${fm0(x.porDia)} por dia nos ${x.restam} dias que restam.`); }catch(e){}
+}; }
+document.addEventListener("click",async e=>{
+  if(e.target.closest("[data-irprop]")){ showTab("prop"); return; }
+  if(e.target.closest("#btnAvParc")){ const p=await pedeAvisos(); if(p==="granted"){ S.avisoParc=true; save(); const b=$("btnAvParc"); if(b){ b.textContent="🔔 Avisos ligados"; b.disabled=true; } mikaR("festa","Avisos ligados!","Vou te avisar 3 dias antes de cada parcela vencer e no dia. 🦊"); }
+    else if(p==="sem") mikaR("relax","Sem avisos aqui","Este navegador não deixa mandar avisos. No celular, instale o Kuruma na tela inicial e tente de novo."); return; }
+  if(e.target.closest("#metaAvisos")){ const p=await pedeAvisos(); if(p==="granted"){ S.metaApp.avisos=true; save(); render(); mikaR("festa","Avisos ligados!","Vou te avisar quando estiver perto ou longe da meta do mês. 🦊"); }
+    else if(p==="sem") mikaR("relax","Sem avisos aqui","Este navegador não deixa mandar avisos. No celular, instale o Kuruma na tela inicial e tente de novo.");
+    else render(); }
+});
+}catch(e){ console.warn("novidades3",e); }
 
 montarNovos();
 try{ fullRender(); }catch(e){ console.warn("1º desenho adiado:",e&&e.message); }
