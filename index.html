@@ -181,6 +181,11 @@ tr.hl td{background:var(--accent-soft)}
 .check ul{padding:0;margin:0}
 .check li.done span{color:var(--text-3);text-decoration:line-through}
 .carcard{display:flex;flex-direction:column;gap:12px}
+.carmini .cmPreco{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:18px;margin-bottom:6px;color:var(--text)}
+.carmini .cmCol{display:flex;flex-direction:column;align-items:flex-start;gap:1px}.carmini .cmCol small{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3)}
+.carmini .cmPreco b{font-size:15.5px}.carmini .cmFipe i{font-style:normal;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:99px;margin-top:2px;white-space:nowrap}
+.carmini .fpAbaixo{background:rgba(31,157,85,.14);color:#1f9d55}.carmini .fpAcima{background:rgba(224,38,31,.12);color:#e0261f}.carmini .fpIgual{background:var(--surface-2,rgba(127,127,127,.12));color:var(--text-2)}
+.carmini button.lk{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit}
 .carmini{display:flex;flex-direction:column;gap:10px}.carmini.sel{outline:2px solid var(--accent);outline-offset:-1px}
 .carmini .cmFoto{width:100%;aspect-ratio:16/9;border-radius:8px;background:var(--surface-2,rgba(127,127,127,.08));display:flex;align-items:center;justify-content:center;font-size:42px;overflow:hidden}
 .carmini .cmFoto img{width:100%;height:100%;object-fit:contain;font-size:12px;color:var(--text-3)}
@@ -2015,8 +2020,9 @@ function rCarros(R){
     el.querySelector(`[data-cres="${i}"]`).innerHTML=split(`Parcela ${S.fin.prazo}x (${nf(x.t)}% a.m.)`,`<b>${fm(x.C.parcela)}</b>`)+split("IPVA por ano",`${fm(x.ipva)} · ${ipvaN(c)}x de ${fm(x.ipva/ipvaN(c))}`)+split("Custo mensal total",fm(x.mes))+split("Total pago (entrada + parcelas)",fm(x.total));
     const b=el.querySelector("[data-usar]"); b.textContent=c.id===S.sel?"✔ Em análise":"Usar este carro"; b.className="btn sm"+(c.id===S.sel?" pri":""); });
   document.querySelectorAll(".carmini").forEach(el=>{ const i=+el.dataset.mi, c=S.carros[i]; if(!c) return; const x=carResumo(c,R); el.classList.toggle("sel",c.id===S.sel);
-    const m=el.querySelector(`[data-mres="${i}"]`); if(m) m.innerHTML=`${fm0(c.preco)}${c.fipe?` · FIPE ${fm0(c.fipe)}`:""}<br>Parcela ${S.fin.prazo}x: <b>${fm(x.C.parcela)}</b> · custo/mês ${fm0(x.mes)}`;
+    const m=el.querySelector(`[data-mres="${i}"]`); if(m) m.innerHTML=`<span class="cmPreco"><span class="cmCol"><small>Preço</small><b>${fm0(c.preco)}</b></span>${fipeMini(c)}</span>Parcela ${S.fin.prazo}x: <b>${fm(x.C.parcela)}</b> · custo/mês ${fm0(x.mes)}`;
     const b=el.querySelector("[data-usar]"); if(b){ b.textContent=c.id===S.sel?"✔ Em análise":"Usar este carro"; b.className="btn sm"+(c.id===S.sel?" pri":""); } });
+  fipeTodos();
   const rs=S.carros.map(c=>({c,x:carResumo(c,R)}));
   const linhas=[["Preço",o=>fm(o.c.preco)],["Desconto sobre o anúncio",o=>pc(o.c.anunciado?1-o.c.preco/o.c.anunciado:0,1)],["Condição",o=>semi(o.c)?"Seminovo "+(o.c.ano||""):"0 km"],["Concessionária",o=>esc(o.c.loja||"—")],["Banco",o=>esc(o.c.banco)],["Taxa",o=>nf(o.x.t)+"% a.m."+(o.c.taxaProp>0?" (proposta)":S.fin.taxaFonte==="carro"?" (estim.)":"")],["Valor financiado",o=>fm(o.x.C.financiado)],["Parcela",o=>"<b>"+fm(o.x.C.parcela)+"</b>"],["Juros + custos",o=>fm(o.x.C.total-o.x.C.saldo)],["Total pago",o=>fm(o.x.total)],["IPVA por ano",o=>fm(o.x.ipva)],["Custo mensal do carro",o=>fm(o.x.mes)],["Sobra da casa sem app",o=>fm(o.x.sobra)],["Combustível p/ 1.000 km (etanol)",o=>fm(1000/(o.c.consEt||1)*S.app.etanol)],["Autonomia no etanol",o=>Math.round((o.c.tanque||0)*(o.c.consEt||0))+" km"]];
   $("cmpCarros").innerHTML=`<thead><tr><th></th>${rs.map(o=>`<th class="n">${esc(o.c.nome)}</th>`).join("")}</tr></thead><tbody>${linhas.map(l=>`<tr><td class="muted">${l[0]}</td>${rs.map(o=>`<td class="n">${l[1](o)}</td>`).join("")}</tr>`).join("")}</tbody>`;
@@ -3352,6 +3358,20 @@ async function fipePodeUsar(k,manual){
   if(perms["full-access"]!=="granted"){ if(manual){ try{ perms=await DK.permissions.request(["full-access","notifications","menu-bar"]); deskUI(); }catch(e){} }
     if(perms["full-access"]!=="granted"){ P.msg="Ative os recursos do app (aba Dados) para buscar na FIPE."; return false; } }
   return true; }
+/* aba Carros: FIPE ao lado do preço de cada carro, buscada sozinha para quem ainda não tem */
+function fipeMini(c){ const P=PK["car:"+c.id]||{};
+  if(c.fipe>0){ const d=c.preco>0? c.preco/c.fipe-1 : 0, a=Math.abs(d);
+    const tag= !(c.preco>0)? "" : a<.005? `<i class="fpIgual">igual à FIPE</i>` : `<i class="${d<0?"fpAbaixo":"fpAcima"}">${pc(a,1)} ${d<0?"abaixo":"acima"}</i>`;
+    return `<span class="cmCol cmFipe" title="${esc(c.fipeRef?"Tabela FIPE de "+c.fipeRef:"Tabela FIPE")}"><small>FIPE</small><b>${fm0(c.fipe)}</b>${tag}</span>`; }
+  if(P.ocupado) return `<span class="cmCol cmFipe"><small>FIPE</small><span class="muted">buscando…</span></span>`;
+  return `<span class="cmCol cmFipe"><small>FIPE</small><button class="lk" type="button" data-fipebusca="car:${c.id}">buscar</button></span>`; }
+let fipeFila=false;
+async function fipeTodos(){ if(DK||fipeFila) return; fipeFila=true;
+  try{ for(const c of S.carros.slice()){ const k="car:"+c.id, P=PK[k]=PK[k]||{}; if(c.fipe>0||P.tentou||!c.nome) continue; P.tentou=true;
+      await fipeAuto(k); try{ render(); }catch(e){} } }
+  finally{ fipeFila=false; } }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-fipebusca]"); if(!b) return; e.preventDefault(); const k=b.dataset.fipebusca;
+  b.textContent="buscando…"; b.disabled=true; fipeAuto(k).finally(()=>{ try{ render(); }catch(_){} const c=S.carros.find(x=>"car:"+x.id===k); if(c&&!(c.fipe>0)&&typeof toast==="function") toast("Não achei esse carro na FIPE. Abra a ficha e use “Escolher modelo”."); }); });
 function fipeGuardar(k,sel,v){ const A=fipeAlvo(k); if(!A) return; const o=A.obj;
   o.fipeSel=sel; o.fipe=Math.round(v.valor*100)/100; o.fipeRef=v.ref; o.fipeCod=v.codigo; o.fipeEm=Date.now();
   if(o._daFipe&&window.zwDaFipe){ try{ window.zwDaFipe(o,sel,v); }catch(e){} save(); fullRender(); return; } save(); render(); }
