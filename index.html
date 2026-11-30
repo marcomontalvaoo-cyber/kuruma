@@ -2524,9 +2524,12 @@ function rFrase(R,sit,ratio){ const el=$("pFrase"); if(!el) return; const c=R.c,
   const comApp=S.painelRenda==="app", lucro=Math.max(0,R.ap.lucro||0), sobra=comApp?R.sobraApp:R.sobra;
   const seg=`<span class="fRenda" role="group" aria-label="Renda usada na conta"><button type="button" data-prenda="sal" class="${comApp?"":"on"}">Só salário</button><button type="button" data-prenda="app" class="${comApp?"on":""}">Salário + renda extra</button></span>`;
   const semApp= comApp&&!(lucro>0)? ` <span class="fAviso">Preencha a aba Renda extra para a Mika contar com esse dinheiro.</span>` : "";
-  el.innerHTML=`<span class="fIco">${ic}</span><span class="fTxt"><b>${esc(c.nome)}</b> · ${R.n}x de <b>${fm(R.C.parcela)}</b> <span class="fPct">(${pc(ratio,0)} ${comApp?"da renda":"do salário"})</span> · sobra <b>${fm0(sobra)}</b>/mês${comApp&&lucro>0?`<span class="fPct"> (com ${fm0(lucro)} do app)</span>`:""}. <span class="fSit">${sit[1]}.</span>${semApp}`
-    +(melhor&&meu.total-melhor.r.total>1000?`<span class="fExtra"> ${esc(melhor.x.nome)}: ${fm0(meu.total-melhor.r.total)} mais barato no total.</span>`:"")+seg+`</span>`; }
-document.addEventListener("click",e=>{ const b=e.target.closest("[data-prenda]"); if(!b) return; S.painelRenda=b.dataset.prenda; save(); render(); });
+  const html=`<span class="fIco">${ic}</span><span class="fTxt"><b>${esc(c.nome)}</b> · ${R.n}x de <b>${fm(R.C.parcela)}</b> <span class="fPct">(${pc(ratio,0)} ${comApp?"da renda":"do salário"})</span> · sobra <b>${fm0(sobra)}</b>/mês${comApp&&lucro>0?`<span class="fPct"> (com ${fm0(lucro)} do app)</span>`:""}. <span class="fSit">${sit[1]}.</span>${semApp}`
+    +(melhor&&meu.total-melhor.r.total>1000?`<span class="fExtra"> ${esc(melhor.x.nome)}: ${fm0(meu.total-melhor.r.total)} mais barato no total.</span>`:"")+seg+`</span>`;
+  /* só troca o conteúdo quando ele muda: assim um toque no botão não some no meio do clique */
+  if(el._html!==html.replace(/mR\d+/g,"")){ el.innerHTML=html; el._html=html.replace(/mR\d+/g,""); } }
+function escolheRenda(e){ const b=e.target.closest&&e.target.closest("[data-prenda]"); if(!b) return; if(S.painelRenda!==b.dataset.prenda||(!S.painelRenda&&b.dataset.prenda!=="sal")){ S.painelRenda=b.dataset.prenda; save(); render(); } }
+document.addEventListener("pointerdown",escolheRenda,true); document.addEventListener("click",escolheRenda);
 /* ---- glossário com a Mika ---- */
 const GLOSS={
   "CET":"<b>Custo Efetivo Total</b>: o custo real do financiamento por mês ou ano, somando juros, IOF e tarifas. É o número certo para comparar propostas. Ex.: taxa de 1,8% pode virar CET de 2,1%.",
