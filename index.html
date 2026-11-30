@@ -1665,7 +1665,7 @@ function situacao(ratio,sobra){
 }
 
 /* ================= NAVEGAÇÃO ================= */
-const TABS=[["painel","📊","Painel"],["renda","💰","Renda e contas"],["entrada","🪙","Entrada"],["carros","🚙","Carros"],["ficha","📋","Ficha do carro"],["comparar","⚖️","Comparar"],["fin","🏦","Financiamento"],["cen","🔀","Cenários"],["app","🛵","Renda extra"],["comb","⛽","Combustível"],["ferias","🏖️","Férias e 13º"],["logan","🔧","Logan"],["taxas","📈","Taxas do BC"],["check","✅","Checklist"],["dados","💾","Dados"]];
+const TABS=[["painel","📊","Painel"],["renda","💰","Renda e contas"],["entrada","🪙","Entrada"],["carros","🚙","Carros"],["ficha","📋","Ficha do carro"],["comparar","⚖️","Comparar"],["fin","🏦","Financiamento"],["cen","🔀","Cenários"],["app","🛵","Renda extra"],["comb","⛽","Combustível"],["ferias","🏖️","Férias e 13º"],["logan","🔧","Carro atual"],["taxas","📈","Taxas do BC"],["check","✅","Checklist"],["dados","💾","Dados"]];
 /* ---- Menu lateral com ordem editável (salva neste aparelho) ---- */
 const MENU_KEY="zweitwagen-menu"; let menuEditando=false;
 function menuOrdem(){ let o=[]; try{ o=JSON.parse(localStorage.getItem(MENU_KEY)||"[]"); }catch(e){} const ids=TABS.map(t=>t[0]);
@@ -2221,8 +2221,8 @@ function rLogan(){
   document.querySelectorAll("#segUsado button").forEach(b=>b.classList.toggle("on",(b.dataset.v==="1")===tem));
   const sh=(id,v)=>{ const e=$(id); if(e) e.style.display=v?"":"none"; };
   sh("caCampos",tem); sh("caNao",!tem); sh("caGrid",tem); sh("lvCard",tem);
-  const t=$("caTit"); if(t) t.textContent= tem&&nome!=="Carro atual"? nome+" (carro atual)" : "Carro atual";
-  const sb=$("caSub"); if(sb) sb.textContent= tem? `${L.nomeFipe||nome}${L.ano?" "+L.ano:""} — quanto ele vale para a entrada e os reparos antes de vender.` : "Você ainda não tem um carro para vender ou dar na troca.";
+  const t=$("caTit"); if(t) t.textContent="Carro atual";
+  const sb=$("caSub"); if(sb) sb.textContent= tem? `${L.nomeFipe||(nome==="Logan"?"Renault Logan Authentique 1.0 2011":nome)}${L.ano&&!(L.nomeFipe||"").includes(String(L.ano))?" "+L.ano:""} — quanto ele vale para a entrada e os reparos antes de vender.` : "Você ainda não tem um carro para vender ou dar na troca.";
   document.querySelectorAll("#segLogan button").forEach(b=>{ b.classList.toggle("on",b.dataset.v===L.usar); b.textContent=(b.dataset.v==="desejado"?"Valor desejado":"Valor provável")+" ("+fm0(L[b.dataset.v])+")"; });
   $("lVenda").innerHTML=split("Abaixo da FIPE (desejado)",pc(L.fipe?1-L.desejado/L.fipe:0,0))+split("Abaixo da FIPE (mais provável)",pc(L.fipe?1-L.provavel/L.fipe:0,0))+split("Valor usado na entrada",`<b>${fm(loganV())}</b>`)+split("Entrada total com esse valor",fm(entradaTotal()))+split("Parcela do carro em análise",fm(calc().C.parcela));
   let tot=0,pend=0; L.manut.forEach((m,i)=>{ const t=(m.peca||0)+(m.mo||0); tot+=t; if(!m.feito) pend+=t; const td=document.querySelector(`[data-mt="${i}"]`); if(td) td.textContent=fm(t); });
@@ -2805,7 +2805,7 @@ function traduzTela(){ if(!precisaTraduzir()) return; const raiz=document.queryS
 let trT=null; const trAgenda=()=>{ clearTimeout(trT); trT=setTimeout(()=>{ try{ traduzTela(); }catch(e){} },60); };
 { const nr=novosRender; novosRender=function(t,R){ nr(t,R); trAgenda(); }; }
 /* ---- aba do carro usado só aparece para quem tem um ---- */
-{ const tl=TABS.find(t=>t[0]==="logan"); if(tl) Object.defineProperty(tl,2,{get(){ return temUsado()? nomeUsado() : "Carro atual"; },configurable:true}); }
+{ const tl=TABS.find(t=>t[0]==="logan"); if(tl) Object.defineProperty(tl,2,{get(){ return "Carro atual"; },configurable:true}); }
 /* ---- montar o estado de um perfil novo ---- */
 function proxMes(ym,k){ const d=addM(ym,k); return d.y+"-"+String(d.m+1).padStart(2,"0"); }
 function montarPerfil(r){
