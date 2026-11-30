@@ -110,6 +110,20 @@ nav .ico{width:20px;text-align:center}
 .ferLin .dot.good{background:#2e9e5b}.ferLin .dot.warn{background:#d99a1e}.ferLin .dot.bad{background:#d4211b}
 .metaBarra{position:relative;height:14px}.metaBarra>b{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:10.5px;color:var(--text-2)}
 #appMetaRes .mcGrid{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:520px){#appMetaRes .mcGrid{gap:6px}#appMetaRes .mcGrid>div{padding:8px 9px}#appMetaRes .mcGrid b{font-size:15px}#appMetaRes .mcGrid small{font-size:10.5px}}
+.fdFundo{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;animation:fdIn .2s ease}
+@keyframes fdIn{from{opacity:0}to{opacity:1}}
+.fdCaixa{width:100%;max-width:400px;background:var(--surface,#fff);color:var(--text);border-radius:20px;padding:18px 18px 12px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px}
+.fdTopo{display:flex;gap:12px;align-items:center}.fdTopo b{display:block;font-size:17px}.fdTopo small{color:var(--text-2,var(--text-3));font-size:13.5px}
+.fdRosto{flex:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:34px}.fdRosto svg,.fdRosto img{width:52px;height:52px}
+.fdCampo{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--text-2,var(--text-3))}.fdCampo i{font-style:normal;opacity:.7}
+.fdCampo input{font:inherit;font-size:22px;font-weight:700;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2,rgba(127,127,127,.08));color:var(--text);text-align:right;width:100%;box-sizing:border-box}
+.fdKm input{font-size:16px;font-weight:600}.fdCampo input.fdErro{border-color:#d4211b;box-shadow:0 0 0 2px rgba(212,33,27,.2)}
+.fdMeta small{display:block;margin-top:6px;font-size:12px;color:var(--text-3)}
+.fdBotoes{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}.fdBotoes .btn{padding:12px;font-size:15px;justify-content:center}
+.fdDepois{background:none;border:0;color:var(--text-3);font:inherit;font-size:13px;padding:6px;cursor:pointer}
+.fdCfg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.fdHora{width:auto!important;max-width:130px;flex:none;font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2,transparent);color:var(--text)}
+@media (max-width:520px){.fdFundo{align-items:flex-end;padding:0}.fdCaixa{max-width:none;border-radius:20px 20px 0 0;padding:18px 16px calc(12px + env(safe-area-inset-bottom))}}
 .avisoErro{position:relative;z-index:1;margin:28px auto 8px;max-width:760px;text-align:center;font-size:12px;line-height:1.5;color:var(--text-2,var(--text-3));background:var(--surface,#fff);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
 @media (max-width:760px){.avisoErro{margin:20px 4px 16px}}
 #installBox:not(:empty){margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
@@ -3307,7 +3321,63 @@ document.addEventListener("click",async e=>{
     else if(p==="sem") mikaR("relax","Sem avisos aqui","Este navegador não deixa mandar avisos. No celular, instale o Kuruma na tela inicial e tente de novo.");
     else render(); }
 });
+
+/* ---- pergunta do fim do dia: 15 min depois do fim do expediente, o Kuruma pergunta o ganho do dia ---- */
+try{
+Object.assign(NOVO_DEF,{ fimDia:{hora:"23:30", ativo:true, pulos:{}} });
+const FD=()=>{ if(!S.fimDia) S.fimDia={hora:"23:30",ativo:true,pulos:{}}; if(!S.fimDia.pulos) S.fimDia.pulos={}; return S.fimDia; };
+const isoDe=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function horaPergunta(){ const [h,m]=(FD().hora||"23:30").split(":").map(Number); return (h||0)*60+(m||0)+15; } /* em minutos do dia */
+const anotado=iso=>(S.diario||[]).some(d=>d&&d.data===iso&&(d.ganho||0)>0) || !!FD().pulos[iso];
+/* qual dia perguntar agora: hoje depois do horário, ou ontem (se abriu de madrugada/manhã sem ter respondido) */
+function diaParaPerguntar(){ if(tipoExtra()!=="app"||!FD().ativo) return null; const agora=new Date(), min=agora.getHours()*60+agora.getMinutes(), hp=horaPergunta();
+  const ontem=()=>{ const o=new Date(agora); o.setDate(o.getDate()-1); return isoDe(o); };
+  let iso=null;
+  if(hp<1440){ if(min>=hp) iso=isoDe(agora); else if(min<12*60) iso=ontem(); }   /* depois do horário pergunta hoje; de manhã cobra o dia anterior */
+  else if(min>=hp-1440&&min<12*60) iso=ontem();                                    /* horário passou da meia-noite */
+  return iso&&!anotado(iso)? iso : null; }
+let fdAberto=false;
+function abrePergunta(iso){ if(fdAberto||$("fdBox")) return; fdAberto=true; const hoje=iso===isoDe(new Date()), R=calc(), x=metaApp(R);
+  const sem=["domingo","segunda","terça","quarta","quinta","sexta","sábado"][new Date(iso+"T12:00").getDay()];
+  document.body.insertAdjacentHTML("beforeend",`<div id="fdBox" class="fdFundo" role="dialog" aria-modal="true" aria-labelledby="fdTit"><div class="fdCaixa">
+    <div class="fdTopo"><span class="fdRosto">${typeof mikaRosto==="function"? mikaRosto("feliz") : "🦊"}</span><div><b id="fdTit">${hoje?"Fim do expediente! 🌙":"Ficou faltando "+sem}</b><small>${hoje?"Quanto você ganhou hoje no app?":"Quanto você ganhou "+(sem==="sábado"||sem==="domingo"?"no ":"na ")+sem+" ("+dataBR(iso)+")?"}</small></div></div>
+    <label class="fdCampo"><span>Ganho do dia (já sem a taxa do app)</span><input id="fdGanho" inputmode="decimal" placeholder="R$ 0,00" autocomplete="off"></label>
+    <label class="fdCampo fdKm"><span>Km rodados <i>(opcional)</i></span><input id="fdKm" inputmode="numeric" placeholder="${S.app.kmDia||""}" autocomplete="off"></label>
+    ${x.meta?`<div class="fdMeta"><div class="barra metaBarra"><i style="width:${(x.prog*100).toFixed(1)}%"></i><b>${pc(x.prog,0)}</b></div><small>${fm0(x.ganho)} de ${fm0(x.meta)} no mês · faltam ${fm0(x.falta)}</small></div>`:""}
+    <div class="fdBotoes"><button type="button" class="btn" id="fdPula">Não rodei</button><button type="button" class="btn pri" id="fdSalva">Salvar</button></div>
+    <button type="button" class="fdDepois" id="fdDepois">Depois</button></div></div>`);
+  const box=$("fdBox"); box.dataset.iso=iso; setTimeout(()=>{ const i=$("fdGanho"); if(i) i.focus(); },80); }
+function fechaPergunta(){ const b=$("fdBox"); if(b) b.remove(); fdAberto=false; }
+document.addEventListener("click",e=>{ const box=$("fdBox"); if(!box) return; const iso=box.dataset.iso;
+  if(e.target.closest("#fdDepois")||e.target===box){ fechaPergunta(); try{ sessionStorage.setItem("kuruma-fd-adiado",iso); }catch(_){} return; }
+  if(e.target.closest("#fdPula")){ FD().pulos[iso]=1; save(); fechaPergunta(); render(); mikaR("relax","Folga anotada","Descanso também faz parte. Amanhã a gente volta pra meta! 🦊"); return; }
+  if(e.target.closest("#fdSalva")){ const g=parseBR($("fdGanho").value), km=parseBR($("fdKm").value);
+    if(!(g>0)){ const i=$("fdGanho"); i.classList.add("fdErro"); i.focus(); return; }
+    let d=(S.diario||[]).find(d=>d&&d.data===iso); if(!d){ d={data:iso,ganho:null,km:null,comb:null}; S.diario.push(d); }
+    d.ganho=g; if(km>0) d.km=Math.round(km); delete FD().pulos[iso]; save(); fechaPergunta(); try{ renderDiario(); }catch(_){} render();
+    const x=metaApp(calc());
+    if(x.st==="ok") mikaR("festa","Meta batida!! 🎉",`Com os ${fm0(g)} de ${iso===isoDe(new Date())?"hoje":"ontem"} você chegou a ${fm0(x.ganho)} no mês.`);
+    else mikaR(x.cls==="bad"?"relax":"festa", x.cls==="bad"?"Anotado. Bora recuperar!":"Anotado! Bom trabalho", `${fm0(g)} anotados. Faltam ${fm0(x.falta)} para a meta: ${fm0(x.porDia)} por dia nos ${x.restam} ${x.restam===1?"dia":"dias"} que restam.`);
+    return; }
+});
+document.addEventListener("keydown",e=>{ if(!$("fdBox")) return; if(e.key==="Escape") fechaPergunta(); if(e.key==="Enter"){ const b=$("fdSalva"); if(b) b.click(); } });
+document.addEventListener("input",e=>{ if(e.target&&e.target.id==="fdGanho") e.target.classList.remove("fdErro"); });
+function confereFimDia(){ try{ const iso=diaParaPerguntar(); if(!iso) return; let adi=""; try{ adi=sessionStorage.getItem("kuruma-fd-adiado")||""; }catch(_){}
+  if(document.hidden){ avisoWeb("fimdia-"+iso,"Fim do expediente! 🌙","Quanto você ganhou hoje? Toque para anotar e acompanhar a meta do mês."); return; }
+  if(adi===iso) return; abrePergunta(iso); }catch(e){ console.warn("fimdia",e); } }
+setInterval(confereFimDia,30000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(confereFimDia,1200); });
+setTimeout(confereFimDia,2500);
+/* campo do horário no card da meta */
+{ const mn=montarNovos; montarNovos=function(){ mn(); const c=$("appMetaCard"); if(c&&!$("fdCfg")) c.insertAdjacentHTML("beforeend",`<div class="fdCfg" id="fdCfg"><label class="row small" style="gap:8px;align-items:center"><input type="checkbox" id="fdAtivo"> Perguntar o ganho do dia às</label><input type="time" id="fdHora" class="fdHora"><small class="muted" id="fdTxt"></small></div>`); }; }
+{ const nr=novosRender; novosRender=function(t,R){ nr(t,R); if(t!=="app") return; const a=$("fdAtivo"), h=$("fdHora"), tx=$("fdTxt"); if(!a) return;
+  a.checked=!!FD().ativo; const [hh,mm]=(FD().hora||"23:30").split(":").map(Number), tot=hh*60+mm+15, ph=String(Math.floor(tot/60)%24).padStart(2,"0")+":"+String(tot%60).padStart(2,"0");
+  if(document.activeElement!==h) h.value=ph; h.disabled=!a.checked; if(tx) tx.textContent=`(15 min depois do fim do expediente, ${FD().hora})`; }; }
+document.addEventListener("change",e=>{ if(e.target.id==="fdAtivo"){ FD().ativo=e.target.checked; save(); render(); }
+  if(e.target.id==="fdHora"&&e.target.value){ const [h,m]=e.target.value.split(":").map(Number); let t=h*60+m-15; if(t<0) t+=1440; FD().hora=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); save(); render(); } });
+window.zwFimDia=abrePergunta;
+}catch(e){ console.warn("fimdia",e); }
 }catch(e){ console.warn("novidades3",e); }
+
 
 montarNovos();
 try{ fullRender(); }catch(e){ console.warn("1º desenho adiado:",e&&e.message); }
