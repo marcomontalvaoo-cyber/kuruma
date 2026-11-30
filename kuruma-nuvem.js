@@ -19,9 +19,12 @@
    +'#kLogin .kCaixa{width:min(380px,100%);text-align:center}'
    +'#kLogin .kSol{width:132px;height:132px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#ff4a3d,#c8170f 72%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(224,38,31,.35)}'
    +'#kLogin .kSol span{font:900 96px/1 "SC JP","Yu Gothic","Noto Sans JP",sans-serif;color:#f4f4f2;-webkit-text-stroke:2px #0b0b0b;transform:skewX(-7deg) translateY(3px)}'
-   +'#kLogin h1{margin:0;font:28px/1 "SC Wide","Arial Black",sans-serif;letter-spacing:.16em}'
+   +'#kLogin h1{margin:0;font:28px/1 "SC Wide","Arial Black",sans-serif;letter-spacing:.16em;display:flex;justify-content:center}'
+   +'#kLogin .kSol .kK{width:118%;height:118%;flex:none;margin-left:2%;filter:drop-shadow(1px 2px 2px rgba(60,0,0,.45))}'
+   +'#kLogin .kPal{display:block;height:34px;background:#f4f4f2;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}'
+   +'#kLogin .kBem{margin:18px 0 0;font:700 20px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f4f4f2}'
    +'#kLogin .kJp{margin:10px 0 0;font:900 14px/1 "SC JP",sans-serif;letter-spacing:.4em;color:#ff4a3d}'
-   +'#kLogin p{color:#c9c9c4;font-size:15px;line-height:1.5;margin:22px 0}'
+   +'#kLogin p{color:#c9c9c4;font-size:15px;line-height:1.5;margin:10px 0 22px}'
    +'#kLogin button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:10px 0;padding:14px 18px;border-radius:14px;border:0;font:650 16px/1 system-ui,sans-serif;cursor:pointer}'
    +'#kLogin .kG{background:#fff;color:#1f1f1f}#kLogin .kM{background:#2f2f2f;color:#fff;border:1px solid #444}'
    +'#kLogin button:disabled{opacity:.6;cursor:wait}#kLogin svg{width:22px;height:22px;flex:none}'
@@ -31,14 +34,24 @@
   var G='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
   var M='<svg viewBox="0 0 23 23" aria-hidden="true"><path fill="#f35325" d="M1 1h10v10H1z"/><path fill="#81bc06" d="M12 1h10v10H12z"/><path fill="#05a6f0" d="M1 12h10v10H1z"/><path fill="#ffba08" d="M12 12h10v10H12z"/></svg>';
   function telaLogin(msg){ var el=document.getElementById("kLogin"); if(!el){ el=document.createElement("div"); el.id="kLogin"; (document.body||document.documentElement).appendChild(el); }
-    el.innerHTML='<div class="kCaixa"><div class="kSol"><span lang="ja">車</span></div><h1>KURUMA</h1><div class="kJp" lang="ja">夢の車へ</div>'
-      +'<p>Seu planejador de compra e financiamento de carro. Entre para guardar seus dados com segurança e usar no celular e no computador.</p>'
+    el.innerHTML='<div class="kCaixa"><div class="kSol"><span lang="ja">車</span></div><h1 aria-label="Kuruma"><span class="kTxt">KURUMA</span></h1>'
+      +'<div class="kBem">Boas-vindas ao Kuruma!</div>'
+      +'<p>Que bom ter você aqui. Este é o seu planejador de compra e financiamento de carro. Entre para guardar seus dados com segurança e usar no celular e no computador.</p>'
       +(configurado? '<button class="kG" id="kGoogle" type="button">'+G+'Entrar com Google</button><button class="kM" id="kMicrosoft" type="button">'+M+'Entrar com Microsoft (Hotmail, Outlook)</button>'
                    : '<p style="color:#f2b600">⚙️ Falta configurar o Firebase. Siga o passo 3 do arquivo LEIA-ME.</p>')
       +'<div class="kErro" id="kErro">'+(msg||"")+'</div><small>Seus dados ficam só na sua conta, separados dos de qualquer outra pessoa. <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></small></div>';
+    pintaLogo(el,0);
     var g=document.getElementById("kGoogle"), m=document.getElementById("kMicrosoft");
     if(g) g.onclick=function(){ entrar(new firebase.auth.GoogleAuthProvider()); };
     if(m) m.onclick=function(){ var p=new firebase.auth.OAuthProvider("microsoft.com"); p.setCustomParameters({prompt:"select_account"}); entrar(p); }; }
+  /* a mesma logo do app: K em pincel sobre o sol e o KURUMA em pincel (desenhados pelo próprio app quando ele termina de carregar) */
+  function pintaLogo(el,n){ if(!el.isConnected) return;
+    if(!(window.zwKPincel&&window.zwPalavraPincel)){ if(n<60) setTimeout(function(){ pintaLogo(el,n+1); },120); return; }
+    try{ var sol=el.querySelector(".kSol"), k=window.zwKPincel(512).toDataURL("image/png");
+      if(sol){ sol.innerHTML='<img class="kK" alt="" src="'+k+'">'; }
+      var h=el.querySelector("h1"), pal=window.zwPalavraPincel("KURUMA",120), u=pal.toDataURL("image/png");
+      if(h){ h.innerHTML='<span class="kPal" style="aspect-ratio:'+(pal.width/pal.height).toFixed(4)+';-webkit-mask-image:url('+u+');mask-image:url('+u+')"></span>'; }
+    }catch(e){} }
   function tiraLogin(){ var el=document.getElementById("kLogin"); if(el) el.remove(); }
   function erroTexto(e){ var c=(e&&e.code)||""; if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request") return "Login cancelado.";
     if(c==="auth/account-exists-with-different-credential") return "Esse e-mail já entrou pelo outro botão. Use o mesmo de antes.";
