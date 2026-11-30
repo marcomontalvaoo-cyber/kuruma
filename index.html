@@ -560,6 +560,9 @@ body.ajuda-mascote .tab > h1{cursor:help}
 .mkRosto[data-humor="bad"] .olhos,.mkRosto[data-humor="bad"] .sobr,.mkRosto[data-humor="bad"] .bocaF{display:none}.mkRosto[data-humor="bad"] .palp,.mkRosto[data-humor="bad"] .sobrT,.mkRosto[data-humor="bad"] .bocaT{display:inline}
 @media (max-width:600px){.frase{font-size:13.5px;padding:10px 12px}.frase .fPct,.frase .fExtra{display:none}.frase .fIco .mkPrev{width:38px;height:38px}}.frase.good{box-shadow:4px 4px 0 var(--good)}.frase.warn{box-shadow:4px 4px 0 #f2b600}.frase.bad{box-shadow:4px 4px 0 #d4211b}
 .frase b{color:#000}
+.xTipos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.xTipo{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2,rgba(127,127,127,.06));color:var(--text);font:inherit;font-size:13.5px;cursor:pointer;text-align:left}
+.xTipo span{font-size:20px}.xTipo.on{border-color:#d4211b;box-shadow:inset 0 0 0 1px #d4211b;background:rgba(212,33,27,.08);font-weight:650}
 #tContas .cPagar{white-space:nowrap;font-size:12.5px}#tContas .cPagar.pago{background:rgba(31,157,85,.14);color:#1f9d55;border-color:rgba(31,157,85,.35)}
 #tContas tr.cPaga input{opacity:.7}
 @media (max-width:600px){
@@ -1229,8 +1232,20 @@ section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top
 
 <!-- ============ RENDA EXTRA ============ -->
 <section class="tab" data-tab="app">
-  <h1>Renda extra (motorista de app)</h1>
-  <p class="sub">Quanto sobra de verdade rodando como motorista de app (Uber, 99, inDrive), depois do combustível, do desgaste e da troca de óleo do carro.</p>
+  <h1>Renda extra</h1>
+  <p class="sub" id="xSub">Escolha de onde vem o dinheiro a mais do mês. Ele entra nas contas do Painel quando você marca “Salário + renda extra”.</p>
+  <div class="card" style="margin-bottom:16px"><h2>Qual é a sua renda extra?</h2><div class="xTipos" id="xTipos"></div></div>
+  <div id="xOutros" class="grid g2" hidden>
+    <div class="card"><h2 id="xTit">Dados</h2>
+      <div class="fields" data-x="emprego"><label class="f">Salário líquido do 2º trabalho (por mês)<input class="num" data-p="app.emprego.liquido" data-t="money"></label><label class="f">Gasto para ir trabalhar (por mês)<input class="num" data-p="app.emprego.transporte" data-t="money"><small>Ônibus, combustível, estacionamento.</small></label><label class="f">Outros gastos do trabalho (por mês)<input class="num" data-p="app.emprego.outros" data-t="money"><small>Ex.: alimentação fora, uniforme.</small></label></div>
+      <div class="fields" data-x="freela"><label class="f">Quanto entra em média por mês<input class="num" data-p="app.freela.media" data-t="money"><small>Some os últimos meses e divida pelo número de meses.</small></label><label class="f">Imposto ou taxa (%)<input class="num" data-p="app.freela.imposto" data-t="num"><small>Ex.: MEI ≈ 0–6%; taxa de plataforma de freelance.</small></label><label class="f">Custos do trabalho (por mês)<input class="num" data-p="app.freela.custos" data-t="money"><small>Material, internet, programas.</small></label></div>
+      <div class="fields" data-x="familia"><label class="f">Quem ajuda<input data-p="app.familia.quem" data-t="text" placeholder="Ex.: minha mãe"></label><label class="f">Quanto entra por mês<input class="num" data-p="app.familia.valor" data-t="money"></label></div>
+      <div class="fields" data-x="outra"><label class="f">Nome da renda<input data-p="app.outra.nome" data-t="text" placeholder="Ex.: aluguel de um quarto"></label><label class="f">Valor líquido por mês<input class="num" data-p="app.outra.valor" data-t="money"></label></div>
+    </div>
+    <div class="card"><h2>Resultado do mês</h2><div id="xRes"></div></div>
+  </div>
+  <div class="card" id="xNada" hidden><p style="margin:0">Sem renda extra por enquanto. O Painel vai avaliar a parcela só com o seu salário. Se um dia surgir um trabalho a mais, é só escolher acima.</p></div>
+  <div id="xApp">
   <div class="grid g2">
     <div class="card">
       <h2>Rotina</h2>
@@ -1255,6 +1270,7 @@ section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top
       <div id="oleoRes"></div>
     </div>
     <p class="small muted" id="oleoFonte" style="margin:10px 0 0"></p>
+  </div>
   </div>
 </section>
 
@@ -1500,7 +1516,7 @@ function defaults(){ return {
   {id:"polo",nome:"VW Polo Track 1.0 2024",tag:"Última opção",preco:72500,anunciado:72500,venal:70862,aliq:2,ipvaParc:8,banco:"BCO VOLKSWAGEN S.A",consEt:9.6,consGas:14,tipo:"hatch",tanque:52,obs:"Mesmo motor EA211 do Tera, mais barato e econômico. Porta-malas 300 l."}],
  fin:{prazo:60, primeira:"2027-02", dataContrato:"2027-01-10", avaliacao:0, taxaFonte:"carro", bancoEsc:"BCO VOLKSWAGEN S.A", spreadSemi:0.15, taxa48:1.3, taxa60:1.35, iofModo:"auto", iofManual:3, tarifa:900, gravame:250, prestamista:0,
    modo:"reduzir", extra:300, antecipN:1, aporte:0, aporteParc:11, aporteAnual:true, orcExtra:true, limite:1500, diaVenc:10, pagos:{}},
- app:{usarANP:true, usoSevero:true, kmPessoal:955, ganhoDia:210, dias:16, kmDia:120, desgaste:0.2, outros:0, comb:"etanol", etanol:4.29, gasolina:7.2},
+ app:{tipo:"", emprego:{liquido:0, transporte:0, outros:0}, freela:{media:0, imposto:6, custos:0}, familia:{valor:0, quem:""}, outra:{nome:"", valor:0}, usarANP:true, usoSevero:true, kmPessoal:955, ganhoDia:210, dias:16, kmDia:120, desgaste:0.2, outros:0, comb:"etanol", etanol:4.29, gasolina:7.2},
  meta:{valor:null},
  ferias:{inicio:"", retorno:"", compra:"", bruto:0, liquido:0, horaExtra:0, diasRet:0},
  periodoBC:"04/11/2026 a 10/11/2026", bcAuto:true, bcAtualizado:null, bcMedia:null,
@@ -1665,6 +1681,15 @@ function taxaAlternativa(c,n){ const i=taxaInfo(c,n); if(!fonteEstim()||i.prop||
 function consumo(c){ const A=S.app; const kmE=A.etanol/(c.consEt||1), kmG=A.gasolina/(c.consGas||1);
   let tipo=A.comb; if(tipo==="auto") tipo= kmE<=kmG?"etanol":"gasolina";
   return {tipo, kml: tipo==="etanol"?c.consEt:c.consGas, preco: tipo==="etanol"?A.etanol:A.gasolina, kmE, kmG}; }
+/* tipo de renda extra: motorista de app, 2º trabalho, freelance, ajuda da família, outra ou nenhuma */
+const TIPOS_EXTRA=[["app","🚗","Motorista de app"],["emprego","💼","Segundo trabalho"],["freela","💻","Freelance / bicos"],["familia","👨‍👩‍👧","Renda da família"],["outra","➕","Outra renda"],["nenhuma","🚫","Não tenho"]];
+function tipoExtra(){ const t=S.app&&S.app.tipo; if(t&&TIPOS_EXTRA.some(x=>x[0]===t)) return t; return (S.perfil&&S.perfil.generico)? "nenhuma" : "app"; }
+function extraCalc(t){ const A=S.app, z={ganho:0,km:0,comb:0,desg:0,outros:0,lucro:0,porDia:0,tipo:t};
+  if(t==="emprego"){ const E=A.emprego||{}; z.ganho=E.liquido||0; z.outros=(E.transporte||0)+(E.outros||0); }
+  else if(t==="freela"){ const F=A.freela||{}; z.ganho=F.media||0; z.imposto=(F.media||0)*(F.imposto||0)/100; z.outros=z.imposto+(F.custos||0); }
+  else if(t==="familia"){ z.ganho=(A.familia||{}).valor||0; }
+  else if(t==="outra"){ z.ganho=(A.outra||{}).valor||0; }
+  z.lucro=z.ganho-z.outros; return z; }
 function appCalc(o){ // o: ganhoDia,dias,kmDia,kml,preco,desgaste,outros
   const ganho=o.ganhoDia*o.dias, km=o.kmDia*o.dias, comb=o.kml? km/o.kml*o.preco:0, desg=km*o.desgaste;
   const lucro=ganho-comb-desg-(o.outros||0); return {ganho,km,comb,desg,outros:o.outros||0,lucro,porDia:o.dias?lucro/o.dias:0};
@@ -1677,7 +1702,7 @@ function calc(){
   const com=cronograma(C,modo,extra,true);
   const pagoCom=com.reduce((a,r)=>a+r.total,0);
   const cn=consumo(c);
-  const ap=appCalc({ganhoDia:S.app.ganhoDia,dias:S.app.dias,kmDia:S.app.kmDia,kml:cn.kml,preco:cn.preco,desgaste:S.app.desgaste,outros:S.app.outros});
+  const tx=tipoExtra(), ap= tx==="app"? Object.assign(appCalc({ganhoDia:S.app.ganhoDia,dias:S.app.dias,kmDia:S.app.kmDia,kml:cn.kml,preco:cn.preco,desgaste:S.app.desgaste,outros:S.app.outros}),{tipo:"app"}) : extraCalc(tx);
   const sal=salarioBase(), casa=contasTot(), ipvaM=ipvaAno(c)/ipvaN(c);
   const extraOrc = S.fin.orcExtra ? (com.length? com[0].total - C.parcela:0) : 0;
   const carroMes=C.parcela+extraOrc+ipvaM+(S.custos.seguro||0)+(S.custos.manut||0);
@@ -1692,8 +1717,8 @@ function situacao(ratio,sobra,comApp,cobre){
   /* com renda extra: o que importa é quanto do carro o app paga e se o mês fecha com folga */
   if(comApp){ if(sobra<0) return ["bad","Não fecha o mês nem com a renda extra"];
     const p=Math.round(Math.min(1,cobre||0)*100);
-    if(cobre>=1) return ["good","Com a renda extra, não pesa: o app paga o carro todo e ainda sobra"];
-    if(cobre>=0.6&&ratio<=0.4) return ["good",`Com a renda extra fica leve: o app paga ${p}% do carro`];
+    if(cobre>=1) return ["good","Com a renda extra, não pesa: ela paga o carro todo e ainda sobra"];
+    if(cobre>=0.6&&ratio<=0.4) return ["good",`Com a renda extra fica leve: ela paga ${p}% do carro`];
     if(ratio<=0.3) return ["good","Com a renda extra, fica tranquilo"];
     return ["warn",`A renda extra ajuda (paga ${p}% do carro), mas a parcela ainda pesa`]; }
   if(sobra<0) return ["bad","Não fecha o mês sem renda extra"];
@@ -2192,7 +2217,7 @@ function cenCalc(k){
   const ipvaM=ipvaAno(c)/ipvaN(c), carro=C.parcela+ipvaM+g("seguro")+g("manut");
   const casa=contasTot()*(1+g("margem")/100), sal=g("salario"), irm=g("irmao");
   const sobra=sal+irm-casa-carro, cn=consumo(c);
-  const ap=appCalc({ganhoDia:g("ganhoDia"),dias:g("dias"),kmDia:g("kmDia"),kml:cn.kml,preco:g("comb"),desgaste:g("desgaste"),outros:S.app.outros});
+  const ap= tipoExtra()==="app"? appCalc({ganhoDia:g("ganhoDia"),dias:g("dias"),kmDia:g("kmDia"),kml:cn.kml,preco:g("comb"),desgaste:g("desgaste"),outros:S.app.outros}) : extraCalc(tipoExtra());
   return {preco,ent,taxa,C,ipvaM,carro,casa,sal,irm,sobra,ap,sobraApp:sobra+ap.lucro,ratio:sal?C.parcela/sal:0,n:g("prazo")};
 }
 function rCen(R){
@@ -2266,6 +2291,19 @@ function rComb(R){
   rCombDet(R);
 }
 function rApp(R){
+  const tx=tipoExtra();
+  { const b=$("xTipos"); if(b) b.innerHTML=TIPOS_EXTRA.map(([id,ic,nm])=>`<button type="button" class="xTipo${id===tx?" on":""}" data-xtipo="${id}"><span>${ic}</span>${nm}</button>`).join(""); }
+  const sh=(id,v)=>{ const e=$(id); if(e){ e.hidden=!v; e.style.display=v?"":"none"; } };
+  sh("xApp",tx==="app"); sh("xOutros",!["app","nenhuma"].includes(tx)); sh("xNada",tx==="nenhuma");
+  document.querySelectorAll('[data-x]').forEach(e=>{ e.style.display= e.dataset.x===tx? "" : "none"; });
+  /* cartões do app que outras partes acrescentam depois (diário, manutenção…) só aparecem para quem roda no app */
+  { const xa=$("xApp"); let n=xa&&xa.nextElementSibling; while(n){ n.style.display= tx==="app"? "" : "none"; n=n.nextElementSibling; } }
+  const sub=$("xSub"); if(sub) sub.textContent= tx==="app"? "Quanto sobra de verdade rodando como motorista de app (Uber, 99, inDrive), depois do combustível, do desgaste e da troca de óleo do carro." : "Escolha de onde vem o dinheiro a mais do mês. Ele entra nas contas do Painel quando você marca “Salário + renda extra”.";
+  if(tx!=="app"){ const a=R.ap, t=TIPOS_EXTRA.find(x=>x[0]===tx), tt=$("xTit"); if(tt&&t) tt.textContent=t[1]+" "+t[2];
+    const el=$("xRes"); if(el&&tx!=="nenhuma"){ const nome= tx==="outra"? ((S.app.outra||{}).nome||"Outra renda") : tx==="familia"? ("Ajuda "+((S.app.familia||{}).quem? "de "+S.app.familia.quem : "da família")) : t[2];
+      el.innerHTML=split(nome,fm(a.ganho))+(a.imposto?split("− Imposto/taxa",fm(a.imposto)):"")+(a.outros-(a.imposto||0)>0?split("− Gastos para trabalhar",fm(a.outros-(a.imposto||0))):"")+split("Sobra no mês",fm(a.lucro),"big")
+        +split("Renda total do mês (salário + extra)",fm(R.sal+a.lucro))+split("Quanto do carro ela paga",R.carroMes?pc(Math.max(0,a.lucro)/R.carroMes,0):"—"); }
+    return; }
   try{ rOleo(R); }catch(e){ console.error(e); }
   const a=R.ap, cn=R.cn, c=R.c;
   $("aRes").innerHTML=split(`Ganho (${S.app.dias} dias × ${fm(S.app.ganhoDia)})`,fm(a.ganho))+split(`− ${cn.tipo==="etanol"?"Etanol":"Gasolina"} (${nf(a.km,0)} km ÷ ${nf(cn.kml,1)} km/l × ${fm(cn.preco)})`,fm(a.comb))+split("− Desgaste do carro",fm(a.desg))+(a.outros?split("− Outros custos",fm(a.outros)):"")+split("Lucro real no mês",fm(a.lucro),"big")+split("Lucro por dia trabalhado",fm(a.porDia))+split("Lucro por km",fm(a.km?a.lucro/a.km:0))+split("Renda total do mês (salário + app)",fm(R.sal+a.lucro));
@@ -2454,7 +2492,7 @@ document.addEventListener("change",e=>{ const r=e.target.closest&&e.target.close
 function renderManutPlano(){ const el=$("mpLista"); if(!el) return;
   el.innerHTML=S.manutItens.map((m,k)=>`<div class="anRow mpRow"><input class="anLoja" data-p="manutItens.${k}.item" data-t="text"><button class="btn x" data-del="manutItens" data-i="${k}" title="Remover">✕</button>
     <label>A cada (km)<input class="num" data-p="manutItens.${k}.km" data-t="int"></label><label>Custo<input class="num" data-p="manutItens.${k}.custo" data-t="money"></label><label>Próxima<span class="mpProx" data-mp="${k}">—</span></label></div>`).join(""); syncInputs(); }
-function rManutPlano(R){ const el=$("mpRes"); if(!el) return; const kmMes=(S.app.kmPessoal||0)+(S.app.kmDia||0)*(S.app.dias||0); let porKm=0;
+function rManutPlano(R){ const el=$("mpRes"); if(!el) return; const kmMes=(S.app.kmPessoal||0)+(tipoExtra()==="app"?(S.app.kmDia||0)*(S.app.dias||0):0); let porKm=0;
   S.manutItens.forEach((m,k)=>{ if(m.km>0) porKm+=(m.custo||0)/m.km; const p=document.querySelector(`[data-mp="${k}"]`); if(p) p.textContent= m.km>0&&kmMes? (m.km/kmMes<1? "em "+Math.round(m.km/kmMes*30)+" dias" : "a cada "+nf(m.km/kmMes,1)+" meses") : "—"; });
   const mes=porKm*kmMes, cobre=S.app.desgaste? porKm/S.app.desgaste:0;
   el.innerHTML=split("Custo por km rodado",fm(porKm),"big")+split("Por mês (app + pessoal)",fm0(mes))
@@ -2595,10 +2633,11 @@ function rFrase(R,sit,ratio){ const el=$("pFrase"); if(!el) return; const c=R.c,
   const comApp=S.painelRenda==="app", lucro=Math.max(0,R.ap.lucro||0), sobra=comApp?R.sobraApp:R.sobra;
   const seg=`<span class="fRenda" role="group" aria-label="Renda usada na conta"><button type="button" data-prenda="sal" class="${comApp?"":"on"}">Só salário</button><button type="button" data-prenda="app" class="${comApp?"on":""}">Salário + renda extra</button></span>`;
   const semApp= comApp&&!(lucro>0)? ` <span class="fAviso">Preencha a aba Renda extra para a Mika contar com esse dinheiro.</span>` : "";
-  const html=`<span class="fIco">${ic}</span><span class="fTxt"><b>${esc(c.nome)}</b> · ${R.n}x de <b>${fm(R.C.parcela)}</b> <span class="fPct">(${pc(ratio,0)} ${comApp?"da renda":"do salário"})</span> · sobra <b>${fm0(sobra)}</b>/mês${comApp&&lucro>0?`<span class="fPct"> (com ${fm0(lucro)} do app)</span>`:""}.${semApp}`
+  const html=`<span class="fIco">${ic}</span><span class="fTxt"><b>${esc(c.nome)}</b> · ${R.n}x de <b>${fm(R.C.parcela)}</b> <span class="fPct">(${pc(ratio,0)} ${comApp?"da renda":"do salário"})</span> · sobra <b>${fm0(sobra)}</b>/mês${comApp&&lucro>0?`<span class="fPct"> (com ${fm0(lucro)} da renda extra)</span>`:""}.${semApp}`
     +(melhor&&meu.total-melhor.r.total>1000?`<span class="fExtra"> ${esc(melhor.x.nome)}: ${fm0(meu.total-melhor.r.total)} mais barato no total.</span>`:"")+seg+`</span>`;
   /* só troca o conteúdo quando ele muda: assim um toque no botão não some no meio do clique */
   if(el._html!==html.replace(/mR\d+/g,"")){ el.innerHTML=html; el._html=html.replace(/mR\d+/g,""); } }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-xtipo]"); if(!b) return; S.app.tipo=b.dataset.xtipo; save(); render(); });
 function escolheRenda(e){ const b=e.target.closest&&e.target.closest("[data-prenda]"); if(!b) return; if(S.painelRenda!==b.dataset.prenda||(!S.painelRenda&&b.dataset.prenda!=="sal")){ S.painelRenda=b.dataset.prenda; save(); render(); } }
 document.addEventListener("pointerdown",escolheRenda,true); document.addEventListener("click",escolheRenda);
 /* ---- glossário com a Mika ---- */
