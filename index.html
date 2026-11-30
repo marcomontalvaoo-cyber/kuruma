@@ -102,6 +102,8 @@ nav .ico{width:20px;text-align:center}
 #nav .navEd.abaixo{box-shadow:0 3px 0 var(--accent)}
 .side-foot{margin-top:18px;padding:12px 10px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-3)}
 .side-foot button{font:inherit;font-size:12.5px}
+.avisoErro{position:relative;z-index:1;margin:28px auto 8px;max-width:760px;text-align:center;font-size:12px;line-height:1.5;color:var(--text-2,var(--text-3));background:var(--surface,#fff);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+@media (max-width:760px){.avisoErro{margin:20px 4px 16px}}
 #installBox:not(:empty){margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
 #installBox .btn{width:100%;margin-top:6px}
 main{padding:26px clamp(30px,2.4vw,56px) 60px;max-width:none;width:100%;min-width:0}
@@ -1450,7 +1452,7 @@ section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top
     </ul>
   </div>
 </section>
-
+<p class="avisoErro" role="note">⚠️ O Kuruma pode cometer erros. Ele é um projetor/simulador de financiamento, feito com base nas taxas dos bancos e nas ferramentas usadas pelas financeiras. Os valores reais podem mudar: confirme sempre a proposta com o banco ou a loja antes de fechar negócio.</p>
 </main>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Navegação principal">
