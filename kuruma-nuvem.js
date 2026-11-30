@@ -1,6 +1,6 @@
 /* =====================================================================
    Kuruma — adaptador de login e nuvem (versão web, fora do Claude)
-   Login com Google ou Microsoft (Hotmail/Outlook) pelo Firebase Auth.
+   Login com a conta Google pelo Firebase Auth.
    Os dados de cada pessoa ficam em data/users/{uid}/estado no Firestore,
    que só o próprio dono da conta consegue ler e gravar (ver firestore.rules).
    ===================================================================== */
@@ -28,6 +28,7 @@
    +'#kLogin button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:10px 0;padding:14px 18px;border-radius:14px;border:0;font:650 16px/1 system-ui,sans-serif;cursor:pointer}'
    +'#kLogin .kG{background:#fff;color:#1f1f1f}#kLogin .kM{background:#2f2f2f;color:#fff;border:1px solid #444}'
    +'#kLogin button:disabled{opacity:.6;cursor:wait}#kLogin svg{width:22px;height:22px;flex:none}'
+   +'#kLogin small.kDica{margin:8px 0 0;font-size:12.5px;color:#a9a9a2}'
    +'#kLogin .kErro{color:#ff7a70;font-size:13.5px;min-height:1.2em;margin:8px 0 0}'
    +'#kLogin small{display:block;margin-top:18px;color:#8f8f88;font-size:12px;line-height:1.5}#kLogin a{color:#c9c9c4}';
   document.head.appendChild(css);
@@ -37,13 +38,12 @@
     el.innerHTML='<div class="kCaixa"><div class="kSol"><span lang="ja">車</span></div><h1 aria-label="Kuruma"><span class="kTxt">KURUMA</span></h1>'
       +'<div class="kBem">Boas-vindas ao Kuruma!</div>'
       +'<p>Que bom ter você aqui. Este é o seu planejador de compra e financiamento de carro. Entre para guardar seus dados com segurança e usar no celular e no computador.</p>'
-      +(configurado? '<button class="kG" id="kGoogle" type="button">'+G+'Entrar com Google</button><button class="kM" id="kMicrosoft" type="button">'+M+'Entrar com Microsoft (Hotmail, Outlook)</button>'
+      +(configurado? '<button class="kG" id="kGoogle" type="button">'+G+'Entrar com Google</button><small class="kDica">É só usar sua conta Google: na primeira vez, a sua conta no Kuruma é criada sozinha.</small>'
                    : '<p style="color:#f2b600">⚙️ Falta configurar o Firebase. Siga o passo 3 do arquivo LEIA-ME.</p>')
       +'<div class="kErro" id="kErro">'+(msg||"")+'</div><small>Seus dados ficam só na sua conta, separados dos de qualquer outra pessoa. <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></small></div>';
     pintaLogo(el,0);
-    var g=document.getElementById("kGoogle"), m=document.getElementById("kMicrosoft");
-    if(g) g.onclick=function(){ entrar(new firebase.auth.GoogleAuthProvider()); };
-    if(m) m.onclick=function(){ var p=new firebase.auth.OAuthProvider("microsoft.com"); p.setCustomParameters({prompt:"select_account"}); entrar(p); }; }
+    var g=document.getElementById("kGoogle");
+    if(g) g.onclick=function(){ var p=new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({prompt:"select_account"}); entrar(p); }; }
   /* a mesma logo do app: K em pincel sobre o sol e o KURUMA em pincel (desenhados pelo próprio app quando ele termina de carregar) */
   function pintaLogo(el,n){ if(!el.isConnected) return;
     if(!(window.zwKPincel&&window.zwPalavraPincel)){ if(n<60) setTimeout(function(){ pintaLogo(el,n+1); },120); return; }
