@@ -124,6 +124,9 @@ nav .ico{width:20px;text-align:center}
 .fdCfg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
 .fdHora{width:auto!important;max-width:130px;flex:none;font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2,transparent);color:var(--text)}
 @media (max-width:520px){.fdFundo{align-items:flex-end;padding:0}.fdCaixa{max-width:none;border-radius:20px 20px 0 0;padding:18px 16px calc(12px + env(safe-area-inset-bottom))}}
+.iniBox{display:flex;gap:12px;align-items:flex-start}.iniIco{font-size:34px;line-height:1}.iniBox p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:var(--text-2,var(--text-3))}
+.iniBtn{width:100%;justify-content:center;margin-top:14px;padding:13px;font-size:15.5px}
+.linkBtn{background:none;border:0;padding:0;font:inherit;color:var(--text-3);text-decoration:underline;cursor:pointer}
 .avisoErro{position:relative;z-index:1;margin:28px auto 8px;max-width:760px;text-align:center;font-size:12px;line-height:1.5;color:var(--text-2,var(--text-3));background:var(--surface,#fff);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
 @media (max-width:760px){.avisoErro{margin:20px 4px 16px}}
 #installBox:not(:empty){margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
@@ -3198,11 +3201,16 @@ async function pedeAvisos(){ try{ if(!("Notification" in window)) return "sem";
 /* ---- meta do mês do motorista de app ---- */
 function metaApp(R){
   const A=S.app, M=S.metaApp, m=mesAtual(), hoje=new Date(), diasMes=new Date(hoje.getFullYear(),hoje.getMonth()+1,0).getDate(), dHoje=hoje.getDate();
-  const meta= M.valor>0? M.valor : Math.round((A.ganhoDia||0)*(A.dias||0));
-  const doMes=(S.diario||[]).filter(d=>d&&d.data&&d.data.slice(0,7)===m&&(d.ganho||0)>0);
+  const ini=A.inicio||"";
+  if(!ini) return {meta:0,ganho:0,trab:0,restam:0,falta:0,porDia:0,media:0,prog:0,st:"sem",cls:"neu",txt:"",plano:A.dias||22,naoIniciado:true};
+  /* no mês em que começou, a meta automática é proporcional aos dias que sobravam */
+  let meta= M.valor>0? M.valor : Math.round((A.ganhoDia||0)*(A.dias||0));
+  if(!(M.valor>0)&&ini.slice(0,7)===m){ const dIni=+ini.slice(8,10); meta=Math.round(meta*(diasMes-dIni+1)/diasMes); }
+  const doMes=(S.diario||[]).filter(d=>d&&d.data&&d.data.slice(0,7)===m&&d.data>=ini&&(d.ganho||0)>0);
   const ganho=doMes.reduce((a,d)=>a+(d.ganho||0),0), trab=new Set(doMes.map(d=>d.data)).size;
   const hojeFeito=doMes.some(d=>d.data===hojeISO());
-  const plano=Math.max(1,A.dias||22), restamCal=diasMes-dHoje+(hojeFeito?0:1);
+  let plano=Math.max(1,A.dias||22); const restamCal=diasMes-dHoje+(hojeFeito?0:1);
+  if(ini.slice(0,7)===m) plano=Math.max(1,Math.round(plano*(diasMes-(+ini.slice(8,10))+1)/diasMes));
   const restam=Math.max(0,Math.min(restamCal, plano-trab));
   const falta=Math.max(0,meta-ganho), porDia= restam? falta/restam : falta, media= trab? ganho/trab : 0, prog= meta? Math.min(1,ganho/meta) : 0;
   let st, cls, txt;
@@ -3217,12 +3225,19 @@ function metaApp(R){
 }
 function rMetaApp(R){ const el=$("appMetaRes"); if(!el) return; const card=$("appMetaCard"); if(card) card.style.display= tipoExtra()==="app"? "" : "none"; if(tipoExtra()!=="app") return;
   const x=metaApp(R), A=S.app, sug=Math.round((A.ganhoDia||0)*(A.dias||0));
-  const inp=document.querySelector('[data-p="metaApp.valor"]'); if(inp){ inp.placeholder=fm0(sug); inp.title="Deixe vazio para usar ganho por dia × dias por mês"; if(!(S.metaApp.valor>0)&&document.activeElement!==inp) inp.value=""; }
+  const cab=card&&card.querySelector(".metaCab"), cfg=$("fdCfg"), av=$("metaAvisos");
+  if(x.naoIniciado){ if(cab) cab.style.display="none"; if(cfg) cfg.style.display="none"; if(av) av.parentElement.style.display="none";
+    el.innerHTML=`<div class="iniBox"><div class="iniIco">🚗</div><div><b>Ainda não está rodando?</b><p>Quando estiver com o carro e a EAR (o “exerce atividade remunerada” na CNH) em mãos, toque em <b>Iniciar</b>. A partir daí eu acompanho a meta do mês, a barra de progresso e pergunto o ganho no fim do expediente.</p></div></div>
+      <button type="button" class="btn pri iniBtn" id="appIniciar">🚀 Iniciar: estou pronto para rodar</button>
+      <p class="small muted" style="margin:10px 0 0">Até lá, os números abaixo são só simulação para o planejamento.</p>`;
+    return; }
+  if(cab) cab.style.display=""; if(cfg) cfg.style.display=""; if(av) av.parentElement.style.display="";
+  const inp=document.querySelector('[data-p="metaApp.valor"]'); if(inp){ inp.placeholder=fm0(x.meta||sug); inp.title="Deixe vazio para usar ganho por dia × dias por mês"; if(!(S.metaApp.valor>0)&&document.activeElement!==inp) inp.value=""; }
   el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap"><div><span class="small muted">Ganho no mês</span><div style="font-size:26px;font-weight:750">${fm0(x.ganho)} <span class="small muted" style="font-weight:500">de ${fm0(x.meta)}</span></div></div><span class="pill ${x.cls}">${x.txt}</span></div>
     <div class="barra metaBarra" style="margin:10px 0 12px"><i style="width:${(x.prog*100).toFixed(1)}%"></i><b>${pc(x.prog,0)}</b></div>
     <div class="mcGrid"><div><span>Falta</span><b>${fm0(x.falta)}</b></div><div><span>Precisa por dia</span><b>${x.falta?fm0(x.porDia):"—"}</b><small>${x.restam} ${x.restam===1?"dia":"dias"} de trabalho ${x.restam===1?"resta":"restam"}</small></div>
       <div><span>Sua média por dia</span><b>${x.trab?fm0(x.media):"—"}</b><small>${x.trab} ${x.trab===1?"dia anotado":"dias anotados"} no mês</small></div></div>
-    <p class="small muted" style="margin:10px 0 0">Conta com os ganhos do <b>Diário do app</b> (abaixo) e com os ${x.plano} dias por mês que você planeja rodar.</p>`;
+    <p class="small muted" style="margin:10px 0 0">Rodando desde <b>${dataBR(A.inicio)}/${A.inicio.slice(0,4)}</b>. Conta com os ganhos do <b>Diário do app</b> e com os ${x.plano} dias de trabalho ${A.inicio.slice(0,7)===mesAtual()?"que sobraram neste primeiro mês":"por mês que você planeja"}. <button type="button" class="linkBtn" id="appPausar">Desfazer início</button></p>`;
   const b=$("metaAvisos"); if(b){ const p=("Notification" in window)?Notification.permission:"sem"; b.hidden= p==="granted"&&S.metaApp.avisos; b.textContent= p==="denied"? "🔕 Avisos bloqueados no navegador" : "🔔 Avisar no celular"; b.disabled=p==="denied"; }
   if(S.metaApp.avisos&&x.meta&&x.st!=="sem"){
     const corpo= x.st==="ok"? `Você bateu a meta de ${fm0(x.meta)} este mês!` : `Faltam ${fm0(x.falta)} para a meta de ${fm0(x.meta)}: ${fm0(x.porDia)} por dia nos ${x.restam} dias que restam.`;
@@ -3300,7 +3315,7 @@ function rTestes(){ const el=$("testeRes"); if(!el) return; const T=testesContas
       <details class="fer"><summary><span>⏰ Se atrasar a parcela</span><span class="small muted">multa e juros</span></summary><div class="fields"><label class="f">Dias de atraso<input class="num" data-p="atraso.dias" data-t="int"></label></div><div id="ferAtraso"></div></details>
     </div></div>`;
     alvo? alvo.insertAdjacentHTML("beforebegin",h) : fin.insertAdjacentHTML("beforeend",h); }
-  const xa=$("xApp"); if(xa&&!$("appMetaCard")) xa.insertAdjacentHTML("afterbegin",`<div class="card" id="appMetaCard" style="margin-bottom:16px"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">🎯 Meta do mês</h2><label class="row small" style="gap:6px">Meta<input class="num" style="width:130px" data-p="metaApp.valor" data-t="money"></label></div>
+  const xa=$("xApp"); if(xa&&!$("appMetaCard")) xa.insertAdjacentHTML("afterbegin",`<div class="card" id="appMetaCard" style="margin-bottom:16px"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">🎯 Meta do mês</h2><label class="row small metaCab" style="gap:6px">Meta<input class="num" style="width:130px" data-p="metaApp.valor" data-t="money"></label></div>
       <div id="appMetaRes" style="margin-top:12px"></div><div class="row" style="margin-top:10px"><button class="btn sm" type="button" id="metaAvisos">🔔 Avisar no celular</button></div></div>`);
   const dados=sec("dados"); if(dados&&!$("testeCard")) dados.insertAdjacentHTML("beforeend",`<div class="card" id="testeCard" style="margin-top:16px"><h2>🧪 Conferência das contas</h2><div id="testeRes"></div></div>`);
 }; }
@@ -3317,6 +3332,10 @@ document.addEventListener("click",async e=>{
   if(e.target.closest("[data-irprop]")){ showTab("prop"); return; }
   if(e.target.closest("#btnAvParc")){ const p=await pedeAvisos(); if(p==="granted"){ S.avisoParc=true; save(); const b=$("btnAvParc"); if(b){ b.textContent="🔔 Avisos ligados"; b.disabled=true; } mikaR("festa","Avisos ligados!","Vou te avisar 3 dias antes de cada parcela vencer e no dia. 🦊"); }
     else if(p==="sem") mikaR("relax","Sem avisos aqui","Este navegador não deixa mandar avisos. No celular, instale o Kuruma na tela inicial e tente de novo."); return; }
+  if(e.target.closest("#appIniciar")){ S.app.inicio=hojeISO(); save(); render();
+    mikaR("festa","Bora rodar! 🚗💨",`A partir de hoje (${dataBR(S.app.inicio)}) eu acompanho a sua meta. No fim do expediente eu pergunto quanto você ganhou. Se quiser, ligue os avisos no 🔔.`); return; }
+  if(e.target.closest("#appPausar")){ const b=e.target.closest("#appPausar"); if(!b.dataset.conf){ b.dataset.conf=1; b.textContent="Toque de novo para confirmar"; setTimeout(()=>{ b.dataset.conf=""; b.textContent="Desfazer início"; },4000); return; }
+    S.app.inicio=""; save(); render(); mikaR("relax","Tudo bem","Voltei para o modo de planejamento. Quando estiver pronto, é só tocar em Iniciar. 🦊"); return; }
   if(e.target.closest("#metaAvisos")){ const p=await pedeAvisos(); if(p==="granted"){ S.metaApp.avisos=true; save(); render(); mikaR("festa","Avisos ligados!","Vou te avisar quando estiver perto ou longe da meta do mês. 🦊"); }
     else if(p==="sem") mikaR("relax","Sem avisos aqui","Este navegador não deixa mandar avisos. No celular, instale o Kuruma na tela inicial e tente de novo.");
     else render(); }
@@ -3330,12 +3349,12 @@ const isoDe=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+St
 function horaPergunta(){ const [h,m]=(FD().hora||"23:30").split(":").map(Number); return (h||0)*60+(m||0)+15; } /* em minutos do dia */
 const anotado=iso=>(S.diario||[]).some(d=>d&&d.data===iso&&(d.ganho||0)>0) || !!FD().pulos[iso];
 /* qual dia perguntar agora: hoje depois do horário, ou ontem (se abriu de madrugada/manhã sem ter respondido) */
-function diaParaPerguntar(){ if(tipoExtra()!=="app"||!FD().ativo) return null; const agora=new Date(), min=agora.getHours()*60+agora.getMinutes(), hp=horaPergunta();
+function diaParaPerguntar(){ if(tipoExtra()!=="app"||!FD().ativo||!S.app.inicio) return null; const agora=new Date(), min=agora.getHours()*60+agora.getMinutes(), hp=horaPergunta();
   const ontem=()=>{ const o=new Date(agora); o.setDate(o.getDate()-1); return isoDe(o); };
   let iso=null;
   if(hp<1440){ if(min>=hp) iso=isoDe(agora); else if(min<12*60) iso=ontem(); }   /* depois do horário pergunta hoje; de manhã cobra o dia anterior */
   else if(min>=hp-1440&&min<12*60) iso=ontem();                                    /* horário passou da meia-noite */
-  return iso&&!anotado(iso)? iso : null; }
+  return iso&&iso>=S.app.inicio&&!anotado(iso)? iso : null; }
 let fdAberto=false;
 function abrePergunta(iso){ if(fdAberto||$("fdBox")) return; fdAberto=true; const hoje=iso===isoDe(new Date()), R=calc(), x=metaApp(R);
   const sem=["domingo","segunda","terça","quarta","quinta","sexta","sábado"][new Date(iso+"T12:00").getDay()];
