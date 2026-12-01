@@ -473,16 +473,16 @@ label.f > small.aliqHint,label.f > small.segHint,label.f > small.consHint{displa
 .locLinks a{white-space:nowrap}
 body.ajuda-mascote .tab > h1{cursor:help}
 #otto{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
-#ottoAv{pointer-events:auto;width:74px;height:74px;border-radius:50%;border:0;padding:0;background:#fff;box-shadow:0 0 0 3px #d4211b,0 6px 18px rgba(0,0,0,.25);cursor:pointer;flex:none;transition:transform .15s}
+#ottoAv{pointer-events:auto;width:86px;height:86px;border-radius:50%;border:0;padding:0;background:#fff;box-shadow:0 0 0 3px #d4211b,0 6px 18px rgba(0,0,0,.25);cursor:pointer;flex:none;transition:transform .15s}
 #ottoAv:hover{transform:scale(1.06)}
 #ottoAv svg,#ottoAv canvas{width:100%;height:100%;display:block;border-radius:50%}
 #mkPalco canvas{display:block;width:100%;aspect-ratio:256/300}
 .mkPrev canvas{display:block;width:100%;height:100%}
 #otto.kira #mkPalco{display:block;animation:mkEntra .5s cubic-bezier(.2,1.4,.4,1)}#otto.kira #ottoAv{display:none}
-#ottoBal{pointer-events:auto;max-width:min(340px,calc(100vw - 122px));background:#fff;color:#111;border:2px solid #111;border-radius:14px 14px 4px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:10px 12px 11px;font-size:13.5px;font-weight:500;line-height:1.45;opacity:0;transform:translateY(6px) scale(.98);transform-origin:bottom right;transition:opacity .18s,transform .18s;visibility:hidden}
+#ottoBal{pointer-events:auto;max-width:min(390px,calc(100vw - 134px));background:#fff;color:#111;border:2px solid #111;border-radius:16px 16px 4px 16px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:13px 15px 14px;font-size:15px;font-weight:500;line-height:1.45;opacity:0;transform:translateY(6px) scale(.98);transform-origin:bottom right;transition:opacity .18s,transform .18s;visibility:hidden}
 #ottoBal.on{opacity:1;transform:none;visibility:visible}
-#ottoBal .quem{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#d4211b;margin-bottom:3px;text-transform:uppercase}
-#ottoBal .tit{font-weight:750;margin-bottom:3px;color:#000}
+#ottoBal .quem{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#d4211b;margin-bottom:4px;text-transform:uppercase}
+#ottoBal .tit{font-weight:750;margin-bottom:4px;color:#000;font-size:1.04em}
 #ottoBal .txt,#ottoBal .txt *{color:#111}
 #ottoBal .acoes .btn{background:#111;color:#fff;border-color:#111}
 #ottoBal .acoes .btn:hover{background:#000}
@@ -491,7 +491,7 @@ body.ajuda-mascote .tab > h1{cursor:help}
 #otto .olhos{transform-box:fill-box;transform-origin:center;animation:ottoPisca 5s infinite}
 @keyframes ottoPisca{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 .otto-alvo{outline:2px dashed color-mix(in srgb,#d4211b 55%,transparent);outline-offset:3px;border-radius:8px}
-@media (max-width:820px){#otto{right:10px;bottom:calc(72px + env(safe-area-inset-bottom,0px))} #ottoAv{width:60px;height:60px}}
+@media (max-width:820px){#otto{right:10px;bottom:calc(72px + env(safe-area-inset-bottom,0px))} #ottoAv{width:68px;height:68px}}
 #otto .bocaA{opacity:0}
 #otto.fala .bocaA{animation:mkAbre .34s steps(1,end) infinite}
 #otto.fala .bocaF{animation:mkFecha .34s steps(1,end) infinite}
@@ -518,7 +518,7 @@ body.ajuda-mascote .tab > h1{cursor:help}
 #otto.festa .bocaF{opacity:0!important;animation:none!important}#otto.festa .bocaA{opacity:1!important;animation:none!important}
 #otto.relax .olhos{display:none}
 #otto.relax .orelhaE{animation:none;transform:rotate(-28deg)}#otto.relax .orelhaD{animation:none;transform:rotate(28deg)}
-#mkPalco{display:none;pointer-events:auto;border:0;padding:0;background:none;cursor:pointer;width:min(159px,25vw);flex:none;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))}
+#mkPalco{display:none;pointer-events:auto;border:0;padding:0;background:none;cursor:pointer;width:min(182px,27vw);flex:none;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))}
 #mkPalco svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%}
 #otto.festa #mkPalco,#otto.relax #mkPalco{display:block;animation:mkEntra .5s cubic-bezier(.2,1.4,.4,1)}
 #otto.festa #ottoAv,#otto.relax #ottoAv{display:none}
@@ -554,8 +554,8 @@ body.ajuda-mascote .tab > h1{cursor:help}
 #mkPalco .suspiro{transform-box:fill-box;transform-origin:0 100%;animation:mkPuff 2.4s ease-out infinite}
 @keyframes mkPuff{0%{transform:scale(.4) translate(0,0);opacity:0}25%{opacity:1}100%{transform:scale(1.1) translate(6px,-10px);opacity:0}}
 #otto.festa .confete,#otto .confete{bottom:150px;right:110px}
-@media (max-width:820px){#mkPalco{width:min(145px,29vw)}}
-@media (max-width:480px){#mkPalco{width:min(120px,31vw)} #ottoBal{max-width:calc(100vw - 156px);font-size:13px}}
+@media (max-width:820px){#mkPalco{width:min(164px,32vw)}}
+@media (max-width:480px){#mkPalco{width:min(134px,34vw)} #ottoBal{max-width:calc(100vw - 178px);font-size:14px;padding:11px 13px 12px}}
 #otto.festa .patas{display:none}
 @media (prefers-reduced-motion:reduce){#mkPalco,#mkPalco *,#otto.festa #mkPalco,#otto.relax #mkPalco{animation:none!important}}
 #otto svg.rig .olhos,#otto svg.rig .orelhaE,#otto svg.rig .orelhaD,#otto svg.rig .bocaA,#otto svg.rig .bocaF,#otto.fala #ottoAv svg.rig,#otto.festa #mkPalco svg.rig,#otto.relax #mkPalco svg.rig,#mkPalco svg.rig .mkCorpo{animation:none!important}
@@ -4843,15 +4843,15 @@ function pintaPendentes(now){ if(now-ultPend<200) return; ultPend=now;
 }
 /* fundo do avatar: papel creme, ondas seigaiha do Koban, sol vermelho e um halo claro que destaca a Kira */
 function seigaiha(c,x0,y0,x1,y1,r,cor){ c.save(); c.strokeStyle=cor; c.lineWidth=1.1; for(let y=y0,i=0;y<y1;y+=r*.5,i++){ for(let x=x0+(i%2?r:0);x<x1;x+=r*2){ for(let k=1;k<=3;k++){ c.beginPath(); c.arc(x,y,r*k/3,Math.PI,0); c.stroke(); } } } c.restore(); }
-function fundoSol(c){ const g=c.createLinearGradient(0,-10,0,220); g.addColorStop(0,"#5d9fc7"); g.addColorStop(1,"#a9d3ea"); c.fillStyle=g; c.fillRect(-40,-40,340,380);
-  const s=c.createRadialGradient(204,44,26,204,44,44); s.addColorStop(0,"#d9442f"); s.addColorStop(.85,"#d9442f"); s.addColorStop(1,"rgba(217,68,47,0)"); c.fillStyle=s; c.beginPath(); c.arc(204,44,44,0,7); c.fill();
-  seigaiha(c,0,160,260,260,16,"rgba(255,255,255,.35)"); }
+function fundoSol(c){ const g=c.createRadialGradient(128,120,10,128,120,170); g.addColorStop(0,"#26232a"); g.addColorStop(1,"#0e0d10"); c.fillStyle=g; c.fillRect(-40,-40,340,380);
+  const s=c.createRadialGradient(196,58,34,196,58,58); s.addColorStop(0,"#e0301f"); s.addColorStop(.88,"#d4211b"); s.addColorStop(1,"rgba(212,33,27,0)"); c.fillStyle=s; c.beginPath(); c.arc(196,58,58,0,7); c.fill();
+  seigaiha(c,0,168,260,260,16,"rgba(255,255,255,.10)"); }
 /* fundo do palco (reações de corpo inteiro): disco creme de bordas suaves, sol e ondas, sem caixa dura */
 function fundoPalco(c){ const R=()=>{ c.beginPath(); c.arc(128,182,110,0,7); };
-  c.save(); c.shadowColor="rgba(0,0,0,.25)"; c.shadowBlur=14; c.shadowOffsetY=5; R(); c.fillStyle="#7fb9dc"; c.fill(); c.restore();
-  c.save(); R(); c.clip(); const g=c.createLinearGradient(0,72,0,292); g.addColorStop(0,"#5d9fc7"); g.addColorStop(1,"#a9d3ea"); c.fillStyle=g; c.fillRect(0,60,256,240);
-  const s=c.createRadialGradient(196,112,22,196,112,36); s.addColorStop(0,"#d9442f"); s.addColorStop(.86,"#d9442f"); s.addColorStop(1,"rgba(217,68,47,0)"); c.fillStyle=s; c.beginPath(); c.arc(196,112,36,0,7); c.fill();
-  seigaiha(c,0,236,256,300,15,"rgba(255,255,255,.38)"); c.restore();
+  c.save(); c.shadowColor="rgba(0,0,0,.3)"; c.shadowBlur=14; c.shadowOffsetY=5; R(); c.fillStyle="#141216"; c.fill(); c.restore();
+  c.save(); R(); c.clip(); const g=c.createRadialGradient(128,170,10,128,182,120); g.addColorStop(0,"#2a262e"); g.addColorStop(1,"#0e0d10"); c.fillStyle=g; c.fillRect(0,60,256,240);
+  const s=c.createRadialGradient(192,118,30,192,118,50); s.addColorStop(0,"#e0301f"); s.addColorStop(.88,"#d4211b"); s.addColorStop(1,"rgba(212,33,27,0)"); c.fillStyle=s; c.beginPath(); c.arc(192,118,50,0,7); c.fill();
+  seigaiha(c,0,236,256,300,15,"rgba(255,255,255,.10)"); c.restore();
   R(); c.strokeStyle="#d4211b"; c.lineWidth=3.2; c.stroke(); }
 requestAnimationFrame(loop);
 window.Kira={cria,fundoSol,fundoPalco,estados:["parado","acena","festa","danca","dinheiro","orgulhosa","amor","risada","piscadinha","curiosa","pensa","borboleta","envergonhada","preocupa","brava","chora","susto","espirro","praia","bocejo","dorme","feliz","triste"]};
