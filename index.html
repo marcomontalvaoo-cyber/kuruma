@@ -5450,7 +5450,7 @@ window.Kira={cria,fundoSol,fundoPalco,estados:["parado","acena","festa","danca",
   /* rosto do Kira para a frase do Painel: feliz, preocupada (gotinha) ou triste */
   let rostoN=0; window.mikaRosto=function(humor){ rostoN++; const cab=otto.dataset.cab||"", ros=otto.dataset.ros||"";
     const est=/^(good|feliz|ok)$/.test(humor)?"feliz":/^(warn|preocupad[ao])$/.test(humor)?"preocupa":/^(bad|triste)$/.test(humor)?"triste":"parado";
-    return `<div class="mkPrev mkRosto" data-humor="${humor}" data-cab="${cab}" data-ros="${ros}"><canvas data-kira="rosto" data-estado="${est}" data-cab="${cab}" data-ros="${ros}"></canvas></div>`; };
+    return `<div class="mkPrev mkRosto" data-humor="${humor}" data-cab="${cab}" data-ros="${ros}"><canvas data-kira="rosto" data-fundo="sol" data-estado="${est}" data-cab="${cab}" data-ros="${ros}"></canvas></div>`; };
   setTimeout(()=>{ try{ window.zwRender&&window.zwRender(); }catch(e){} },0);
   window.mikaMini=function(cab,ros){ return `<div class="mkPrev" data-cab="${cab||""}" data-ros="${ros||""}"><canvas data-kira="busto" data-fundo="sol" data-cab="${cab||""}" data-ros="${ros||""}"></canvas></div>`; };
   try{ if(document.getElementById("acGrid")&&document.querySelector('section.tab[data-tab="conq"].on')) window.zwRender&&window.zwRender(); }catch(e){}
