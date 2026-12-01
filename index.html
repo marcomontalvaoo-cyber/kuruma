@@ -22,7 +22,7 @@
 <title>Koban</title>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "notifications", "menu-bar"]}</script>
 <script>
-try{ document.documentElement.dataset.pelo=localStorage.getItem("zweitwagen-pelo")||"laranja"; document.documentElement.dataset.olhos=localStorage.getItem("zweitwagen-olhos")||"ambar"; if(!localStorage.getItem("kuruma-raposa")){ localStorage.setItem("kuruma-raposa","1"); document.documentElement.dataset.pelo="laranja"; if(document.documentElement.dataset.olhos==="vermelho") document.documentElement.dataset.olhos="ambar"; } }catch(e){}
+try{ document.documentElement.dataset.pelo=localStorage.getItem("zweitwagen-pelo")||"laranja"; document.documentElement.dataset.olhos=localStorage.getItem("zweitwagen-olhos")||"escuro"; if(!localStorage.getItem("kuruma-raposa")){ localStorage.setItem("kuruma-raposa","1"); document.documentElement.dataset.pelo="laranja"; if(document.documentElement.dataset.olhos==="vermelho") document.documentElement.dataset.olhos="ambar"; } }catch(e){}
 window.__zwErros=[]; window.addEventListener("error",e=>{ try{ const m=(e.message||"erro")+(e.lineno?" (linha "+e.lineno+")":""); window.__zwErros.push(m); if(window.__zwErros.length>3) return;
   const mostra=()=>{ let d=document.getElementById("zwErro"); if(!d){ d=document.createElement("div"); d.id="zwErro"; d.style.cssText="position:fixed;left:10px;bottom:10px;z-index:100000;max-width:min(420px,90vw);background:#111;color:#fff;font:12.5px/1.4 system-ui,sans-serif;padding:8px 12px;border-radius:10px;border:2px solid #d4211b;cursor:pointer"; d.title="Clique para fechar"; d.onclick=()=>d.remove(); document.body.appendChild(d); }
     d.textContent="⚠️ O app encontrou um erro: "+window.__zwErros.join(" · ")+" — tire um print e me mande."; };
@@ -585,6 +585,9 @@ body.ajuda-mascote .tab > h1{cursor:help}
 .frase{align-items:center}.frase .fIco{font-size:22px;line-height:1;flex:none}
 .frase .fIco .mkPrev{width:42px;height:42px;display:block;border-radius:50%;overflow:hidden;background:#fff3e6;box-shadow:0 0 0 1.5px #111}.frase .fIco .mkPrev svg{width:100%;height:100%;display:block}
 .frase.warn .fIco .mkPrev{background:#fff6d6}.frase.bad .fIco .mkPrev{background:#ffe3e1}
+/* o anel do rostinho do Painel tem a cor do humor: verde, amarelo ou vermelho */
+.frase .fIco .mkRosto[data-humor="good"]{box-shadow:0 0 0 2px #111,0 0 0 4.5px var(--good)}.frase .fIco .mkRosto[data-humor="warn"]{box-shadow:0 0 0 2px #111,0 0 0 4.5px #f2b600}.frase .fIco .mkRosto[data-humor="bad"]{box-shadow:0 0 0 2px #111,0 0 0 4.5px #d4211b}
+.frase .fIco{padding:4px}
 .mkRosto[data-humor="good"] .olhos{display:none}.mkRosto[data-humor="good"] .olhosFeliz{display:inline;opacity:1}
 .mkRosto[data-humor="warn"] .gota{display:inline;opacity:1}.mkRosto[data-humor="warn"] .sobr{display:none}.mkRosto[data-humor="warn"] .sobrT{display:inline}
 .mkRosto[data-humor="bad"] .olhos,.mkRosto[data-humor="bad"] .sobr,.mkRosto[data-humor="bad"] .bocaF{display:none}.mkRosto[data-humor="bad"] .palp,.mkRosto[data-humor="bad"] .sobrT,.mkRosto[data-humor="bad"] .bocaT{display:inline}
@@ -2873,8 +2876,11 @@ function conqMigra(){ const C=S.conq; if(!C.comprados) C.comprados={}; if(!C.equ
   C.acessorio=""; C.migrado=1; }
 window.zwRender=()=>{ try{ render(); }catch(e){} };
 window.zwAplicaVisual=()=>{ try{ conqMigra(); aplicaVisual(); }catch(e){} };
+/* pelagens e olhos da Kira (grátis): [valor, nome, cor da bolinha, título da reação, frase da reação] */
+var PELOS=[["laranja","Vermelha","#e5302a","Raposa clássica!","A cor do ícone do Koban. 🦊"],["ruiva","Ruiva","#f2781c","Ruivinha!","Laranja de raposa de verdade. 🍂"],["amarela","Amarela","#f2a91e","Amarelinha!","Brilhando feito moeda de ouro. ✨"],["marrom","Chocolate","#8f5632","Cor de chocolate!","Docinha e discreta. 🍫"],["preta","Preta","#3b3640","Raposa negra!","Misteriosa e elegante. 🖤"],["cinza","Prateada","#9aa3ad","Raposa prateada!","Chique, cor de prata. 🩶"],["branca","Branca","#f4efe8","Raposa do ártico!","Branquinha como a neve. ❄️ Que tal olhos com heterocromia?"],["rosa","Rosa","#f489b4","Rosinha!","Fofa demais, né? 🌸"],["azul","Azul","#3f80d6","Raposa azul!","Cor de céu de fim de tarde. 💙"],["roxa","Roxa","#8a5cd0","Raposa roxa!","Mística e cheia de estilo. 💜"]];
+var OLHOS=[["escuro","Escuros","#120403"],["vermelho","Vermelhos","#e3202a"],["azul","Azuis","#2f8fe0"],["gelo","Azul-gelo","#a6e6ff","Olhos de gelo!"],["turquesa","Turquesa","#1fc7b6"],["verde","Verdes","#3fb56a"],["ambar","Âmbar","#f0a22e"],["mel","Mel","#c8862a"],["dourado","Dourados","#f6c443","Brilham como moeda. 🪙"],["rosa","Rosa","#ff6fae"],["violeta","Violeta","#9b5cf0"],["hetero","Azul e âmbar","linear-gradient(90deg,#2f8fe0 50%,#f0a22e 50%)","Heterocromia: um olho azul e outro âmbar. 💙🧡"],["hetero2","Verde e violeta","linear-gradient(90deg,#3fb56a 50%,#9b5cf0 50%)","Heterocromia: um olho verde e outro violeta. 💚💜"]];
 function aplicaVisual(){ const C=S.conq; try{ window.mikaAcessorio&&window.mikaAcessorio(C.equip.cabeca||"",C.equip.rosto||""); }catch(e){}
-  const H=document.documentElement; H.dataset.pelo=["preta","branca","amarela"].includes(C.pelo)?C.pelo:"laranja"; H.dataset.olhos=C.olhos||"vermelho"; try{ localStorage.setItem("zweitwagen-pelo",H.dataset.pelo); localStorage.setItem("zweitwagen-olhos",H.dataset.olhos); }catch(e){} }
+  const H=document.documentElement; H.dataset.pelo=PELOS.some(p=>p[0]===C.pelo)?C.pelo:"laranja"; H.dataset.olhos=OLHOS.some(o=>o[0]===C.olhos)?C.olhos:"escuro"; try{ localStorage.setItem("zweitwagen-pelo",H.dataset.pelo); localStorage.setItem("zweitwagen-olhos",H.dataset.olhos); }catch(e){} }
 /* ---- barra de conquista (estilo videogame) ---- */
 const filaConq=[]; let barraOcupada=false;
 function barraConquista(ic,nome,pts){ filaConq.push([ic,nome,pts]); if(!barraOcupada) proximaBarra(); }
@@ -2898,8 +2904,8 @@ function rConq(R){ conqMigra(); const G=S.conq.ganhas; let nova=false;
       ${tem? `<button type="button" class="btn sm ${usando?"":"pri"}" data-usar-ac="${id}">${usando?"Tirar":"Usar"}</button>` : `<button type="button" class="btn sm ${falta>0?"":"pri"}" data-comprar="${id}"${falta>0?" disabled":""}>${falta>0?`🔒 ${custo} G · faltam ${falta}`:`Comprar · ${custo} G`}</button>`}</div>`; };
   const nada=lugar=>{ const on=!C.equip[lugar]; return `<div class="loja ${on?"on":""}"><div class="lojaPrev">${prev(lugar==="cabeca"?"":C.equip.cabeca,lugar==="rosto"?"":C.equip.rosto)}</div><b>${lugar==="cabeca"?"Sem nada na cabeça":"Sem óculos"}</b><button type="button" class="btn sm ${on?"":"pri"}" data-tirar="${lugar}"${on?" disabled":""}>${on?"✔ Assim":"Tirar"}</button></div>`; };
   $("acGrid").innerHTML=`<div class="saldoG"><span class="xbTrofeuMini">🏆</span><div><b>${saldo} G</b><small>para gastar · ${gPontos()} ganhos · ${gGastos()} gastos</small></div></div>
-    <h3 class="lojaTit">Pelagem <small>(grátis)</small></h3><div class="peloGrid">${[["laranja","Laranja","#f07a1a"],["amarela","Amarela","#f2b600"],["preta","Preta","#16161d"],["branca","Branca","#f6f6f9"]].map(([v,n,c])=>`<button type="button" class="peloBtn ${(C.pelo||"laranja")===v?"on":""}" data-pelo="${v}"><i style="background:${c}"></i>${n}</button>`).join("")}</div>
-    <h3 class="lojaTit">Olhos <small>(grátis)</small></h3><div class="peloGrid">${[["vermelho","Vermelhos","#e3202a"],["azul","Azuis (siamês)","#2f8fe0"],["ambar","Âmbar","#f0a22e"],["verde","Verdes","#3fb56a"],["hetero","Heterocromia","linear-gradient(90deg,#2f8fe0 50%,#f0a22e 50%)"]].map(([v,n,c])=>`<button type="button" class="peloBtn ${(C.olhos||"vermelho")===v?"on":""}" data-olhos="${v}"><i style="background:${c}"></i>${n}</button>`).join("")}</div>
+    <h3 class="lojaTit">Pelagem <small>(grátis)</small></h3><div class="peloGrid">${PELOS.map(([v,n,c])=>`<button type="button" class="peloBtn ${(C.pelo||"laranja")===v?"on":""}" data-pelo="${v}"><i style="background:${c}"></i>${n}</button>`).join("")}</div>
+    <h3 class="lojaTit">Olhos <small>(grátis)</small></h3><div class="peloGrid">${OLHOS.map(([v,n,c])=>`<button type="button" class="peloBtn ${(OLHOS.some(o=>o[0]===C.olhos)?C.olhos:"escuro")===v?"on":""}" data-olhos="${v}"><i style="background:${c}"></i>${n}</button>`).join("")}</div>
     <h3 class="lojaTit">Cabeça</h3><div class="lojaGrid">${nada("cabeca")}${ITENS.filter(i=>i[2]==="cabeca").map(card).join("")}</div>
     <h3 class="lojaTit">Rosto</h3><div class="lojaGrid">${nada("rosto")}${ITENS.filter(i=>i[2]==="rosto").map(card).join("")}</div>`; }
 document.addEventListener("click",e=>{ const C=S.conq; if(!C||!C.comprados) return;
@@ -2907,8 +2913,8 @@ document.addEventListener("click",e=>{ const C=S.conq; if(!C||!C.comprados) retu
     C.comprados[it[0]]=Date.now(); C.equip[it[2]]=it[0]; save(); render(); mikaR("amor","Comprei! Ficou bom?",`${it[1]} por ${it[3]} G. Já estou usando! 🦊`); return; }
   const tr=e.target.closest("[data-tirar]"); if(tr&&!tr.disabled){ C.equip[tr.dataset.tirar]=""; save(); render(); return; }
   const us=e.target.closest("[data-usar-ac]"); if(us){ const it=ITENS.find(x=>x[0]===us.dataset.usarAc); C.equip[it[2]]= C.equip[it[2]]===it[0]? "" : it[0]; save(); render(); return; }
-  const ol=e.target.closest(".peloBtn[data-olhos]"); if(ol){ C.olhos=ol.dataset.olhos; save(); render(); mikaR("amor",C.olhos==="hetero"?"Um de cada cor!":"Olhos novos!",C.olhos==="hetero"?"Heterocromia: um olho azul e outro âmbar. 💙🧡":"Gostou? Dá para trocar quando quiser. 👀"); return; }
-  const pl=e.target.closest(".peloBtn[data-pelo]"); if(pl){ C.pelo=pl.dataset.pelo; save(); render(); mikaR("orgulhosa",C.pelo==="laranja"?"Raposa clássica!":C.pelo==="amarela"?"Amarelinha!":C.pelo==="branca"?"Raposa do ártico!":"Raposa negra!",C.pelo==="laranja"?"O laranjinha de sempre. 🦊":C.pelo==="amarela"?"Agora combino com o ícone do app. ✨":C.pelo==="branca"?"Branquinha como a neve. ❄️ Que tal olhos com heterocromia?":"Misteriosa e elegante. 🖤"); } });
+  const ol=e.target.closest(".peloBtn[data-olhos]"); if(ol){ C.olhos=ol.dataset.olhos; save(); render(); const oo=OLHOS.find(o=>o[0]===C.olhos)||[]; mikaR("amor",/^hetero/.test(C.olhos)?"Um de cada cor!":"Olhos novos!",oo[3]||"Gostou? Dá para trocar quando quiser. 👀"); return; }
+  const pl=e.target.closest(".peloBtn[data-pelo]"); if(pl){ C.pelo=pl.dataset.pelo; save(); render(); const pp=PELOS.find(p=>p[0]===C.pelo)||PELOS[0]; mikaR("orgulhosa",pp[3],pp[4]); } });
 /* ---- ligar ao render ---- */
 { const nr=novosRender; novosRender=function(t,R){ nr(t,R);
     if(!S.conq.vistas[t]){ S.conq.vistas[t]=1; save(); }
@@ -4504,9 +4510,11 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
 /* ===== Kira — raposa cartoon (desenho original do Marco), em partes soltas para animar ===== */
 (function(){ "use strict";
 let x=null;
-const PAL={ laranja:["#e5302a","#c41b14","#ff6a5c"], amarela:["#f2a91e","#cf8410","#ffd46a"], preta:["#3b3640","#25212a","#625b6b"], branca:["#f4efe8","#d6cdc2","#ffffff"] };
+const PAL={ laranja:["#e5302a","#c41b14","#ff6a5c"], ruiva:["#f2781c","#cf5a0a","#ffa45e"], amarela:["#f2a91e","#cf8410","#ffd46a"], marrom:["#8f5632","#6c3d20","#b8784c"], preta:["#3b3640","#25212a","#625b6b"], cinza:["#9aa3ad","#757e8a","#cbd2da"], branca:["#f4efe8","#d6cdc2","#ffffff"], rosa:["#f489b4","#d8668f","#ffc2da"], azul:["#3f80d6","#2a5fae","#86b6f2"], roxa:["#8a5cd0","#6a3fae","#b897ee"] };
+/* cor da íris de cada opção de olhos; heterocromia tem uma cor para cada olho (E = esquerdo da tela, D = direito) */
+const OLH={ escuro:null, vermelho:"#e3202a", azul:"#2f8fe0", ambar:"#f0a22e", verde:"#3fb56a", rosa:"#ff6fae", violeta:"#9b5cf0", dourado:"#f6c443", gelo:"#a6e6ff", turquesa:"#1fc7b6", mel:"#c8862a", hetero:{E:"#2f8fe0",D:"#f0a22e"}, hetero2:{E:"#3fb56a",D:"#9b5cf0"} };
 let R,RS,RH,DOT; const CR="#f6dcc6", MO="#2a2630", MOS="#17141a", NE="#120403", LN="#250807", BOCA="#7a2020", LING="#e86a6a";
-function paleta(){ const H=document.documentElement.dataset; const p=PAL[H.pelo]||PAL.laranja; [R,RS,RH]=p; DOT={azul:"#143f8c",verde:"#0f5a2c",vermelho:"#8a1810",hetero:"#143f8c"}[H.olhos]||NE; return (PAL[H.pelo]?H.pelo:"laranja")+"|"+(H.olhos||""); }
+function paleta(){ const H=document.documentElement.dataset; const p=PAL[H.pelo]||PAL.laranja; [R,RS,RH]=p; DOT=OLH[H.olhos]||null; return (PAL[H.pelo]?H.pelo:"laranja")+"|"+(H.olhos||""); }
 const PP={}; const P2=d=>PP[d]||(PP[d]=new Path2D(d));
 const tr=(c,w)=>{ x.strokeStyle=c||LN; x.lineWidth=w; x.lineJoin="round"; x.lineCap="round"; };
 function fs(d,fill,lw){ const p=typeof d==="string"?P2(d):d; if(fill){ x.fillStyle=fill; x.fill(p); } if(lw!==0){ tr(LN,lw||5); x.stroke(p); } }
@@ -4544,12 +4552,16 @@ function olhoF(cx,cy,tipo,P,t,l){
   if(tipo==="feliz"){ tr(LN,4.5); x.beginPath(); x.moveTo(cx-9,cy+4); x.quadraticCurveTo(cx,cy-8,cx+9,cy+4); x.stroke(); return; }
   if(tipo==="fechado"||(tipo==="ponto"&&P.olhos<.2)){ tr(LN,4.5); x.beginPath(); x.moveTo(cx-9,cy); x.quadraticCurveTo(cx,cy+7,cx+9,cy); x.stroke(); return; }
   if(tipo==="aperta"){ const g=l==="E"?1:-1; tr(LN,4.5); x.beginPath(); x.moveTo(cx-g*9,cy-6); x.lineTo(cx+g*7,cy); x.lineTo(cx-g*9,cy+6); x.stroke(); return; }
-  if(tipo==="grande"){ circ(cx,cy,12,"#fff",3.5); circ(ox,oy,3.4*(P.pup||1),DOT); return; }
+  const IR=DOT&&typeof DOT==="object"? DOT[l==="E"?"E":"D"] : DOT;
+  if(tipo==="grande"){ circ(cx,cy,12,"#fff",3.5); if(IR){ circ(ox,oy,4.6*(P.pup||1),IR); circ(ox,oy,2.2*(P.pup||1),NE); } else circ(ox,oy,3.4*(P.pup||1),NE); return; }
   if(tipo==="coracao"){ const k=1+s(t*8)*.1; giro(cx,cy,0,k,k,()=>{ x.beginPath(); x.moveTo(cx,cy+10); x.bezierCurveTo(cx-17,cy-2,cx-8,cy-15,cx,cy-6); x.bezierCurveTo(cx+8,cy-15,cx+17,cy-2,cx,cy+10); x.fillStyle="#ff4d6d"; x.fill(); tr(LN,3); x.stroke(); circ(cx-5*(P.esp||1),cy-5,2.4,"#fff"); }); return; }
   if(tipo==="moeda"){ const k=Math.abs(Math.cos(t*5)); elip(cx,cy,10*Math.max(.25,k),11,"#f6c443",3.2); if(k>.4){ giro(cx,cy,0,P.esp||1,1,()=>{ x.fillStyle="#9a6410"; x.font="900 12px Arial"; x.textAlign="center"; x.textBaseline="middle"; x.fillText("$",cx,cy+1); }); } return; }
   if(tipo==="espiral"){ tr(LN,3); x.beginPath(); for(let k=0;k<40;k++){ const a=k*.42+t*10*(P.esp||1), r=k*.26; x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r); } x.stroke(); return; }
   if(tipo==="x"){ tr(LN,4); x.beginPath(); x.moveTo(cx-7,cy-7); x.lineTo(cx+7,cy+7); x.moveTo(cx+7,cy-7); x.lineTo(cx-7,cy+7); x.stroke(); return; }
-  const ab=Math.max(.15,P.olhos); elip(ox,oy,5.8*(P.pup||1),7.2*ab*(P.pup||1),DOT); if(ab>.5) circ(ox-1.6*(P.esp||1),oy-2.6,1.9,"#fff");
+  const ab=Math.max(.15,P.olhos), pp=P.pup||1;
+  /* olho colorido: íris viva com contorno escuro e pupila no meio; "escuro" é a bolinha preta clássica */
+  if(IR){ elip(ox,oy,6.6*pp,8*ab*pp,IR,2.4); if(ab>.35) elip(ox+.3*(P.esp||1),oy+.8,2.8*pp,4*ab*pp,NE); if(ab>.5){ circ(ox-2*(P.esp||1),oy-3,2.1,"#fff"); circ(ox+2.4*(P.esp||1),oy+3.4,1,"rgba(255,255,255,.8)"); } }
+  else { elip(ox,oy,5.8*pp,7.2*ab*pp,NE); if(ab>.5) circ(ox-1.6*(P.esp||1),oy-2.6,1.9,"#fff"); }
 }
 function sobrF(P){ const t=P.sobr; if(t==="nada") return; tr(LN,4);
   [[124,1],[176,-1]].forEach(([cx,g])=>{ x.beginPath();
@@ -4559,6 +4571,7 @@ function sobrF(P){ const t=P.sobr; if(t==="nada") return; tr(LN,4);
     else { x.moveTo(cx-12,88); x.quadraticCurveTo(cx,82,cx+12,88); }
     x.stroke(); }); }
 function bocaF(P,t){ const b=P.boca, ny=P.narizY||0;
+  if(b==="onda"){ ln("M150 174 L150 179",3.4); ln("M132 184 Q136.5 178 141 184 Q145.5 190 150 184 Q154.5 178 159 184 Q163.5 190 168 184",4.2); return; }
   if(b==="aberta"||b==="risada"||b==="bocejo"||b==="dentes"){ const h=b==="risada"?22:b==="bocejo"?26:16, w=b==="bocejo"?9:b==="risada"?14:12;
     const p=new Path2D(); p.moveTo(150-w,178); p.quadraticCurveTo(150,176,150+w,178); p.quadraticCurveTo(150+w*.9,178+h,150,179+h); p.quadraticCurveTo(150-w*.9,178+h,150-w,178); p.closePath();
     x.fillStyle=BOCA; x.fill(p); x.save(); x.clip(p); elip(150,178+h,w*.8,h*.38,LING); if(b==="dentes"){ x.fillStyle="#fff"; x.beginPath(); for(let k=0;k<=4;k++){ const xx=150-w+k*w/2; x.lineTo(xx,178); x.lineTo(xx+w/4,184); } x.lineTo(150+w,178); x.fill(); } x.restore(); tr(LN,3.4); x.stroke(p); return; }
@@ -4652,6 +4665,10 @@ function deco(P,t){ const d=P.deco, lado=P.vira<0?-1:1, X=v=>lado>0?v:300-v;
   if(d.includes("brilho")){ const k=.7+.3*s(t*10); giro(206,92,t*2,1,1,()=>estrela4(206,92,10*k,"#f6c443")); }
   if(d.includes("bolha")){ const r=3+P.bolha*12; x.fillStyle="rgba(190,228,250,.55)"; circ(162+r*.7,170+r*.2,r,"rgba(190,228,250,.55)"); tr("rgba(90,150,190,.9)",2); x.stroke(); circ(160+r*.5,166,r*.25,"#fff"); }
   if(d.includes("aaa")) texto(P.aaa,238,52,20,"#fff",-.08);
+  /* versões paradas e grandes, para o rostinho do Painel (lê bem em 40px) */
+  if(d.includes("suor")){ const gx=X(198), gy=84; x.fillStyle="#7cc4f0"; x.beginPath(); x.moveTo(gx,gy-16); x.quadraticCurveTo(gx+13,gy+4,gx,gy+9); x.quadraticCurveTo(gx-13,gy+4,gx,gy-16); x.fill(); tr(LN,3.4); x.stroke(); circ(gx-3.5,gy+1,2.6,"#fff"); }
+  if(d.includes("choro")){ [124,176].forEach(ex=>{ x.fillStyle="#7cc4f0"; x.beginPath(); x.moveTo(ex-4,115); x.quadraticCurveTo(ex-6,130,ex-4,138); x.quadraticCurveTo(ex,145,ex+4,138); x.quadraticCurveTo(ex+6,130,ex+4,115); x.closePath(); x.fill(); tr(LN,2.6); x.stroke(); circ(ex-1.5,128,1.6,"#fff"); });
+    [[116,154],[184,154]].forEach(([a,b])=>{ x.fillStyle="#7cc4f0"; x.beginPath(); x.moveTo(a,b-8); x.quadraticCurveTo(a+6,b+3,a,b+5); x.quadraticCurveTo(a-6,b+3,a,b-8); x.fill(); tr(LN,2.4); x.stroke(); }); }
 }
 let parts=[], ultEmi={}, rajada=-1, bxy=[200,80];
 function nova(tp){ const Rn=Math.random;
@@ -4727,7 +4744,7 @@ function pose(e,t,c){
 /* ---------- molas: [campo, rigidez, amortecimento] — pouca amortecida = passa do ponto e volta ---------- */
 const MOLAS=[["vira",95,11],["cabA",120,12],["cabX",200,20],["cabY",160,16],["bE",130,13],["bD",130,13],["lE",160,18],["lD",160,18],["dE",120,14],["dD",120,14],["cauda",45,4.5],["corpoA",110,11],["olhar",260,26],["olharY",260,26],["rubor",30,10],["pup",200,20]];
 /* ---------- desenho de um quadro ---------- */
-const VISTAS={ corpo:[-20,-14,340,398], busto:[30,-16,240,240], rosto:[40,6,220,220] };
+const VISTAS={ corpo:[-20,-14,340,398], busto:[30,-16,240,240], rosto:[40,6,220,220], humor:[70,46,160,160] };
 const CAM={}; let idCam=0, t0=performance.now();
 function camada(id,W,H){ let c=CAM[id]; if(!c) c=CAM[id]={a:document.createElement("canvas"),b:document.createElement("canvas")}; [c.a,c.b].forEach(v=>{ if(v.width!==W||v.height!==H){ v.width=W; v.height=H; } }); return c; }
 function seigaiha(c,x0,y0,x1,y1,r,cor){ c.save(); c.strokeStyle=cor; c.lineWidth=1.4; for(let y=y0,i=0;y<y1;y+=r*.5,i++){ for(let xx=x0+(i%2?r:0);xx<x1;xx+=r*2){ for(let k=1;k<=3;k++){ c.beginPath(); c.arc(xx,y,r*k/3,Math.PI,0); c.stroke(); } } } c.restore(); }
@@ -4791,11 +4808,16 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)");
 let ultPend=0;
 function pintaPendentes(now){ if(now-ultPend<200) return; ultPend=now; const p=paleta();
   document.querySelectorAll("canvas[data-kira]").forEach(cv=>{ if(cv.dataset.ok===p||cv.offsetParent===null) return; const d=cv.dataset;
-    const I=cria(cv,{vista:d.kira,estado:d.estado||"parado",cab:d.cab,ros:d.ros,estatico:true,fundo:d.fundo==="sol"?fundoSol:null,ajuste:P=>{ P.vira=0; P.deco=P.deco.filter(z=>z!=="gotas"); }}); try{ I.pinta(); cv.dataset.ok=p; }catch(e){ console.warn(e); } }); }
+    const hu=d.humor||"", aj=P=>{ P.vira=0; P.deco=P.deco.filter(z=>z!=="gotas");
+      /* humor do Painel: expressões exageradas para ler bem num círculo de 40px */
+      if(hu==="good"){ P.olho="feliz"; P.olhoE=P.olhoD=null; P.boca="risada"; P.rubor=1.7; P.sobr="alta"; P.deco=[]; }
+      if(hu==="warn"){ P.olho="ponto"; P.olhoE=P.olhoD=null; P.sobr="triste"; P.boca="onda"; P.rubor=.5; P.olheira=0; P.olharY=0; P.deco=["suor"]; }
+      if(hu==="bad"){ P.olho="ponto"; P.olhoE=P.olhoD=null; P.sobr="triste"; P.boca="triste"; P.rubor=.4; P.olharY=2; P.olhos=1; P.deco=["choro"]; } };
+    const I=cria(cv,{vista:d.kira,estado:d.estado||"parado",cab:d.cab,ros:d.ros,estatico:true,fundo:d.fundo==="sol"?fundoSol:null,ajuste:aj}); try{ I.pinta(); cv.dataset.ok=p; }catch(e){ console.warn(e); } }); }
 function loop(now){ if(!document.hidden) vivos.forEach(I=>{ if(!I.cv.isConnected){ vivos.delete(I); return; } if(I.cv.offsetParent===null) return; try{ pintaQuadro(I,RM.matches?t0+1300:now); }catch(e){ console.warn("Kira:",e); } });
   pintaPendentes(now); requestAnimationFrame(loop); }
 requestAnimationFrame(loop);
-function cabecaLogo(ctx,cx,cy,larg,expr){ const old=x; x=ctx; const salva=[R,RS,RH,DOT]; [R,RS,RH]=PAL.laranja; DOT=NE;
+function cabecaLogo(ctx,cx,cy,larg,expr){ const old=x; x=ctx; const salva=[R,RS,RH,DOT]; [R,RS,RH]=PAL.laranja; DOT=null;
   const k=larg/224; x.save(); x.translate(cx,cy); x.scale(k,k); x.translate(-150,-92);
   const H=contorno(0,0), Q=new Path2D("M126 160 Q150 168 174 160 Q170 190 150 196 Q130 190 126 160 Z"); x.lineJoin="round"; x.strokeStyle="#fff"; x.lineWidth=18; x.stroke(H); x.stroke(Q); x.fillStyle=RS; x.fill(Q); x.lineWidth=5; x.strokeStyle=LN; x.stroke(Q);
   const P={vira:0,olho:expr==="neutra"?"ponto":"feliz",olhos:1,olhar:0,olharY:0,sobr:expr==="neutra"?"normal":"alta",boca:"sorriso",rubor:1,deco:[],esp:1};
@@ -5395,8 +5417,9 @@ window.Kira={cria,cabecaLogo,fundoSol,fundoPalco,estados:["parado","acena","fest
   try{ window.zwAplicaVisual&&window.zwAplicaVisual(); }catch(e){}
   /* rosto do Kira para a frase do Painel: feliz, preocupada (gotinha) ou triste */
   let rostoN=0; window.mikaRosto=function(humor){ rostoN++; const cab=otto.dataset.cab||"", ros=otto.dataset.ros||"";
-    const est=/^(good|feliz|ok)$/.test(humor)?"feliz":/^(warn|preocupad[ao])$/.test(humor)?"preocupa":/^(bad|triste)$/.test(humor)?"triste":"parado";
-    return `<div class="mkPrev mkRosto" data-humor="${humor}" data-cab="${cab}" data-ros="${ros}"><canvas data-kira="rosto" data-fundo="sol" data-estado="${est}" data-cab="${cab}" data-ros="${ros}"></canvas></div>`; };
+    const h=/^(good|feliz|ok)$/.test(humor)?"good":/^(warn|preocupad[ao])$/.test(humor)?"warn":/^(bad|triste)$/.test(humor)?"bad":"";
+    const est=h==="good"?"feliz":h==="warn"?"preocupa":h==="bad"?"triste":"parado";
+    return `<div class="mkPrev mkRosto" data-humor="${h||humor}" data-cab="${cab}" data-ros="${ros}"><canvas data-kira="${h?"humor":"rosto"}" data-humor="${h}" data-fundo="sol" data-estado="${est}" data-cab="${cab}" data-ros="${ros}"></canvas></div>`; };
   setTimeout(()=>{ try{ window.zwRender&&window.zwRender(); }catch(e){} },0);
   window.mikaMini=function(cab,ros){ return `<div class="mkPrev" data-cab="${cab||""}" data-ros="${ros||""}"><canvas data-kira="busto" data-fundo="sol" data-cab="${cab||""}" data-ros="${ros||""}"></canvas></div>`; };
   try{ if(document.getElementById("acGrid")&&document.querySelector('section.tab[data-tab="conq"].on')) window.zwRender&&window.zwRender(); }catch(e){}
