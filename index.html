@@ -3527,7 +3527,7 @@ function ensoPincel(S,cor){
     x.stroke(); }
   x.restore(); return cv;
 }
-function logoKuruma(x){
+function logoKuruma(x,ic){
   /* logo do Koban, numa caixa 256x256: a Kira pintada a pincel (pelo, orelhas, máscara branca, olhos felizes) + selo redondo 小判 carimbado */
   let sd=7; const rnd=()=>{ sd=(sd*16807)%2147483647; return (sd-1)/2147483646; };
   const cr=(p0,p1,p2,p3,t)=>{ const t2=t*t,t3=t2*t; return [0,1].map(i=>.5*((2*p1[i])+(-p0[i]+p2[i])*t+(2*p0[i]-5*p1[i]+4*p2[i]-p3[i])*t2+(-p0[i]+3*p1[i]-3*p2[i]+p3[i])*t3)); };
@@ -3649,7 +3649,9 @@ function logoKuruma(x){
       liso(y,[[133,175],[141,187],[150,180]],u=>u<.15?2+u*20:5-u*1.5,NK); liso(y,[[167,175],[159,187],[150,180]],u=>u<.15?2+u*20:5-u*1.5,NK);
       [[140,172],[136,177],[160,172],[164,177]].forEach(([a,b])=>{ y.fillStyle="#4a1310"; y.beginPath(); y.arc(a,b,1.3,0,7); y.fill(); }); });
   }
-  kiraPincel(x); seloPincel(x,212,212,23);
+  /* no ícone do app a Kira vem maior (ic.k) e o selo um pouco para dentro, longe do canto arredondado */
+  if(ic&&ic.k){ x.save(); x.translate(128,126); x.scale(ic.k,ic.k); x.translate(-128,-126); kiraPincel(x); x.restore(); seloPincel(x,...(ic.selo||[212,212,23])); }
+  else { kiraPincel(x); seloPincel(x,212,212,23); }
 }
 function kobanPincel(S){
   /* 小判 (koban) em traços de pincel, para o fundo; tela 2:1 transparente (cada caractere numa caixa 256x256) */
@@ -3688,7 +3690,7 @@ function drawIcon(semFundo,cheio){
   const S=512, cv=document.createElement("canvas"); cv.width=cv.height=S; const x=cv.getContext("2d"); x.scale(S/256,S/256);
   if(!semFundo){ x.fillStyle="#0b0b0b"; if(cheio){ x.fillRect(0,0,256,256); } else { x.beginPath(); x.roundRect(8,8,240,240,54); x.fill(); x.lineWidth=2; x.strokeStyle="#2a2a2a"; x.stroke(); } }
   /* ícone de tela cheia (maskable) precisa de margem segura: desenha um pouco menor */
-  const e= cheio? .78 : semFundo? 1 : .92; x.save(); x.translate(128,128); x.scale(e,e); x.translate(-128,-128); logoKuruma(x); x.restore();
+  const e= cheio? .85 : 1; x.save(); x.translate(128,128); x.scale(e,e); x.translate(-128,-128); logoKuruma(x, semFundo? null : {k:cheio?1.06:1.03, selo:cheio?[212,212,24]:[208,210,22]}); x.restore();
   return cv.toDataURL("image/png");
 }
 function palavraPincel(txt,H){
