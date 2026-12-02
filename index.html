@@ -3663,6 +3663,42 @@ function logoKuruma(x,ic){
       liso(y,[[133,175],[141,187],[150,180]],u=>u<.15?2+u*20:5-u*1.5,NK); liso(y,[[167,175],[159,187],[150,180]],u=>u<.15?2+u*20:5-u*1.5,NK);
       [[140,172],[136,177],[160,172],[164,177]].forEach(([a,b])=>{ y.fillStyle="#4a1310"; y.beginPath(); y.arc(a,b,1.3,0,7); y.fill(); }); });
   }
+  /* ===== ícone do app em forma de K: a Kira no encontro de um K pintado a pincel (as outras variações ficaram como alternativas) ===== */
+  if(ic&&ic.kv){ const cab=(cx,cy,s,rot)=>{ x.save(); x.translate(cx,cy); x.rotate(rot||0); x.scale(s,s); x.translate(-128,-118); kiraPincel(x); x.restore(); };
+    /* traço grosso de pincel: centro por Catmull-Rom, largura com entrada/saída, borda levemente áspera e fios secos no fim */
+    const liso=(y,pts,larg,cor)=>{ const Q=[pts[0],...pts,pts[pts.length-1]], c=[]; for(let q=1;q<Q.length-2;q++) for(let k=0;k<40;k++) c.push(cr(Q[q-1],Q[q],Q[q+1],Q[q+2],k/40)); c.push(pts[pts.length-1]);
+      const L=[],R=[],m=c.length; for(let i=0;i<m;i++){ const a=c[Math.max(0,i-1)], b=c[Math.min(m-1,i+1)]; let dx=b[0]-a[0], dy=b[1]-a[1]; const d=Math.hypot(dx,dy)||1; dx/=d; dy/=d; const u=i/(m-1), w=larg(u)/2;
+        L.push([c[i][0]-dy*w*(1+(rnd()-.5)*.05),c[i][1]+dx*w*(1+(rnd()-.5)*.05)]); R.push([c[i][0]+dy*w*(1+(rnd()-.5)*.05),c[i][1]-dx*w*(1+(rnd()-.5)*.05)]); }
+      y.fillStyle=cor; y.beginPath(); y.moveTo(...L[0]); L.forEach(p=>y.lineTo(...p)); R.reverse().forEach(p=>y.lineTo(...p)); y.closePath(); y.fill(); return {c,larg}; };
+    const haste=(pts,w,cor)=>camada(x,y=>{ sd=33; const t=liso(y,pts,u=>u<.08?w*.55+u/.08*w*.45:u>.84?Math.max(1.5,w*(1-(u-.84)/.16*.85)):w*(1-.1*u),cor||W);
+      y.fillStyle=cor||W; y.beginPath(); y.ellipse(pts[0][0],pts[0][1],w*.5,w*.42,Math.atan2(pts[1][1]-pts[0][1],pts[1][0]-pts[0][0]),0,7); y.fill(); kasure(y,t,.72,7); });
+    const cauda=(pts,w)=>camada(x,y=>{ sd=55; /* cauda peluda: corpo vermelho que engorda no meio, fios de pelo nas bordas e ponta branca */
+      const perf=u=>w*(.35+.75*Math.pow(Math.sin(Math.min(1,u)*Math.PI*.8+.25),.8))*(u>.78?Math.max(.08,1-Math.pow((u-.78)/.22,1.5)*.92):1);
+      const t=liso(y,pts,perf,"#e5302a"), n=t.c.length;
+      for(let k=0;k<90;k++){ const i=1+Math.floor(rnd()*(n-3)), p=t.c[i], q=t.c[i+1], a=Math.atan2(q[1]-p[1],q[0]-p[0]), sg=rnd()<.5?-1:1, ww=perf(i/(n-1))/2*(.75+rnd()*.3), L=6+rnd()*9, aa=a+sg*(.35+rnd()*.35);
+        const bx=p[0]-Math.sin(a)*ww*sg, by=p[1]+Math.cos(a)*ww*sg, cor=i/(n-1)>.74?W:["#c41b14","#e5302a","#ff6a5c"][k%3];
+        traco(y,[[bx-Math.cos(aa)*L*.6,by-Math.sin(aa)*L*.6],[bx,by],[bx+Math.cos(aa)*L*.4,by+Math.sin(aa)*L*.4]],u=>Math.max(.5,3.2*(1-u)),cor); }
+      const k0=Math.floor(n*.74); y.save(); y.beginPath(); const LL=[],RR=[]; for(let i=k0;i<n;i++){ const a=t.c[Math.max(0,i-1)], b=t.c[Math.min(n-1,i+1)]; let dx=b[0]-a[0], dy=b[1]-a[1]; const d=Math.hypot(dx,dy)||1; const w2=perf(i/(n-1))/2*1.02; LL.push([t.c[i][0]-dy/d*w2,t.c[i][1]+dx/d*w2]); RR.push([t.c[i][0]+dy/d*w2,t.c[i][1]-dx/d*w2]); }
+      y.moveTo(...LL[0]); LL.forEach(p=>y.lineTo(...p)); RR.reverse().forEach(p=>y.lineTo(...p)); y.closePath(); y.fillStyle=W; y.fill(); y.restore();
+      y.globalAlpha=.55; for(let k=0;k<24;k++){ const i=1+Math.floor(rnd()*(n-3)*.7), p=t.c[i], q=t.c[i+1], a=Math.atan2(q[1]-p[1],q[0]-p[0]), of=(rnd()-.5)*perf(i/(n-1))*.7; traco(y,[[p[0]-Math.sin(a)*of,p[1]+Math.cos(a)*of],[p[0]-Math.sin(a)*of+Math.cos(a)*14,p[1]+Math.cos(a)*of+Math.sin(a)*14]],u=>Math.max(.4,2.4*(1-u)),"#c41b14"); } y.globalAlpha=1; });
+    if(ic.kv===1){ /* K com cabeça e cauda: haste branca, braço de cima termina na cabeça da Kira, perna de baixo é a cauda */
+      haste([[70,30],[68,90],[67,160],[70,228]],30);
+      haste([[84,132],[118,104],[150,80]],20);
+      cauda([[84,138],[122,164],[166,196],[214,228]],40);
+      cab(174,72,.52,.28); }
+    if(ic.kv===2){ /* cabeça deitada: o queixo encosta na haste e as orelhas viram os braços do K */
+      haste([[64,26],[62,96],[62,166],[64,232]],32);
+      cab(150,128,.8,Math.PI/2); }
+    if(ic.kv===3){ /* K pincelado inteiro e a Kira no encontro dos traços */
+      haste([[60,26],[58,96],[58,166],[61,232]],34);
+      haste([[74,140],[130,92],[214,28]],26);
+      haste([[90,128],[140,170],[220,230]],28);
+      cab(112,128,.5,0); }
+    if(ic.kv===4){ /* raposa inteira: a cauda em pé faz a haste, a cabeça faz o braço de cima e o corpo esticado a perna */
+      cauda([[70,234],[64,168],[64,100],[74,28]],44);
+      haste([[86,136],[140,176],[214,226]],24,"#e5302a");
+      cab(166,82,.56,.35); }
+    if(ic.selo) seloPincel(x,...ic.selo); return; }
   /* no ícone do app a Kira vem maior (ic.k) e o selo um pouco para dentro, longe do canto arredondado */
   if(ic&&ic.k){ x.save(); x.translate(128,126); x.scale(ic.k,ic.k); x.translate(-128,-126); kiraPincel(x); x.restore(); seloPincel(x,...(ic.selo||[212,212,23])); }
   else { kiraPincel(x); seloPincel(x,212,212,23); }
@@ -3704,7 +3740,7 @@ function drawIcon(semFundo,cheio){
   const S=512, cv=document.createElement("canvas"); cv.width=cv.height=S; const x=cv.getContext("2d"); x.scale(S/256,S/256);
   if(!semFundo){ x.fillStyle="#0b0b0b"; if(cheio){ x.fillRect(0,0,256,256); } else { x.beginPath(); x.roundRect(8,8,240,240,54); x.fill(); x.lineWidth=2; x.strokeStyle="#2a2a2a"; x.stroke(); } }
   /* ícone de tela cheia (maskable) precisa de margem segura: desenha um pouco menor */
-  const e= cheio? .85 : 1; x.save(); x.translate(128,128); x.scale(e,e); x.translate(-128,-128); logoKuruma(x, semFundo? null : {k:cheio?1.06:1.03, selo:cheio?[212,212,24]:[208,210,22]}); x.restore();
+  const e= cheio? .76 : 1; x.save(); x.translate(128,128); x.scale(e,e); x.translate(-128,-128); logoKuruma(x, semFundo? null : {kv:3, selo:[204,128,22]}); x.restore();
   return cv.toDataURL("image/png");
 }
 function palavraPincel(txt,H){
