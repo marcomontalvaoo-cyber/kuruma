@@ -3763,6 +3763,10 @@ function logoKuruma(x,ic){
       if(!so||so==="h1") haste([[60,26],[58,96],[58,166],[61,232]],34);
       if(!so||so==="h2") haste([[74,140],[130,92],[214,28]],26);
       if(so==="s"){ seloPincel(x,...ic.selo); return; } if(so) return; }
+    if(ic.kv===6){ /* K grande "sangrando": haste colada e saindo pela borda esquerda, braço saindo pelo canto de cima, cauda descendo até o canto de baixo */
+      cauda([[30,126],[84,156],[138,186],[184,210],[222,228]],50);
+      haste([[24,-14],[22,80],[22,170],[24,272]],48);
+      haste([[38,140],[104,88],[172,36],[246,-20]],36); }
     if(ic.kv===4){ /* raposa inteira: a cauda em pé faz a haste, a cabeça faz o braço de cima e o corpo esticado a perna */
       cauda([[70,234],[64,168],[64,100],[74,28]],44);
       haste([[86,136],[140,176],[214,226]],24,"#e5302a");
@@ -3809,7 +3813,10 @@ function drawIcon(semFundo,cheio){
   const S=512, cv=document.createElement("canvas"); cv.width=cv.height=S; const x=cv.getContext("2d"); x.scale(S/256,S/256);
   if(!semFundo){ x.fillStyle="#0b0b0b"; if(cheio){ x.fillRect(0,0,256,256); } else { x.beginPath(); x.roundRect(8,8,240,240,54); x.fill(); x.lineWidth=2; x.strokeStyle="#2a2a2a"; x.stroke(); } }
   /* ícone de tela cheia (maskable) precisa de margem segura: desenha um pouco menor */
-  const e= cheio? .76 : 1; x.save(); x.translate(128,128); x.scale(e,e); x.translate(-128,-128); logoKuruma(x, semFundo? null : {kv:5, selo:[204,128,22]}); x.restore();
+  /* o K grande sai pelas bordas: recorta no formato do ícone (no de tela cheia, o próprio quadrado) */
+  const e= cheio? .88 : 1; x.save(); x.beginPath(); if(cheio) x.rect(0,0,256,256); else x.roundRect(8,8,240,240,54); x.clip();
+  x.translate(128,128); x.scale(e,e); x.translate(-128,-128); logoKuruma(x, semFundo? null : {kv:6, selo:[198,128,24]}); x.restore();
+  if(!semFundo&&!cheio){ x.beginPath(); x.roundRect(8,8,240,240,54); x.lineWidth=2; x.strokeStyle="#2a2a2a"; x.stroke(); }
   return cv.toDataURL("image/png");
 }
 function palavraPincel(txt,H){
