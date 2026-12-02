@@ -22,7 +22,7 @@
 <title>Kira</title>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "notifications", "menu-bar"]}</script>
 <script>
-try{ document.documentElement.dataset.pelo=localStorage.getItem("zweitwagen-pelo")||"laranja"; document.documentElement.dataset.olhos=localStorage.getItem("zweitwagen-olhos")||"escuro"; if(!localStorage.getItem("kuruma-raposa")){ localStorage.setItem("kuruma-raposa","1"); document.documentElement.dataset.pelo="laranja"; if(document.documentElement.dataset.olhos==="vermelho") document.documentElement.dataset.olhos="ambar"; } }catch(e){}
+try{ document.documentElement.dataset.roupa=localStorage.getItem("zweitwagen-roupa")||"moletom"; document.documentElement.dataset.pelo=localStorage.getItem("zweitwagen-pelo")||"laranja"; document.documentElement.dataset.olhos=localStorage.getItem("zweitwagen-olhos")||"escuro"; if(!localStorage.getItem("kuruma-raposa")){ localStorage.setItem("kuruma-raposa","1"); document.documentElement.dataset.pelo="laranja"; if(document.documentElement.dataset.olhos==="vermelho") document.documentElement.dataset.olhos="ambar"; } }catch(e){}
 window.__zwErros=[]; window.addEventListener("error",e=>{ try{ const m=(e.message||"erro")+(e.lineno?" (linha "+e.lineno+")":""); window.__zwErros.push(m); if(window.__zwErros.length>3) return;
   const mostra=()=>{ let d=document.getElementById("zwErro"); if(!d){ d=document.createElement("div"); d.id="zwErro"; d.style.cssText="position:fixed;left:10px;bottom:10px;z-index:100000;max-width:min(420px,90vw);background:#111;color:#fff;font:12.5px/1.4 system-ui,sans-serif;padding:8px 12px;border-radius:10px;border:2px solid #d4211b;cursor:pointer"; d.title="Clique para fechar"; d.onclick=()=>d.remove(); document.body.appendChild(d); }
     d.textContent="⚠️ O app encontrou um erro: "+window.__zwErros.join(" · ")+" — tire um print e me mande."; };
@@ -2928,12 +2928,14 @@ const CONQ=[
 const ITENS=[ // id, nome, lugar, custo em G
   ["laco","Laço vermelho","cabeca",20],["bone","Boné do Kira","cabeca",40],["faixa","Faixa de piloto","cabeca",40],["sol","Óculos de sol","rosto",50],
   ["redondo","Óculos redondos","rosto",50],["palha","Chapéu de palha","cabeca",60],["gorro","Gorro de lã","cabeca",60],["fones","Fones de ouvido","cabeca",80],
-  ["coracao","Óculos de coração","rosto",80],["cartola","Cartola de mágica","cabeca",100],["coroa","Coroa de campeã","cabeca",150]];
+  ["coracao","Óculos de coração","rosto",80],["cartola","Cartola de mágica","cabeca",100],["coroa","Coroa de campeã","cabeca",150],
+  /* roupinhas (o moletom é a roupa padrão, de graça) */
+  ["pijama","Pijama de lua","roupa",60],["capa","Capa de chuva","roupa",70],["corrida","Roupa de corrida","roupa",70],["piloto","Jaqueta de piloto","roupa",80],["macacao","Macacão de mecânica","roupa",80],["vestido","Vestido de verão","roupa",90],["blazer","Blazer de negociação","roupa",100],["yukata","Yukata","roupa",120]];
 const PONTOS={tour:10,explorador:20,fipe:30,meta:50,proposta:30,negociador:80,perguntas:40,reserva:100,pista:60,diario:50,garagem:150,parcela:40,quitado:500,estilista:20};
 const gPontos=()=>Object.keys(S.conq.ganhas).reduce((a,k)=>a+(PONTOS[k]||0),0);
 const gGastos=()=>Object.keys(S.conq.comprados||{}).reduce((a,k)=>{ const it=ITENS.find(x=>x[0]===k); return a+(it?it[3]:0); },0);
 const gSaldo=()=>gPontos()-gGastos();
-function conqMigra(){ const C=S.conq; if(!C.comprados) C.comprados={}; if(!C.equip) C.equip={cabeca:"",rosto:""}; if(!C.pelo) C.pelo="laranja"; if(!C.raposa1){ C.raposa1=1; C.pelo="laranja"; if(!C.olhos||C.olhos==="vermelho") C.olhos="ambar"; }
+function conqMigra(){ const C=S.conq; if(!C.comprados) C.comprados={}; if(!C.equip) C.equip={cabeca:"",rosto:""}; if(C.equip.roupa==null) C.equip.roupa=""; if(!C.pelo) C.pelo="laranja"; if(!C.raposa1){ C.raposa1=1; C.pelo="laranja"; if(!C.olhos||C.olhos==="vermelho") C.olhos="ambar"; }
   if(C.acessorio&&!C.migrado){ const m={laco:"laco",faixa:"faixa",coroa:"coroa",oculos:"sol"}[C.acessorio]; if(m){ C.comprados[m]=C.comprados[m]||Date.now(); const it=ITENS.find(x=>x[0]===m); C.equip[it[2]]=m; } }
   C.acessorio=""; C.migrado=1; }
 window.zwRender=()=>{ try{ render(); }catch(e){} };
@@ -2941,8 +2943,9 @@ window.zwAplicaVisual=()=>{ try{ conqMigra(); aplicaVisual(); }catch(e){} };
 /* pelagens e olhos da Kira (grátis): [valor, nome, cor da bolinha, título da reação, frase da reação] */
 var PELOS=[["laranja","Vermelha","#e5302a","Raposa clássica!","A cor do ícone do app. 🦊"],["ruiva","Ruiva","#f2781c","Ruivinha!","Laranja de raposa de verdade. 🍂"],["amarela","Amarela","#f2a91e","Amarelinha!","Brilhando feito moeda de ouro. ✨"],["marrom","Chocolate","#8f5632","Cor de chocolate!","Docinha e discreta. 🍫"],["preta","Preta","#3b3640","Raposa negra!","Misteriosa e elegante. 🖤"],["cinza","Prateada","#9aa3ad","Raposa prateada!","Chique, cor de prata. 🩶"],["branca","Branca","#f4efe8","Raposa do ártico!","Branquinha como a neve. ❄️ Que tal olhos com heterocromia?"],["rosa","Rosa","#f489b4","Rosinha!","Fofa demais, né? 🌸"],["azul","Azul","#3f80d6","Raposa azul!","Cor de céu de fim de tarde. 💙"],["roxa","Roxa","#8a5cd0","Raposa roxa!","Mística e cheia de estilo. 💜"]];
 var OLHOS=[["escuro","Escuros","#120403"],["vermelho","Vermelhos","#e3202a"],["azul","Azuis","#2f8fe0"],["gelo","Azul-gelo","#a6e6ff","Olhos de gelo!"],["turquesa","Turquesa","#1fc7b6"],["verde","Verdes","#3fb56a"],["ambar","Âmbar","#f0a22e"],["mel","Mel","#c8862a"],["dourado","Dourados","#f6c443","Brilham como moeda. 🪙"],["rosa","Rosa","#ff6fae"],["violeta","Violeta","#9b5cf0"],["hetero","Azul e âmbar","linear-gradient(90deg,#2f8fe0 50%,#f0a22e 50%)","Heterocromia: um olho azul e outro âmbar. 💙🧡"],["hetero2","Verde e violeta","linear-gradient(90deg,#3fb56a 50%,#9b5cf0 50%)","Heterocromia: um olho verde e outro violeta. 💚💜"]];
+const FALA_ROUPA={pijama:"Pronta para sonhar com o carro novo. 🌙",capa:"Pode chover que eu continuo planejando! ☔",corrida:"Bora correr atrás da renda extra! 🏃‍♀️",piloto:"Jaqueta de piloto: agora sim, pronta para acelerar! 🏁",macacao:"Mão na graxa: hoje é dia de revisão! 🔧",vestido:"Clima de férias! ☀️",blazer:"Pronta para negociar o melhor preço! 💼",yukata:"Yukata de festa de verão, com sol vermelho! 🎐"};
 function aplicaVisual(){ const C=S.conq; try{ window.mikaAcessorio&&window.mikaAcessorio(C.equip.cabeca||"",C.equip.rosto||""); }catch(e){}
-  const H=document.documentElement; H.dataset.pelo=PELOS.some(p=>p[0]===C.pelo)?C.pelo:"laranja"; H.dataset.olhos=OLHOS.some(o=>o[0]===C.olhos)?C.olhos:"escuro"; try{ localStorage.setItem("zweitwagen-pelo",H.dataset.pelo); localStorage.setItem("zweitwagen-olhos",H.dataset.olhos); }catch(e){} }
+  const H=document.documentElement; H.dataset.roupa=C.equip.roupa||"moletom"; try{ localStorage.setItem("zweitwagen-roupa",H.dataset.roupa); }catch(e){} H.dataset.pelo=PELOS.some(p=>p[0]===C.pelo)?C.pelo:"laranja"; H.dataset.olhos=OLHOS.some(o=>o[0]===C.olhos)?C.olhos:"escuro"; try{ localStorage.setItem("zweitwagen-pelo",H.dataset.pelo); localStorage.setItem("zweitwagen-olhos",H.dataset.olhos); }catch(e){} }
 /* ---- barra de conquista (estilo videogame) ---- */
 const filaConq=[]; let barraOcupada=false;
 function barraConquista(ic,nome,pts){ filaConq.push([ic,nome,pts]); if(!barraOcupada) proximaBarra(); }
@@ -2960,21 +2963,22 @@ function rConq(R){ conqMigra(); const G=S.conq.ganhas; let nova=false;
   const g=$("conqGrid"); if(!g) return; const n=Object.keys(G).length, saldo=gSaldo();
   $("conqConta").textContent=`${n} de ${CONQ.length} · ${gPontos()} G no total`;
   g.innerHTML=CONQ.map(([id,ic,nome,desc])=>`<div class="conq ${G[id]?"ok":""}"><span class="ci">${G[id]?ic:"🔒"}</span><b>${nome}</b><small>${desc}</small><small class="pts">🏆 ${PONTOS[id]||0} G${G[id]?" · "+fmtD(new Date(G[id])):""}</small></div>`).join("");
-  const C=S.conq, prev=(cab,ros)=>{ try{ return window.mikaMini? window.mikaMini(cab,ros):""; }catch(e){ return ""; } };
+  const C=S.conq, prev=(cab,ros,rp)=>{ try{ return window.mikaMini? window.mikaMini(cab,ros,rp):""; }catch(e){ return ""; } };
   const card=([id,nome,lugar,custo])=>{ const tem=!!C.comprados[id], usando=C.equip[lugar]===id, falta=custo-saldo;
-    return `<div class="loja ${usando?"on":""}"><div class="lojaPrev">${prev(lugar==="cabeca"?id:C.equip.cabeca,lugar==="rosto"?id:C.equip.rosto)}</div><b>${nome}</b>
+    return `<div class="loja ${usando?"on":""}"><div class="lojaPrev">${prev(lugar==="cabeca"?id:C.equip.cabeca,lugar==="rosto"?id:C.equip.rosto,lugar==="roupa"?id:null)}</div><b>${nome}</b>
       ${tem? `<button type="button" class="btn sm ${usando?"":"pri"}" data-usar-ac="${id}">${usando?"Tirar":"Usar"}</button>` : `<button type="button" class="btn sm ${falta>0?"":"pri"}" data-comprar="${id}"${falta>0?" disabled":""}>${falta>0?`🔒 ${custo} G · faltam ${falta}`:`Comprar · ${custo} G`}</button>`}</div>`; };
-  const nada=lugar=>{ const on=!C.equip[lugar]; return `<div class="loja ${on?"on":""}"><div class="lojaPrev">${prev(lugar==="cabeca"?"":C.equip.cabeca,lugar==="rosto"?"":C.equip.rosto)}</div><b>${lugar==="cabeca"?"Sem nada na cabeça":"Sem óculos"}</b><button type="button" class="btn sm ${on?"":"pri"}" data-tirar="${lugar}"${on?" disabled":""}>${on?"✔ Assim":"Tirar"}</button></div>`; };
+  const nada=lugar=>{ const on=!C.equip[lugar]; return `<div class="loja ${on?"on":""}"><div class="lojaPrev">${prev(lugar==="cabeca"?"":C.equip.cabeca,lugar==="rosto"?"":C.equip.rosto,lugar==="roupa"?"moletom":null)}</div><b>${lugar==="cabeca"?"Sem nada na cabeça":lugar==="rosto"?"Sem óculos":"Moletom Kira (padrão)"}</b><button type="button" class="btn sm ${on?"":"pri"}" data-tirar="${lugar}"${on?" disabled":""}>${on?(lugar==="roupa"?"✔ Usando":"✔ Assim"):(lugar==="roupa"?"Usar":"Tirar")}</button></div>`; };
   $("acGrid").innerHTML=`<div class="saldoG"><span class="xbTrofeuMini">🏆</span><div><b>${saldo} G</b><small>para gastar · ${gPontos()} ganhos · ${gGastos()} gastos</small></div></div>
     <h3 class="lojaTit">Pelagem <small>(grátis)</small></h3><div class="peloGrid">${PELOS.map(([v,n,c])=>`<button type="button" class="peloBtn ${(C.pelo||"laranja")===v?"on":""}" data-pelo="${v}"><i style="background:${c}"></i>${n}</button>`).join("")}</div>
     <h3 class="lojaTit">Olhos <small>(grátis)</small></h3><div class="peloGrid">${OLHOS.map(([v,n,c])=>`<button type="button" class="peloBtn ${(OLHOS.some(o=>o[0]===C.olhos)?C.olhos:"escuro")===v?"on":""}" data-olhos="${v}"><i style="background:${c}"></i>${n}</button>`).join("")}</div>
     <h3 class="lojaTit">Cabeça</h3><div class="lojaGrid">${nada("cabeca")}${ITENS.filter(i=>i[2]==="cabeca").map(card).join("")}</div>
-    <h3 class="lojaTit">Rosto</h3><div class="lojaGrid">${nada("rosto")}${ITENS.filter(i=>i[2]==="rosto").map(card).join("")}</div>`; }
+    <h3 class="lojaTit">Rosto</h3><div class="lojaGrid">${nada("rosto")}${ITENS.filter(i=>i[2]==="rosto").map(card).join("")}</div>
+    <h3 class="lojaTit">Roupa</h3><div class="lojaGrid">${nada("roupa")}${ITENS.filter(i=>i[2]==="roupa").map(card).join("")}</div>`; }
 document.addEventListener("click",e=>{ const C=S.conq; if(!C||!C.comprados) return;
   const cp=e.target.closest("[data-comprar]"); if(cp&&!cp.disabled){ const it=ITENS.find(x=>x[0]===cp.dataset.comprar); if(!it||gSaldo()<it[3]) return;
-    C.comprados[it[0]]=Date.now(); C.equip[it[2]]=it[0]; save(); render(); mikaR("amor","Comprei! Ficou bom?",`${it[1]} por ${it[3]} G. Já estou usando! 🦊`); return; }
+    C.comprados[it[0]]=Date.now(); C.equip[it[2]]=it[0]; save(); render(); mikaR(it[2]==="roupa"?"orgulhosa":"amor",it[2]==="roupa"?"Roupa nova!":"Comprei! Ficou bom?",it[2]==="roupa"?(FALA_ROUPA[it[0]]||`${it[1]} por ${it[3]} G. Ficou bonita?`):`${it[1]} por ${it[3]} G. Já estou usando! 🦊`); return; }
   const tr=e.target.closest("[data-tirar]"); if(tr&&!tr.disabled){ C.equip[tr.dataset.tirar]=""; save(); render(); return; }
-  const us=e.target.closest("[data-usar-ac]"); if(us){ const it=ITENS.find(x=>x[0]===us.dataset.usarAc); C.equip[it[2]]= C.equip[it[2]]===it[0]? "" : it[0]; save(); render(); return; }
+  const us=e.target.closest("[data-usar-ac]"); if(us){ const it=ITENS.find(x=>x[0]===us.dataset.usarAc); C.equip[it[2]]= C.equip[it[2]]===it[0]? "" : it[0]; save(); render(); if(it[2]==="roupa"&&C.equip.roupa) mikaR("orgulhosa","Que tal?",FALA_ROUPA[it[0]]||"Ficou bonita?"); return; }
   const ol=e.target.closest(".peloBtn[data-olhos]"); if(ol){ C.olhos=ol.dataset.olhos; save(); render(); const oo=OLHOS.find(o=>o[0]===C.olhos)||[]; mikaR("amor",/^hetero/.test(C.olhos)?"Um de cada cor!":"Olhos novos!",oo[3]||"Gostou? Dá para trocar quando quiser. 👀"); return; }
   const pl=e.target.closest(".peloBtn[data-pelo]"); if(pl){ C.pelo=pl.dataset.pelo; save(); render(); const pp=PELOS.find(p=>p[0]===C.pelo)||PELOS[0]; mikaR("orgulhosa",pp[3],pp[4]); } });
 /* ---- ligar ao render ---- */
@@ -4777,7 +4781,7 @@ const PAL={ laranja:["#e5302a","#c41b14","#ff6a5c"], ruiva:["#f2781c","#cf5a0a",
 /* cor da íris de cada opção de olhos; heterocromia tem uma cor para cada olho (E = esquerdo da tela, D = direito) */
 const OLH={ escuro:null, vermelho:"#e3202a", azul:"#2f8fe0", ambar:"#f0a22e", verde:"#3fb56a", rosa:"#ff6fae", violeta:"#9b5cf0", dourado:"#f6c443", gelo:"#a6e6ff", turquesa:"#1fc7b6", mel:"#c8862a", hetero:{E:"#2f8fe0",D:"#f0a22e"}, hetero2:{E:"#3fb56a",D:"#9b5cf0"} };
 let R,RS,RH,DOT; const CR="#f6dcc6", MO="#2a2630", MOS="#17141a", NE="#120403", LN="#250807", BOCA="#7a2020", LING="#e86a6a";
-function paleta(){ const H=document.documentElement.dataset; const p=PAL[H.pelo]||PAL.laranja; [R,RS,RH]=p; DOT=OLH[H.olhos]||null; return (PAL[H.pelo]?H.pelo:"laranja")+"|"+(H.olhos||""); }
+function paleta(){ const H=document.documentElement.dataset; const p=PAL[H.pelo]||PAL.laranja; [R,RS,RH]=p; DOT=OLH[H.olhos]||null; RP=H.roupa||"moletom"; return (PAL[H.pelo]?H.pelo:"laranja")+"|"+(H.olhos||"")+"|"+RP; }
 const PP={}; const P2=d=>PP[d]||(PP[d]=new Path2D(d));
 const tr=(c,w)=>{ x.strokeStyle=c||LN; x.lineWidth=w; x.lineJoin="round"; x.lineCap="round"; };
 function fs(d,fill,lw){ const p=typeof d==="string"?P2(d):d; if(fill){ x.fillStyle=fill; x.fill(p); } if(lw!==0){ tr(LN,lw||5); x.stroke(p); } }
@@ -4797,15 +4801,90 @@ const CABP="M58 72 Q86 56 114 40 Q134 28 164 30 L252 10 L212 44 L292 36 L238 58 
 const PESCOCO="M116 150 Q150 152 184 150 L184 176 Q150 216 116 176 Z";
 
 function cauda(a){ giro(184,262,a,1,1,()=>{ fs(TAIL,R,0); x.save(); x.clip(P2(TAIL)); x.fillStyle=CR; x.fill(P2(TAILP)); x.restore(); fs(TAIL,null,5); }); }
-function corpo(){ fs(PERNA_E,R,5); fs(PERNA_D,R,5); fs(MOLETOM,MO,5);
-  ln("M118 170 Q150 196 182 170",4,MOS); ln("M142 186 L140 214 M158 186 L160 214",3,MOS); ln("M120 246 Q150 240 180 246 L184 272 Q150 278 116 272 Z",3,MOS); ln("M100 282 Q150 290 200 282",3,MOS); }
+/* ---------- roupinhas da Kira: cada uma troca o tronco, as mangas e (algumas) as pernas ---------- */
+let RP="moletom";
+const ROUPAS={
+  moletom:{c:MO,s:MOS,manga:MO},
+  piloto:{c:"#c41b14",s:"#7e0f0a",manga:"#c41b14",punho:"#f4f4f2"},
+  blazer:{c:"#2b3448",s:"#161b28",manga:"#2b3448",calca:"#2b3448",punho:"#f4f4f2"},
+  macacao:{c:"#f4f4f2",s:"#c9c9c4",manga:"#f4f4f2",calca:"#2f6fb5"},
+  yukata:{c:"#f6efe2",s:"#cfc2ad",manga:"#f6efe2",punho:"#f6efe2"},
+  vestido:{c:"#ffd34d",s:"#d9a400",manga:null},
+  capa:{c:"#ffcf1a",s:"#c99600",manga:"#ffcf1a"},
+  pijama:{c:"#a9cdfb",s:"#6f9fe0",manga:"#a9cdfb",calca:"#a9cdfb"},
+  corrida:{c:"#1fc7b6",s:"#11867a",manga:null,short:"#1b1b22"} };
+const roupa=()=>ROUPAS[RP]||ROUPAS.moletom;
+/* calça/short: pinta por cima da perna, cortado na altura certa */
+function pernas(){ const r=roupa(); fs(PERNA_E,R,5); fs(PERNA_D,R,5);
+  const cor=r.calca||r.short; if(!cor) return; const ate=r.short?320:346;
+  [PERNA_E,PERNA_D].forEach(pp=>{ x.save(); x.clip(P2(pp)); x.fillStyle=cor; x.fillRect(90,280,120,ate-280); x.restore(); fs(pp,null,5); });
+  ln(`M112 ${ate} L142 ${ate} M158 ${ate} L188 ${ate}`,4);
+  if(RP==="pijama"){ x.save(); [PERNA_E,PERNA_D].forEach(pp=>{ x.save(); x.clip(P2(pp)); [[134,306],[166,322],[128,334],[170,300]].forEach(([a,b])=>estrelinha(a,b,3.2,"#fff")); x.restore(); }); x.restore(); } }
+function estrelinha(cx,cy,s,c){ x.fillStyle=c; x.beginPath(); for(let k=0;k<10;k++){ const r=k%2?s*.45:s, a=-Math.PI/2+k*Math.PI/5; x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r); } x.closePath(); x.fill(); }
+function lua(cx,cy,s,c){ /* lua crescente: um círculo claro "mordido" por outro da cor do pijama */ x.fillStyle=c; x.beginPath(); x.arc(cx,cy,s,0,7); x.fill(); x.fillStyle=roupa().c; x.beginPath(); x.arc(cx+s*.45,cy-s*.25,s*.85,0,7); x.fill(); }
+function estampa(fn){ x.save(); x.clip(P2(MOLETOM)); fn(); x.restore(); }
+function corpo(){ const r=roupa(); pernas();
+  /* saias e barras que descem por cima das pernas */
+  if(RP==="vestido") fs("M100 250 Q150 244 200 250 L224 318 Q150 336 76 318 Z",r.c,5);
+  if(RP==="yukata") fs("M98 250 Q150 244 202 250 L198 340 Q150 350 102 340 Z",r.c,5);
+  if(RP==="capa") fs("M96 260 Q150 254 204 260 L212 312 Q150 324 88 312 Z",r.c,5);
+  fs(MOLETOM,r.c,5);
+  if(RP==="moletom"){ ln("M118 170 Q150 196 182 170",4,MOS); ln("M142 186 L140 214 M158 186 L160 214",3,MOS); ln("M120 246 Q150 240 180 246 L184 272 Q150 278 116 272 Z",3,MOS); ln("M100 282 Q150 290 200 282",3,MOS); }
+  if(RP==="piloto"){ /* jaqueta de couro vermelha: gola, zíper, listras brancas e o K no peito */
+    fs("M112 168 L136 196 L150 176 L164 196 L188 168 Q170 160 150 160 Q130 160 112 168 Z","#7e0f0a",4);
+    ln("M150 182 L150 294",4,"#250807"); ln("M150 190 L150 292",1.6,"#d9d9d4");
+    estampa(()=>{ ln("M98 214 L120 214 M98 222 L120 222 M180 214 L202 214 M180 222 L202 222",4,"#f4f4f2"); });
+    x.fillStyle="#f4f4f2"; x.font="900 18px Arial"; x.textAlign="center"; x.textBaseline="middle"; x.fillText("K",174,248);
+    ln("M100 284 Q150 292 200 284",5,"#7e0f0a"); }
+  if(RP==="blazer"){ /* blazer azul-marinho: camisa branca em V, gravata vermelha, lapelas, botões e lenço no bolso */
+    fs("M126 166 L150 226 L174 166 Q150 160 126 166 Z","#f4f4f2",3);
+    fs("M146 178 L154 178 L158 216 L150 228 L142 216 Z","#d4211b",2.6);
+    fs("M114 168 L132 168 L150 230 L128 206 L136 196 Z","#3a4560",3.4); fs("M186 168 L168 168 L150 230 L172 206 L164 196 Z","#3a4560",3.4);
+    circ(150,248,3.4,"#c9a227",2); circ(150,268,3.4,"#c9a227",2);
+    ln("M170 222 L192 222",3.2,"#161b28"); fs("M174 222 L178 212 L183 220 L188 211 L190 222 Z","#d4211b",2); }
+  if(RP==="macacao"){ /* camiseta branca por baixo, jardineira azul com alças, bolso e mancha de graxa */
+    fs("M112 226 L188 226 L196 294 Q150 302 104 294 Z","#2f6fb5",5);
+    ln("M120 226 L114 172 M180 226 L186 172",9,"#2f6fb5"); ln("M120 226 L114 172 M180 226 L186 172",2,"#1f4d82");
+    circ(118,226,4,"#f2b600",2); circ(182,226,4,"#f2b600",2);
+    fs("M134 240 L166 240 L166 262 Q150 268 134 262 Z","#1f4d82",3);
+    x.fillStyle="rgba(20,16,22,.55)"; x.beginPath(); x.ellipse(176,278,9,5,.4,0,7); x.fill(); x.beginPath(); x.ellipse(124,252,4,3,0,0,7); x.fill(); }
+  if(RP==="yukata"){ /* yukata creme com sóis vermelhos, gola cruzada e faixa (obi) vermelha com laço */
+    estampa(()=>{ [[110,196],[176,190],[140,280],[188,270],[106,262]].forEach(([a,b])=>{ x.fillStyle="#e0261f"; x.beginPath(); x.arc(a,b,7,0,7); x.fill(); }); });
+    x.save(); x.beginPath(); x.rect(98,250,104,96); x.clip(); [[114,300],[180,316],[150,334]].forEach(([a,b])=>{ x.fillStyle="#e0261f"; x.beginPath(); x.arc(a,b,6,0,7); x.fill(); }); x.restore();
+    ln("M116 168 L168 236",6,"#d4211b"); ln("M184 168 L150 206",6,"#d4211b");
+    fs("M96 234 Q150 226 204 234 L204 254 Q150 262 96 254 Z","#d4211b",4);
+    fs("M176 238 L196 228 L194 262 L176 252 Z","#a8150e",3); }
+  if(RP==="vestido"){ /* vestido de verão amarelo, alcinhas e florzinhas brancas */
+    ln("M124 168 L128 190 M176 168 L172 190",4,"#d9a400");
+    const flor=(a,b)=>{ for(let k=0;k<5;k++){ const an=k*Math.PI*2/5; x.fillStyle="#fff"; x.beginPath(); x.arc(a+Math.cos(an)*4,b+Math.sin(an)*4,3,0,7); x.fill(); } circ(a,b,2.4,"#f28a00"); };
+    estampa(()=>{ [[116,214],[176,226],[146,262],[188,280],[112,282]].forEach(([a,b])=>flor(a,b)); });
+    x.save(); x.clip(P2("M100 250 Q150 244 200 250 L224 318 Q150 336 76 318 Z")); [[96,304],[150,318],[204,302],[128,286],[176,296]].forEach(([a,b])=>flor(a,b)); x.restore();
+    fs("M108 246 Q150 238 192 246 L192 256 Q150 248 108 256 Z","#f28a00",3); }
+  if(RP==="capa"){ /* capa de chuva amarela: gola, botões de alamar e bolsos com aba */
+    fs("M112 168 L134 194 L150 178 L166 194 L188 168 Q150 158 112 168 Z","#e8b800",4);
+    ln("M150 180 L150 304",3,"#c99600");
+    [[204],[232],[260],[288]].forEach(([b])=>{ ln(`M140 ${b} L160 ${b}`,4,"#5a3a1a"); circ(150,b,3,"#5a3a1a",0); });
+    fs("M108 262 L134 262 L134 270 L108 270 Z","#e8b800",3); fs("M166 262 L192 262 L192 270 L166 270 Z","#e8b800",3); }
+  if(RP==="pijama"){ /* pijama azul-claro com luas e estrelas, gola com debrum branco e botões */
+    estampa(()=>{ [[112,204],[180,240],[128,272],[190,284]].forEach(([a,b])=>lua(a,b,6,"#ffe9a6")); [[168,206],[110,240],[150,290],[196,214]].forEach(([a,b])=>estrelinha(a,b,4,"#fff")); });
+    fs("M112 168 L136 200 L150 184 L164 200 L188 168 Q150 160 112 168 Z","#8ab8f5",4); ln("M114 170 L136 198 L150 184 L164 198 L186 170",2.4,"#fff");
+    [214,236,258,280].forEach(b=>circ(150,b,3.2,"#fff",2)); }
+  if(RP==="corrida"){ /* regata esportiva com listras laterais e número de peito */
+    ln("M128 166 L120 196 M172 166 L180 196",3,"#11867a");
+    estampa(()=>{ ln("M98 200 L102 292 M202 200 L198 292",6,"#f4f4f2"); });
+    fs("M128 228 L172 228 L172 262 L128 262 Z","#f4f4f2",3); x.fillStyle="#1b1b22"; x.font="900 22px Arial"; x.textAlign="center"; x.textBaseline="middle"; x.fillText("7",150,246);
+    circ(132,232,2,"#888",0); circ(168,232,2,"#888",0); } }
+
 /* braço: ombro fixo, ângulo 0 = para baixo, positivo = para fora; dobra entorta o cotovelo */
 function braco(sx,sy,ang,len,lado,dobra,P){
   const dx=-lado*Math.sin(ang), dy=Math.cos(ang), hx=sx+dx*len, hy=sy+dy*len, b=dobra||0;
   const cx=(sx+hx)/2+(-dy)*b*lado, cy=(sy+hy)/2+dx*b*lado;
   const path=()=>{ x.beginPath(); x.moveTo(sx,sy); x.quadraticCurveTo(cx,cy,hx-dx*8,hy-dy*8); };
-  path(); tr(LN,30); x.stroke(); path(); tr(MO,20); x.stroke();
-  circ(hx-dx*9,hy-dy*9,10.5,MO,4);
+  const rr=roupa(), mg=rr.manga||R;
+  const larga=RP==="yukata"; /* manga larga do yukata */
+  path(); tr(LN,larga?40:30); x.stroke(); path(); tr(mg,larga?30:20); x.stroke();
+  if(RP==="piloto"){ ln(`M${hx-dx*22-dy*7} ${hy-dy*22+dx*7} L${hx-dx*22+dy*7} ${hy-dy*22-dx*7}`,3,"#f4f4f2"); }
+  if(rr.manga) circ(hx-dx*9,hy-dy*9,10.5,rr.punho||rr.manga,4);
   circ(hx,hy,13,R,5); tr(LN,2.6); x.beginPath(); x.moveTo(hx-7,hy-3); x.quadraticCurveTo(hx,hy-6,hx+6,hy-2); x.stroke();
   return [hx,hy]; }
 
@@ -5015,7 +5094,7 @@ function pose(e,t,c){
 /* ---------- molas: [campo, rigidez, amortecimento] — pouca amortecida = passa do ponto e volta ---------- */
 const MOLAS=[["vira",95,11],["cabA",120,12],["cabX",200,20],["cabY",160,16],["bE",130,13],["bD",130,13],["lE",160,18],["lD",160,18],["dE",120,14],["dD",120,14],["cauda",45,4.5],["corpoA",110,11],["olhar",260,26],["olharY",260,26],["rubor",30,10],["pup",200,20]];
 /* ---------- desenho de um quadro ---------- */
-const VISTAS={ corpo:[-20,-14,340,398], busto:[30,-16,240,240], rosto:[40,6,220,220], humor:[70,46,160,160] };
+const VISTAS={ corpo:[-20,-14,340,398], busto:[30,-16,240,240], rosto:[40,6,220,220], humor:[70,46,160,160], roupa:[0,24,300,300] };
 const CAM={}; let idCam=0, t0=performance.now();
 function camada(id,W,H){ let c=CAM[id]; if(!c) c=CAM[id]={a:document.createElement("canvas"),b:document.createElement("canvas")}; [c.a,c.b].forEach(v=>{ if(v.width!==W||v.height!==H){ v.width=W; v.height=H; } }); return c; }
 function seigaiha(c,x0,y0,x1,y1,r,cor){ c.save(); c.strokeStyle=cor; c.lineWidth=1.4; for(let y=y0,i=0;y<y1;y+=r*.5,i++){ for(let xx=x0+(i%2?r:0);xx<x1;xx+=r*2){ for(let k=1;k<=3;k++){ c.beginPath(); c.arc(xx,y,r*k/3,Math.PI,0); c.stroke(); } } } c.restore(); }
@@ -5040,7 +5119,7 @@ function pintaQuadro(I,now){
   paleta(); const [vx,vy,vw,vh]=VISTAS[I.vista]||VISTAS.corpo, k=Math.min(W/vw,H/vh), TR=[k,0,0,k,(W-vw*k)/2-vx*k,(H-vh*k)/2-vy*k];
   const main=cv.getContext("2d"); x=main; x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,W,H); x.setTransform(...TR);
   parts=I.parts; ultEmi=I.ultEmi; rajada=I.rajada; bxy=I.bxy;
-  const P=pose(I.estado,I.estatico?1.3:t,I.estatico?1.3:c); P.cab=I.cab; P.ros=I.ros; if(I.ajuste) I.ajuste(P,t,c);
+  const P=pose(I.estado,I.estatico?1.3:t,I.estatico?1.3:c); P.cab=I.cab; P.ros=I.ros; if(I.roupa) RP=I.roupa; if(I.ajuste) I.ajuste(P,t,c);
   let orelha=0;
   if(!I.estatico&&dt>0){ const M=I.mola||(I.mola={}); const h=Math.min(dt,1/30);
     MOLAS.forEach(([k,kk,dd])=>{ const alvo=P[k]; if(typeof alvo!=="number") return; let m=M[k]; if(!m) m=M[k]={v:alvo,vel:0};
@@ -5072,7 +5151,7 @@ function pintaQuadro(I,now){
   I.parts=parts; I.ultEmi=ultEmi; I.rajada=rajada; I.bxy=bxy;
 }
 const vivos=new Set();
-function cria(cv,o){ o=o||{}; const I={cv,vista:o.vista||"corpo",estado:o.estado||"parado",tE:(performance.now()-t0)/1000,parts:[],ultEmi:{},rajada:-1,bxy:[200,80],cab:o.cab||"",ros:o.ros||"",estatico:!!o.estatico,fundo:o.fundo,ajuste:o.ajuste};
+function cria(cv,o){ o=o||{}; const I={cv,roupa:o.roupa||"",vista:o.vista||"corpo",estado:o.estado||"parado",tE:(performance.now()-t0)/1000,parts:[],ultEmi:{},rajada:-1,bxy:[200,80],cab:o.cab||"",ros:o.ros||"",estatico:!!o.estatico,fundo:o.fundo,ajuste:o.ajuste};
   I.set=e=>{ if(e===I.estado) return; I.estado=e; I.tE=(performance.now()-t0)/1000; I.parts=[]; I.ultEmi={}; };
   I.pinta=()=>pintaQuadro(I,performance.now()); if(!I.estatico) vivos.add(I); return I; }
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
@@ -5084,7 +5163,7 @@ function pintaPendentes(now){ if(now-ultPend<200) return; ultPend=now; const p=p
       if(hu==="good"){ P.olho="feliz"; P.olhoE=P.olhoD=null; P.boca="risada"; P.rubor=1.7; P.sobr="alta"; P.deco=[]; }
       if(hu==="warn"){ P.olho="ponto"; P.olhoE=P.olhoD=null; P.sobr="triste"; P.boca="onda"; P.rubor=.5; P.olheira=0; P.olharY=0; P.deco=["suor"]; }
       if(hu==="bad"){ P.olho="ponto"; P.olhoE=P.olhoD=null; P.sobr="triste"; P.boca="triste"; P.rubor=.4; P.olharY=2; P.olhos=1; P.deco=["choro"]; } };
-    const I=cria(cv,{vista:d.kira,estado:d.estado||"parado",cab:d.cab,ros:d.ros,estatico:true,fundo:d.fundo==="sol"?fundoSol:null,ajuste:aj}); try{ I.pinta(); cv.dataset.ok=p; }catch(e){ console.warn(e); } }); }
+    const I=cria(cv,{vista:d.kira,roupa:d.roupa||"",estado:d.estado||"parado",cab:d.cab,ros:d.ros,estatico:true,fundo:d.fundo==="sol"?fundoSol:null,ajuste:aj}); try{ I.pinta(); cv.dataset.ok=p; }catch(e){ console.warn(e); } }); }
 function loop(now){ if(!document.hidden) vivos.forEach(I=>{ if(!I.cv.isConnected){ vivos.delete(I); return; } if(I.cv.offsetParent===null) return; try{ pintaQuadro(I,RM.matches?t0+1300:now); }catch(e){ console.warn("Kira:",e); } });
   pintaPendentes(now); requestAnimationFrame(loop); }
 requestAnimationFrame(loop);
@@ -5749,7 +5828,7 @@ window.Kira={cria,cabecaLogo,fundoSol,fundoPalco,estados:["parado","acena","fest
     const est=h==="good"?"feliz":h==="warn"?"preocupa":h==="bad"?"triste":"parado";
     return `<div class="mkPrev mkRosto" data-humor="${h||humor}" data-cab="${cab}" data-ros="${ros}"><canvas data-kira="${h?"humor":"rosto"}" data-humor="${h}" data-fundo="sol" data-estado="${est}" data-cab="${cab}" data-ros="${ros}"></canvas></div>`; };
   setTimeout(()=>{ try{ window.zwRender&&window.zwRender(); }catch(e){} },0);
-  window.mikaMini=function(cab,ros){ return `<div class="mkPrev" data-cab="${cab||""}" data-ros="${ros||""}"><canvas data-kira="busto" data-fundo="sol" data-cab="${cab||""}" data-ros="${ros||""}"></canvas></div>`; };
+  window.mikaMini=function(cab,ros,rp){ return `<div class="mkPrev" data-cab="${cab||""}" data-ros="${ros||""}"><canvas data-kira="${rp?"roupa":"busto"}" data-fundo="sol" data-cab="${cab||""}" data-ros="${ros||""}"${rp?` data-roupa="${rp}"`:""}></canvas></div>`; };
   try{ if(document.getElementById("acGrid")&&document.querySelector('section.tab[data-tab="conq"].on')) window.zwRender&&window.zwRender(); }catch(e){}
   // tour da primeira vez
   window.mikaTour=function(forcar){ if(modo!=="mascote") return; if(reacaoAberta){ otto.classList.remove("festa","relax","surpresa","danca","praia","kira"); reacaoAberta=false; } const vis=el=>el&&el.offsetParent!==null;
