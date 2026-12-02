@@ -4632,8 +4632,15 @@ function cabecaU(P,t,u,orelha){
   if(u<.6){ const k=Math.max(.05,1-u*1.7), m=lp([150,178],[72,150],u); x.save(); x.globalAlpha=u<.45?1:(.6-u)/.15; x.translate(m[0],m[1]); x.scale(k,1); x.translate(-150,-178); bocaF(P,t); x.restore(); }
   if(u>.45){ x.save(); x.globalAlpha=u>.6?1:(u-.45)/.15; x.translate(-38,58); x.translate(20,0); x.scale(Math.max(.05,(u-.45)/.55),1); x.translate(-20,0); bocaPerfil(P,t); x.restore(); }
   acessorios(P.cab,P.ros,u,P);
-  if(P.oculos&&u<.3){ [[124,104],[176,104]].forEach(([cx,cy])=>elip(cx,cy,17,13,"#1d1a20",3)); giro(150,0,0,P.esp||1,1,()=>{ elip(118,99,6,2.6,"rgba(255,255,255,.35)",0,-.4); elip(170,99,6,2.6,"rgba(255,255,255,.35)",0,-.4); }); ln("M141 102 Q150 98 159 102",3.6); }
+  if(P.oculos&&u<.3) oculosQuadrado("#1d1a20",P);
 }
+/* óculos escuros quadrados (estilo wayfarer): lente um pouco mais larga em cima, aro grosso no topo, ponte reta e reflexo em faixa */
+function lenteQ(cx,cy){ return P2(`M${cx-19} ${cy-12} L${cx+19} ${cy-12} Q${cx+21} ${cy-12} ${cx+20} ${cy-8} L${cx+16.5} ${cy+8} Q${cx+15.5} ${cy+12} ${cx+11} ${cy+12} L${cx-11} ${cy+12} Q${cx-15.5} ${cy+12} ${cx-16.5} ${cy+8} L${cx-20} ${cy-8} Q${cx-21} ${cy-12} ${cx-19} ${cy-12} Z`); }
+function oculosQuadrado(cor,P){ const E=[124,176];
+  E.forEach(cx=>{ x.fillStyle=cor; x.fill(lenteQ(cx,104)); tr(LN,3.2); x.stroke(lenteQ(cx,104)); });
+  E.forEach(cx=>ln(`M${cx-19} 92.6 L${cx+19} 92.6`,5.2));
+  ln("M143 95 L157 95",4); ln("M104 95 L92 92",3.6); ln("M196 95 L208 92",3.6);
+  giro(150,0,0,P.esp||1,1,()=>{ [118,170].forEach(gx=>{ ln(`M${gx-6} ${110} L${gx+4} ${97}`,3.2,"rgba(255,255,255,.32)"); ln(`M${gx+2} ${111} L${gx+8} ${103}`,1.8,"rgba(255,255,255,.22)"); }); }); }
 function cabeca(P,t,orelha){ const v=P.vira, u=ease(Math.min(1,Math.abs(v)));
   fs(PESCOCO,RS,4);
   if(v<0){ const Q=Object.assign({},P,{esp:-1,olhar:-(P.olhar||0),olhoE:P.olhoD,olhoD:P.olhoE}); giro(150,0,0,-1,1,()=>cabecaU(Q,t,u,-orelha)); }
@@ -4642,7 +4649,7 @@ function cabeca(P,t,orelha){ const v=P.vira, u=ease(Math.min(1,Math.abs(v)));
 /* ---------- acessórios da loja (cabeça de frente) ---------- */
 function acessorios(cab,ros,u,P){ if(u>.55) return; const VM="#d64a32", VE="#9c2a1c", OU="#f2c14e"; x.save(); x.globalAlpha=u<.35?1:(.55-u)/.2;
   if(ros&&!P.oculos){ const E=[[124,104],[176,104]];
-    if(ros==="sol"){ E.forEach(([cx,cy])=>{ const g=x.createLinearGradient(cx,cy-13,cx,cy+13); g.addColorStop(0,"#2a1a5e"); g.addColorStop(1,"#c2306a"); elip(cx,cy,17,13,g,3.4); }); ln("M141 102 Q150 97 159 102",3.6); }
+    if(ros==="sol"){ const g=x.createLinearGradient(0,92,0,116); g.addColorStop(0,"#2a1a5e"); g.addColorStop(1,"#c2306a"); oculosQuadrado(g,P); }
     if(ros==="redondo"){ E.forEach(([cx,cy])=>{ circ(cx,cy,15,"rgba(255,255,255,.18)"); tr(OU,4); x.beginPath(); x.arc(cx,cy,15,0,7); x.stroke(); }); tr(OU,3.4); x.beginPath(); x.moveTo(139,101); x.quadraticCurveTo(150,95,161,101); x.stroke(); }
     if(ros==="coracao"){ E.forEach(([cx,cy])=>{ x.beginPath(); x.moveTo(cx,cy+14); x.bezierCurveTo(cx-24,cy-2,cx-11,cy-21,cx,cy-8); x.bezierCurveTo(cx+11,cy-21,cx+24,cy-2,cx,cy+14); x.fillStyle="rgba(255,80,150,.88)"; x.fill(); tr(LN,3.4); x.stroke(); }); ln("M141 101 Q150 96 159 101",3.6); }
   }
