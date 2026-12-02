@@ -483,18 +483,18 @@ body.ajuda-mascote .tab > h1{cursor:help}
 #ottoBal.on{opacity:1;transform:none;visibility:visible}
 /* clima do balão: um canvas atrás do texto, com um fundo tingido conforme o humor da Kira */
 #ottoBal{position:relative;overflow:hidden;transition:opacity .18s,transform .18s,background-color .4s}
-#ottoBal>canvas.clima{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-#ottoBal>*:not(canvas){position:relative;z-index:1}
-#ottoBal[data-clima="festa"]{background:#fffaf0}
-#ottoBal[data-clima="moedas"],#ottoBal[data-clima="brilho"]{background:#fffbea}
-#ottoBal[data-clima="amor"],#ottoBal[data-clima="rubor"],#ottoBal[data-clima="primavera"]{background:#fff4f8}
-#ottoBal[data-clima="chuva"]{background:linear-gradient(#c9d1de,#eef1f6 60%)}
-#ottoBal[data-clima="tempestade"]{background:linear-gradient(#b4bac8,#e9ecf2 60%)}
-#ottoBal[data-clima="nublado"]{background:linear-gradient(#e1e5ec,#f6f7f9 60%)}
-#ottoBal[data-clima="noite"]{background:linear-gradient(#e6e6f8,#f7f7fd)}
-#ottoBal[data-clima="praia"]{background:linear-gradient(#e8f6ff,#fffaf0)}
-#ottoBal[data-clima="susto"]{background:#fffbe6}
-#ottoBal[data-clima="ideia"]{background:#f5f9ff}
+#ottoBal>canvas.clima,.nbBalao>canvas.clima{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#ottoBal>*:not(canvas),.nbBalao>*:not(canvas){position:relative;z-index:1}
+:is(#ottoBal,.nbBalao)[data-clima="festa"]{background:#fffaf0}
+:is(#ottoBal,.nbBalao)[data-clima="moedas"],:is(#ottoBal,.nbBalao)[data-clima="brilho"]{background:#fffbea}
+:is(#ottoBal,.nbBalao)[data-clima="amor"],:is(#ottoBal,.nbBalao)[data-clima="rubor"],:is(#ottoBal,.nbBalao)[data-clima="primavera"]{background:#fff4f8}
+:is(#ottoBal,.nbBalao)[data-clima="chuva"]{background:linear-gradient(#c9d1de,#eef1f6 60%)}
+:is(#ottoBal,.nbBalao)[data-clima="tempestade"]{background:linear-gradient(#b4bac8,#e9ecf2 60%)}
+:is(#ottoBal,.nbBalao)[data-clima="nublado"]{background:linear-gradient(#e1e5ec,#f6f7f9 60%)}
+:is(#ottoBal,.nbBalao)[data-clima="noite"]{background:linear-gradient(#e6e6f8,#f7f7fd)}
+:is(#ottoBal,.nbBalao)[data-clima="praia"]{background:linear-gradient(#e8f6ff,#fffaf0)}
+:is(#ottoBal,.nbBalao)[data-clima="susto"]{background:#fffbe6}
+:is(#ottoBal,.nbBalao)[data-clima="ideia"]{background:#f5f9ff}
 #ottoBal .quem{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#d4211b;margin-bottom:4px;text-transform:uppercase}
 #ottoBal .tit{font-weight:750;margin-bottom:4px;color:#000;font-size:1.04em}
 #ottoBal .txt,#ottoBal .txt *{color:#111}
@@ -915,6 +915,55 @@ body.ajuda-mascote .tab > h1{cursor:help}
 .abComecar:hover{background:#f0352c}.abComecar:focus-visible{outline:3px solid #f2b600;outline-offset:3px}
 #bv .bvAbre .abDica{position:static;margin-top:30px;font-size:14px;letter-spacing:.06em;color:#c9c9c4;animation:abTagIn .5s ease-out 1.6s forwards,abPisca 2.2s ease-in-out 2.4s infinite}
 @keyframes abPisca{0%,100%{opacity:1}50%{opacity:.45}}
+/* ===== abertura nova: K pintado, Kira e resultado em 10 segundos ===== */
+#bv.nb{display:block;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#0b0b0b;transition:opacity .5s,transform .5s}
+#bv.nb .nbSol{position:fixed;left:50%;top:46%;width:min(120vmin,900px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none;
+  background:radial-gradient(circle at 45% 40%,rgba(255,74,61,.30),rgba(200,23,15,.16) 55%,rgba(200,23,15,0) 70%);animation:nbSol 1.1s cubic-bezier(.2,.9,.3,1) .05s forwards}
+@keyframes nbSol{to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+#bv.nb.nbFase2 .nbSol{top:20%;transition:top .7s}
+#bv.nb .nbTopo{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto 6px;width:max-content;transform-origin:center}
+#bv.nb .nbK{width:76px;height:76px;display:block}
+#bv.nb .nbNome{height:26px;width:auto;display:block;opacity:0;transform:scale(1.6);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+#bv.nb.nbFase2 .nbNome,#bv.nb .nbNome.on{opacity:1;transform:none}
+#bv.nb .nbCena{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:4px 16px 70px;opacity:0;pointer-events:none}
+#bv.nb.nbFase2 .nbCena{opacity:1;pointer-events:auto}
+#bv.nb .nbLinha{display:flex;align-items:flex-end;gap:8px;margin:4px 0 12px}
+#bv.nb .nbKiraSlot{flex:none;width:118px;height:138px;transform-origin:50% 80%}
+#bv.nb .nbKira{width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
+#bv.nb .nbBalao{position:relative;overflow:hidden;flex:1;background:#fff;color:#111;border:2px solid #111;border-radius:16px 16px 16px 4px;padding:11px 13px 12px;font-size:15px;line-height:1.42;min-height:76px;margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:background-color .4s}
+#bv.nb .nbBalao .quem{font-size:12px;font-weight:800;letter-spacing:.06em;color:#d4211b;text-transform:uppercase;margin-bottom:3px}
+#bv.nb .nbBalao .txt b{font-weight:750}
+#bv.nb .nbCard{background:#161616;border:1px solid #2a2a2a;border-radius:18px;padding:14px 14px 12px}
+#bv.nb .nbRot{display:block;font-size:13px;font-weight:650;color:#d9d9d3;margin:10px 0 7px}
+#bv.nb .nbRot:first-child{margin-top:0}
+#bv.nb .nbRot b{float:right;color:#fff;font-size:15px}
+#bv.nb .nbChips{display:flex;flex-wrap:wrap;gap:6px}
+#bv.nb .nbChips button,#bv.nb .nbSeg button{border:1px solid #3a3a3a;background:#1f1f1f;color:#e9e9e4;border-radius:999px;padding:7px 11px;font:600 13px/1 system-ui,sans-serif;cursor:pointer}
+#bv.nb .nbChips button.on,#bv.nb .nbSeg button.on{background:#f4f4f2;color:#111;border-color:#f4f4f2}
+#bv.nb .nbPreco{width:100%;accent-color:#e0261f;height:28px}
+#bv.nb .nbDuas{display:grid;grid-template-columns:auto 1fr;gap:12px}
+#bv.nb .nbSeg{display:flex;gap:4px;flex-wrap:wrap}
+#bv.nb .nbSalW{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:0 12px;border:2px solid #fff}
+#bv.nb .nbSalW:focus-within{border-color:#e0261f}
+#bv.nb .nbSalW span{color:#555;font-weight:700}
+#bv.nb .nbSal{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#111;font:700 20px/1 system-ui,sans-serif;padding:12px 0}
+#bv.nb .nbRes{margin-top:10px;font-size:13px;color:#a9a9a2}
+#bv.nb .nbRes b{color:#fff}
+#bv.nb .nbAcoes{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+#bv.nb .nbVai,#bv.nb .nbEntrar{border:0;border-radius:999px;background:#f4f4f2;color:#111;font:800 16px/1 system-ui,sans-serif;padding:15px 18px;cursor:pointer;box-shadow:0 8px 24px rgba(224,38,31,.3)}
+#bv.nb .nbVai:hover,#bv.nb .nbEntrar:hover{background:#fff;transform:translateY(-1px)}
+#bv.nb .nbExpl{border:0;background:transparent;color:#a9a9a2;font:600 14px/1 system-ui,sans-serif;padding:8px;cursor:pointer;text-decoration:underline}
+#bv.nb .nbNota{font-size:11.5px;color:#77776f;line-height:1.45;margin:10px 4px 0;text-align:center}
+#bv.nb.nbVolta .nbCard,#bv.nb.nbVolta .nbVai,#bv.nb.nbVolta .nbExpl,#bv.nb.nbVolta .nbNota{display:none}
+#bv.nb.nbNovo .nbEntrar{display:none}
+#bv.nb.nbVolta .nbCena::after{content:"Toque em qualquer lugar para entrar";display:block;text-align:center;margin-top:14px;font-size:13px;letter-spacing:.05em;color:#8f8f88}
+#bv.nb .nbPular{position:fixed;right:14px;top:max(12px,env(safe-area-inset-top));z-index:6;border:1px solid #333;background:rgba(20,20,20,.7);color:#c9c9c4;border-radius:999px;padding:7px 13px;font:600 13px/1 system-ui,sans-serif;cursor:pointer}
+#bv.nb.nbFase2 .nbPular{display:none}
+#bv.nb .bvOpc{position:static;text-align:center;margin:-56px auto 18px;opacity:0;pointer-events:none}
+#bv.nb.nbFase2 .bvOpc{opacity:1;pointer-events:auto}
+#bv.nb:not(.nbFase2) .nbKiraSlot{opacity:0}
+@media (min-width:700px){#bv.nb .nbTopo{margin-top:34px} #bv.nb .nbK{width:92px;height:92px} #bv.nb .nbNome{height:32px} #bv.nb .nbKiraSlot{width:140px;height:164px}}
+@media (prefers-reduced-motion:reduce){#bv.nb .nbSol{animation:none;opacity:1;transform:translate(-50%,-50%)}}
 </style>
 <style id="estiloJp">
 /* escrita KURUMA em pincel */
@@ -969,49 +1018,31 @@ section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top
   <div id="ottoBal" role="status"></div>
   <button id="ottoAv" type="button" title="Kira — clique para ver a explicação desta aba" aria-label="Kira, ajudante do app"></button>
 </div>
-<div id="bv" role="dialog" aria-modal="true" aria-label="Bem-vindo ao Kira">
-  <div class="bvFoco" aria-hidden="true"><svg viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice"><path d="M49.6 -0.3L160.0 -3.9L160.0 1.6ZM58.7 4.1L159.7 9.1L159.4 13.3ZM57.5 9.1L158.2 23.6L157.8 26.3ZM46.1 12.2L155.0 39.6L154.3 42.4ZM61.9 22.3L151.0 52.8L150.0 55.7ZM55.6 25.2L147.1 62.9L144.3 69.1ZM48.0 27.9L140.0 77.4L136.5 83.4ZM55.2 37.2L133.8 87.8L131.6 91.0ZM37.8 30.8L125.3 99.6L122.8 102.6ZM35.1 36.0L113.5 112.7L109.8 116.3ZM35.1 42.3L104.1 121.5L100.2 124.7ZM27.9 38.4L95.5 128.4L92.6 130.5ZM27.8 48.9L80.7 138.1L77.3 140.1ZM23.9 51.6L68.9 144.4L65.3 146.0ZM20.8 59.2L54.7 150.4L51.2 151.6ZM15.0 56.7L44.1 153.8L37.8 155.5ZM8.7 52.2L29.8 157.2L22.9 158.4ZM5.7 55.7L19.3 158.8L13.4 159.4ZM0.8 57.7L3.6 160.0L0.9 160.0ZM-6.0 64.1L-12.5 159.5L-17.6 159.0ZM-10.1 52.6L-27.4 157.6L-32.9 156.6ZM-15.7 57.8L-39.8 155.0L-44.2 153.8ZM-24.4 64.2L-54.6 150.4L-58.9 148.7ZM-20.3 42.9L-66.0 145.8L-71.1 143.3ZM-35.3 60.3L-78.1 139.6L-83.5 136.5ZM-31.3 45.5L-88.3 133.4L-92.9 130.3ZM-35.8 44.4L-99.2 125.5L-101.8 123.5ZM-33.0 34.0L-109.2 116.9L-113.5 112.7ZM-39.3 34.0L-119.6 106.3L-122.4 103.0ZM-39.7 26.9L-131.1 91.7L-133.7 87.9ZM-58.3 33.5L-137.1 82.4L-140.2 77.0ZM-48.1 21.6L-145.1 67.5L-146.9 63.5ZM-63.0 23.3L-148.8 58.8L-151.2 52.3ZM-48.3 13.7L-153.5 45.3L-154.4 41.8ZM-56.7 10.6L-156.8 32.0L-157.7 26.9ZM-45.9 4.5L-159.0 17.7L-159.5 13.2ZM-59.6 0.3L-159.9 4.3L-160.0 -2.6ZM-58.1 -5.5L-159.5 -12.5L-159.0 -17.8ZM-46.5 -8.5L-157.9 -25.6L-156.7 -32.1ZM-64.5 -18.1L-154.9 -40.2L-153.2 -46.1ZM-52.3 -18.8L-151.1 -52.7L-150.1 -55.5ZM-42.9 -20.3L-145.2 -67.1L-144.0 -69.7ZM-43.5 -24.4L-140.5 -76.6L-138.5 -80.2ZM-38.2 -25.7L-133.6 -88.1L-131.8 -90.7ZM-42.5 -34.5L-125.0 -99.8L-123.3 -101.9ZM-42.3 -43.6L-112.6 -113.7L-110.3 -115.9ZM-35.3 -41.3L-105.6 -120.2L-102.5 -122.9ZM-38.9 -53.8L-96.6 -127.6L-90.9 -131.7ZM-28.9 -49.9L-81.5 -137.7L-78.9 -139.2ZM-23.7 -48.8L-71.6 -143.1L-68.2 -144.7ZM-16.4 -47.1L-54.0 -150.6L-51.5 -151.5ZM-14.2 -56.9L-40.2 -154.9L-37.1 -155.7ZM-8.0 -46.0L-29.9 -157.2L-25.1 -158.0ZM-4.5 -66.6L-13.7 -159.4L-8.1 -159.8ZM-0.5 -54.8L-3.2 -160.0L0.1 -160.0ZM5.8 -58.5L12.7 -159.5L18.7 -158.9ZM8.6 -50.6L23.7 -158.2L29.8 -157.2ZM18.4 -63.9L41.4 -154.5L47.4 -152.8ZM22.6 -59.6L55.0 -150.3L58.3 -149.0ZM23.1 -49.4L66.5 -145.5L68.9 -144.4ZM25.5 -46.1L75.7 -140.9L79.0 -139.1ZM40.0 -56.2L90.9 -131.7L94.6 -129.0ZM45.7 -52.6L102.4 -123.0L107.5 -118.5ZM36.1 -36.5L111.2 -115.0L113.8 -112.5ZM38.6 -33.2L119.5 -106.3L123.0 -102.3ZM54.8 -37.1L131.2 -91.6L133.8 -87.7ZM56.7 -32.2L138.3 -80.4L139.8 -77.9ZM61.7 -28.3L144.2 -69.4L146.7 -63.9ZM54.2 -19.1L150.3 -54.8L151.4 -51.6ZM52.3 -13.4L154.2 -42.6L155.7 -36.6ZM54.8 -8.6L157.7 -27.0L158.4 -22.7ZM63.2 -4.4L159.5 -12.8L159.7 -9.4Z" fill="#fff"/></svg></div>
-  <div class="bvAbre" title="Toque para começar"><svg viewBox="0 0 200 200">
-    <defs><radialGradient id="abSolG" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ff4a3d"/><stop offset="1" stop-color="#c8170f"/></radialGradient></defs>
-    <g class="abSol"><circle cx="100" cy="100" r="74" fill="url(#abSolG)"/></g>
-    <g class="abRiscos" stroke="#f4f4f2" stroke-linecap="round"><path d="M-60 60h70" stroke-width="2"/><path d="M190 150h80" stroke-width="3"/><path d="M-40 160h50" stroke-width="1.5"/></g>
-    <text class="abKan" x="100" y="102" text-anchor="middle" dominant-baseline="central" font-family="SC JP" font-size="108" lang="ja">車</text>
-    <text class="abRom" x="100" y="200" text-anchor="middle" font-family="SC Wide, Arial Black, sans-serif" font-size="13" letter-spacing="9">KURUMA</text>
-  </svg>
-  <p class="abTag">Seu planejador de compra e financiamento de carro, com taxas, combustível e contas em um só lugar.</p>
-  <small class="abDica">Toque em qualquer lugar para começar</small></div>
-  <div class="bvFlash" aria-hidden="true"></div>
-  <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <mask id="bvMask"><rect width="1600" height="900" fill="#fff"/>
-        <rect x="0" y="742" width="1600" height="9" fill="#000"/><rect x="0" y="774" width="1600" height="13" fill="#000"/><rect x="0" y="810" width="1600" height="17" fill="#000"/><rect x="0" y="850" width="1600" height="21" fill="#000"/></mask>
-    </defs>
-    <text x="-30" y="860" font-family="SC JP" font-size="760" fill="#151514" transform="skewX(-12)">車</text>
-    <g mask="url(#bvMask)"><circle class="bvSol" cx="1420" cy="700" r="250" fill="#e0261f"/></g>
-    <g fill="#e9e9e4">
-      <g class="vt" style="animation-duration:9s"><rect x="300" y="110" width="420" height="5" rx="2.5"/><rect x="1300" y="110" width="300" height="5" rx="2.5"/><rect x="1700" y="110" width="420" height="5" rx="2.5"/><rect x="2700" y="110" width="300" height="5" rx="2.5"/></g>
-      <g class="vt" style="animation-duration:6s;opacity:.85"><rect x="820" y="150" width="520" height="4" rx="2"/><rect x="40" y="150" width="260" height="4" rx="2"/><rect x="2220" y="150" width="520" height="4" rx="2"/><rect x="1440" y="150" width="260" height="4" rx="2"/></g>
-      <g class="vt" style="animation-duration:12s;opacity:.7"><rect x="120" y="760" width="560" height="3" rx="1.5"/><rect x="1000" y="760" width="380" height="3" rx="1.5"/><rect x="1520" y="760" width="560" height="3" rx="1.5"/><rect x="2400" y="760" width="380" height="3" rx="1.5"/></g>
-      <g class="vt" style="animation-duration:7.5s;fill:#f2b600"><rect x="560" y="800" width="300" height="6" rx="3"/><rect x="1960" y="800" width="300" height="6" rx="3"/></g>
-    </g>
-  </svg>
-  <div class="conteudo">
-    <div class="bvKanji" lang="ja">車</div>
-    <div class="bvNome"><span class="bvSolNome" aria-hidden="true"></span>KIRA<b class="bvGo" aria-hidden="true" lang="ja"><span>ゴー!!</span></b></div>
-    <div class="bvSub" lang="ja">クルマ</div>
-    <p class="bvTag">Seu planejador de compra e financiamento de carro, com taxas, combustível e contas em um só lugar.</p>
-    <button class="bvBtn" id="bvBtn" type="button">
-      <svg class="roda" viewBox="-50 -50 100 100" aria-hidden="true">
-        <circle r="48" fill="#1b1b1b"/><circle r="48" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="5 4"/>
-        <circle r="33" fill="#cfd2d6"/><circle r="33" fill="none" stroke="#f2b600" stroke-width="3"/>
-        <g fill="#8d939a">
-          <path d="M-5 -30 L5 -30 L3 -9 L-3 -9Z"/><path d="M-5 -30 L5 -30 L3 -9 L-3 -9Z" transform="rotate(72)"/><path d="M-5 -30 L5 -30 L3 -9 L-3 -9Z" transform="rotate(144)"/><path d="M-5 -30 L5 -30 L3 -9 L-3 -9Z" transform="rotate(216)"/><path d="M-5 -30 L5 -30 L3 -9 L-3 -9Z" transform="rotate(288)"/>
-        </g>
-        <circle r="10" fill="#d4211b"/><circle r="3.5" fill="#fff"/>
-      </svg>
-      <span class="txt">Começar</span>
-    </button>
+<div id="bv" class="nb" role="dialog" aria-modal="true" aria-label="Bem-vindo ao Kira">
+  <div class="nbSol" aria-hidden="true"></div>
+  <div class="nbTopo"><canvas class="nbK" width="1024" height="1024" role="img" aria-label="K pintado a pincel, com a cauda da Kira"></canvas><img class="nbNome" alt="Kira"></div>
+  <div class="nbCena">
+    <div class="nbLinha">
+      <div class="nbKiraSlot"><canvas class="nbKira" title="Toque na Kira"></canvas></div>
+      <div class="nbBalao" role="status" aria-live="polite"><div class="quem">Kira</div><div class="txt">Oi! Eu sou a Kira. Vamos ver se o carro dos seus sonhos cabe no bolso? 🚗</div></div>
+    </div>
+    <div class="nbCard">
+      <div class="nbRot">Qual carro você quer?</div>
+      <div class="nbChips"></div>
+      <label class="nbRot" for="nbPreco">Quanto ele custa, mais ou menos? <b class="nbPrecoV">R$ 120.000</b></label>
+      <input id="nbPreco" class="nbPreco" type="range" min="30000" max="300000" step="1000" value="120000">
+      <div class="nbDuas">
+        <div><div class="nbRot">Condição</div><div class="nbSeg nbSegC"><button type="button" data-v="0km" class="on">0 km</button><button type="button" data-v="semi">Seminovo</button></div></div>
+        <div><div class="nbRot">Entrada</div><div class="nbSeg nbSegE"><button type="button" data-v="0">0%</button><button type="button" data-v=".2" class="on">20%</button><button type="button" data-v=".3">30%</button><button type="button" data-v=".5">50%</button></div></div>
+      </div>
+      <label class="nbRot" for="nbSal">Seu salário líquido por mês</label>
+      <div class="nbSalW"><span>R$</span><input id="nbSal" class="nbSal" inputmode="numeric" autocomplete="off" placeholder="Ex.: 4.500"></div>
+      <div class="nbRes">Parcela estimada em 48x: <b class="nbParc">—</b></div>
+    </div>
+    <div class="nbAcoes"><button type="button" class="nbVai">Montar meu plano completo</button><button type="button" class="nbExpl">Só quero explorar o app</button><button type="button" class="nbEntrar">Entrar</button></div>
+    <p class="nbNota">Estimativa rápida com juros médios de financiamento e IOF. No plano completo eu uso as taxas dos bancos, IPVA, seguro e combustível da sua cidade.</p>
   </div>
+  <button type="button" class="nbPular">Pular</button>
   <div class="bvOpc"><label><input type="checkbox" id="bvSempre" checked> Mostrar esta tela ao abrir o app</label></div>
 </div>
 <div class="app">
@@ -3023,6 +3054,8 @@ function abrirCadastro(opc){ if($("perfilWiz")) return; const ano=new Date().get
   const r={nome:(S.perfil&&S.perfil.nome)||"", carros:[{nome:"",preco:null,cond:"seminovo",ano},{nome:"",preco:null,cond:"seminovo",ano},{nome:"",preco:null,cond:"seminovo",ano}], temUsado:null, usadoNome:"", usadoValor:null,
     guardado:null, decimo:null, ferias:null, salario:null, outraRenda:null, gastos:null, prazo:48, compra:proxMes(new Date().toISOString().slice(0,7),2),
     uf:(S.perfil&&S.perfil.generico&&S.local&&S.local.uf)||"", cidade:(S.perfil&&S.perfil.generico&&S.local&&S.local.cidade)||""};
+  /* veio da tela de abertura: já traz o carro, o preço e o salário que a pessoa digitou */
+  if(window.zwPreCad){ const p=window.zwPreCad; window.zwPreCad=null; r.carros[0]={nome:p.carro||"",preco:p.preco||null,cond:p.cond==="0km"?"novo":"seminovo",ano}; if(p.salario) r.salario=p.salario; }
   let passo=0; const P=6;
   const el=document.createElement("div"); el.id="perfilWiz"; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); document.body.appendChild(el);
   const din=v=>v==null?"":nf(v,2), num=x=>{ const v=parseBR(x); return v==null||!isFinite(v)?null:v; };
@@ -3067,6 +3100,8 @@ function abrirCadastro(opc){ if($("perfilWiz")) return; const ano=new Date().get
   desenha(); }
 window.zwAbrirCadastro=abrirCadastro;
 /* chamado pela nuvem: pessoa sem nenhum dado salvo e que não é o dono do app */
+/* o que a tela de abertura precisa saber do app (ela roda em outro script) */
+window.zwAbertura={novo:()=>SEM_DADOS&&!(S.editadoEm>0), fin:()=>S.fin||{}, pmt, chips:MODELOS_CHIPS, cadastro:o=>abrirCadastro(o)};
 window.zwPerfilNovo=function(){ const go=()=>{ if(document.getElementById("bv")){ setTimeout(go,400); return; } abrirCadastro(); }; go(); };
 /* ---- Dados: seu nome + perfil novo ---- */
 function montarPerfilDados(){ const d=document.querySelector('section.tab[data-tab="dados"]'); if(!d||$("perfilCard")) return;
@@ -3699,10 +3734,12 @@ function logoKuruma(x,ic){
       haste([[74,140],[130,92],[214,28]],26);
       haste([[90,128],[140,170],[220,230]],28);
       cab(112,128,.5,0); }
-    if(ic.kv===5){ /* K a pincel sem a cabeça: a perna de baixo é a cauda da Kira, vermelha com a ponta branca */
-      cauda([[56,128],[102,150],[146,180],[184,208],[214,226]],40);
-      haste([[60,26],[58,96],[58,166],[61,232]],34);
-      haste([[74,140],[130,92],[214,28]],26); }
+    if(ic.kv===5){ /* K a pincel sem a cabeça: a perna de baixo é a cauda da Kira, vermelha com a ponta branca (ic.so desenha uma parte só, para a abertura animada) */
+      const so=ic.so;
+      if(!so||so==="c") cauda([[56,128],[102,150],[146,180],[184,208],[214,226]],40);
+      if(!so||so==="h1") haste([[60,26],[58,96],[58,166],[61,232]],34);
+      if(!so||so==="h2") haste([[74,140],[130,92],[214,28]],26);
+      if(so==="s"){ seloPincel(x,...ic.selo); return; } if(so) return; }
     if(ic.kv===4){ /* raposa inteira: a cauda em pé faz a haste, a cabeça faz o braço de cima e o corpo esticado a perna */
       cauda([[70,234],[64,168],[64,100],[74,28]],44);
       haste([[86,136],[140,176],[214,226]],24,"#e5302a");
@@ -4525,48 +4562,151 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
 })();
 </script>
 <script>
-/* ===== Tela de boas-vindas ===== */
+/* ===== Tela de abertura: o K é pintado ao vivo, a cauda vira a Kira, e quem chega pela primeira vez já descobre se o carro cabe no bolso ===== */
 (function(){
   const bv0=document.getElementById("bv"); if(!bv0) return;
   const molde=bv0.cloneNode(true);
-  /* tocar no nome KURUMA abre a tela inicial de novo */
+  /* tocar no nome KIRA abre a tela inicial de novo */
   window.kurumaAbertura=function(){ if(document.getElementById("bv")) return; const n=molde.cloneNode(true); n.classList.remove("sai"); document.body.appendChild(n); inicia(n,true); };
   inicia(bv0,false);
   function inicia(bv,forcado){
   const KEY_BV="zweitwagen-bemvindo";
   let mostrar=true; try{ mostrar=localStorage.getItem(KEY_BV)!=="nao"; }catch(e){}
   let jaViu=false; try{ jaViu=sessionStorage.getItem(KEY_BV)==="1"; }catch(e){}
-  if(!forcado&&(!mostrar||jaViu)){ bv.remove(); return; }
-  { const ck=bv.querySelector("#bvSempre"); if(ck) ck.checked=mostrar; }
-  const btn=document.getElementById("bvBtn"), roda=btn.querySelector(".roda"), chk=document.getElementById("bvSempre");
-  chk.onchange=()=>{ try{ localStorage.setItem(KEY_BV, chk.checked?"sim":"nao"); }catch(e){} };
-  const reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let foi=false;
-  function fechar(){ if(bv.classList.contains("sai")) return; bv.classList.add("sai"); try{ sessionStorage.setItem(KEY_BV,"1"); }catch(e){} setTimeout(()=>bv.remove(),600); }
-  { const ab=bv.querySelector(".bvAbre"); if(ab) ab.addEventListener("click",fechar); document.addEventListener("keydown",function k(e){ if(e.key==="Enter"||e.key===" "||e.key==="Escape"){ document.removeEventListener("keydown",k); fechar(); } }); }
-  function fumaca(x,y,forte){ const p=document.createElement("i"); p.className="fumaca";
-    const s=(forte?2.6:1.8)+Math.random()*1.8, dx=-(60+Math.random()*(forte?220:120)), dy=-(10+Math.random()*50);
-    p.style.cssText=`left:${x+(Math.random()*10-5)}px;top:${y+(Math.random()*10-5)}px;--dx:${dx}px;--dy:${dy}px;--s:${s};--d:${(1.1+Math.random()*0.9).toFixed(2)}s`;
-    bv.appendChild(p); setTimeout(()=>p.remove(),2200); }
-  btn.onclick=()=>{
-    if(foi) return; foi=true;
-    setTimeout(()=>{ if(document.getElementById("bv")) fechar(); },2000);
-    if(reduz){ fechar(); return; }
-    btn.classList.add("vai"); bv.classList.add("decola");
-    const r0=btn.getBoundingClientRect(), marca=document.createElement("i"); marca.className="marcaPneu";
-    const t0=performance.now(); let ang=0, vel=0.4, ult=t0, ultF=0;
-    function quadro(t){ try{ quadro2(t); }catch(e){ fechar(); } }
-    function quadro2(t){
-      const dt=Math.min(40,t-ult); ult=t; const el=t-t0;
-      vel=Math.min(vel+dt*0.0028*(1+el/400), 3.2); ang+=vel*dt; roda.style.transform=`rotate(${ang}deg)`;
-      const r=roda.getBoundingClientRect(), cx=r.left+r.width*0.25, cy=r.bottom-4;
-      if(t-ultF>(el<650?55:22)){ ultF=t; fumaca(cx,cy,el>500); if(el>500) fumaca(cx-8,cy-6,true); }
-      if(el>650 && !marca.isConnected){ marca.style.cssText=`left:${r0.left-140}px;top:${r0.bottom-6}px;width:${r0.width*0.35+140}px`; bv.appendChild(marca); }
-      if(el<1500) requestAnimationFrame(quadro); else fechar();
-    }
-    requestAnimationFrame(quadro);
-  };
-  document.addEventListener("keydown",function k(e){ if(!document.getElementById("bv")){ document.removeEventListener("keydown",k); return; } if(e.key==="Escape"){ e.preventDefault(); fechar(); } else if(e.key==="Enter" && document.activeElement!==chk){ e.preventDefault(); btn.click(); } });
+  const API=window.zwAbertura||{}, novo=API.novo? API.novo() : true;
+  /* quem já usa o app pode desligar a abertura; quem está chegando sempre vê */
+  if(!forcado&&!novo&&(!mostrar||jaViu)){ bv.remove(); return; }
+  const q=s=>bv.querySelector(s), RMm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  { const ck=q("#bvSempre"); if(ck){ ck.checked=mostrar; ck.onchange=()=>{ try{ localStorage.setItem(KEY_BV, ck.checked?"sim":"nao"); }catch(e){} }; } }
+  if(novo) q(".bvOpc").hidden=true;
+  let fechado=false;
+  function fechar(depois){ if(fechado) return; fechado=true; bv.classList.add("sai"); try{ sessionStorage.setItem(KEY_BV,"1"); }catch(e){} setTimeout(()=>{ bv.remove(); if(depois) depois(); },550); }
+
+  /* ---------- 1. o K pintado ao vivo ---------- */
+  const cvK=q(".nbK"), xK=cvK.getContext("2d"), N=1024, E=N/256;
+  const camadaK=so=>{ const c=document.createElement("canvas"); c.width=c.height=N; const x=c.getContext("2d"); x.scale(E,E); try{ window.zwLogoK(x,{kv:5,so,selo:[204,128,22]}); }catch(e){} return c; };
+  const L={c:camadaK("c"),h1:camadaK("h1"),h2:camadaK("h2"),s:camadaK("s")};
+  const mascara=document.createElement("canvas"); mascara.width=mascara.height=N; const xm=mascara.getContext("2d");
+  /* o caminho de cada pincelada, a largura da "trilha" que vai revelando a tinta e quando ela é pintada (ms) */
+  const TR={ h1:{p:[[60,18],[58,96],[58,166],[61,240]],w:56,a:250,b:820},
+             h2:{p:[[70,144],[130,92],[220,22]],w:46,a:780,b:1250},
+             c:{p:[[52,126],[102,150],[146,180],[184,208],[222,232]],w:78,a:1220,b:1900} };
+  const comp=pts=>{ const seg=[]; let tot=0; for(let i=1;i<pts.length;i++){ const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); seg.push(d); tot+=d; } return {seg,tot}; };
+  Object.values(TR).forEach(t=>Object.assign(t,comp(t.p)));
+  const ponto=(t,u)=>{ let r=u*t.tot; for(let i=0;i<t.seg.length;i++){ if(r<=t.seg[i]){ const k=r/t.seg[i]; return [t.p[i][0]+(t.p[i+1][0]-t.p[i][0])*k, t.p[i][1]+(t.p[i+1][1]-t.p[i][1])*k, i]; } r-=t.seg[i]; } const l=t.p[t.p.length-1]; return [l[0],l[1],t.seg.length-1]; };
+  const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+  function revela(nome,u,giro){ const t=TR[nome], ly=L[nome];
+    if(u>=1&&!giro){ xK.drawImage(ly,0,0); return; } if(u<=0) return;
+    xm.clearRect(0,0,N,N); xm.globalCompositeOperation="source-over"; xm.save(); xm.scale(E,E); xm.lineCap="round"; xm.lineJoin="round"; xm.lineWidth=t.w; xm.strokeStyle="#000";
+    const fim=ponto(t,Math.min(1,u)); xm.beginPath(); xm.moveTo(...t.p[0]); for(let i=1;i<=fim[2];i++) xm.lineTo(...t.p[i]); xm.lineTo(fim[0],fim[1]); xm.stroke(); xm.restore();
+    xm.globalCompositeOperation="source-in"; xm.drawImage(ly,0,0); xK.drawImage(mascara,0,0); }
+  /* a cauda abana antes de virar a Kira (gira em volta da base, que fica atrás da haste) */
+  function cauda(ang){ xK.save(); xK.translate(58*E,128*E); xK.rotate(ang); xK.translate(-58*E,-128*E); xK.drawImage(L.c,0,0); xK.restore(); }
+  const poeira=[]; function poof(){ for(let i=0;i<26;i++){ const a=Math.random()*Math.PI*2, v=40+Math.random()*120; poeira.push({x:214,y:226,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,r:2+Math.random()*4,c:i%3?"#f4f4f2":"#e5302a",t:0}); } }
+  let tIni=0, fimPintura=false, poofFeito=false, selo0=0, nomeOn=false;
+  const T_SELO=1980, T_ABANA=2350, T_POOF=2950, T_FIM=3500;
+  function pintaK(agora){ if(!tIni) tIni=agora; const t=RMm||pulou? 99999 : agora-tIni;
+    xK.clearRect(0,0,N,N);
+    const u=n=>ease(Math.max(0,Math.min(1,(t-TR[n].a)/(TR[n].b-TR[n].a))));
+    /* ordem de cima para baixo: cauda atrás, haste, braço */
+    if(t>T_ABANA&&t<T_POOF+200){ const k=(t-T_ABANA)/(T_POOF+200-T_ABANA); cauda(Math.sin(k*Math.PI*5)*.09*(1-k*.6)); } else revela("c",u("c"));
+    revela("h1",u("h1")); revela("h2",u("h2"));
+    /* carimbo do selo: chega grande e assenta com um tranco */
+    if(t>=T_SELO){ const k=Math.min(1,(t-T_SELO)/260), s=1+(1-k)*(1-k)*1.2; xK.save(); xK.globalAlpha=Math.min(1,k*1.6); xK.translate(204*E,128*E); xK.scale(s,s); xK.translate(-204*E,-128*E); xK.drawImage(L.s,0,0); xK.restore();
+      if(!selo0&&k>=1){ selo0=1; if(!RMm&&!pulou) bv.animate([{transform:"translate(0,0)"},{transform:"translate(-3px,2px)"},{transform:"translate(2px,-2px)"},{transform:"translate(0,0)"}],{duration:160}); } }
+    if(t>=2150&&!nomeOn){ nomeOn=true; q(".nbNome").classList.add("on"); }
+    if(t>=T_POOF&&!poofFeito){ poofFeito=true; if(!RMm&&!pulou) poof(); }
+    if(poeira.length){ const dt=1/60; xK.save(); xK.scale(E,E); poeira.forEach(p=>{ p.t+=dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=160*dt; xK.globalAlpha=Math.max(0,1-p.t/.7); xK.fillStyle=p.c; xK.beginPath(); xK.arc(p.x,p.y,p.r*(1-p.t*.6),0,7); xK.fill(); }); xK.restore(); for(let i=poeira.length-1;i>=0;i--) if(poeira[i].t>.7) poeira.splice(i,1); }
+    if(t<T_FIM+800||poeira.length){ if(!fechado) requestAnimationFrame(pintaK); } else fimPintura=true; }
+
+  /* ---------- palavra KIRA a pincel ---------- */
+  try{ const p=window.zwPalavraPincel("KIRA",240); const im=q(".nbNome"); im.src=p.toDataURL("image/png"); im.style.aspectRatio=p.width+"/"+p.height; }catch(e){}
+
+  /* ---------- 3. a Kira que reage ao toque ---------- */
+  const cvKira=q(".nbKira");
+  let alvoX=0, alvoY=0, reacao="", reacaoAte=0, toques=[];
+  const humorBase={e:"acena"};
+  /* a Kira é criada só quando aparece (o módulo dela carrega depois deste script) */
+  let kira=null;
+  function criaKira(){ if(kira||!window.Kira) return; kira=window.Kira.cria(cvKira,{vista:"corpo",estado:humorBase.e,ajuste:(P)=>{
+    if(performance.now()>reacaoAte){ /* sem reação: os olhos e a cabeça seguem o dedo ou o mouse */
+      P.olhar=alvoX*4; P.olharY=alvoY*3.5; P.vira=Math.abs(alvoX)>.55? -alvoX*.35 : P.vira; } }}); }
+  function reage(est,ms){ if(!kira) return; kira.set(est); reacaoAte=performance.now()+ms; clearTimeout(reage._t); reage._t=setTimeout(()=>{ if(kira) kira.set(humorBase.e); },ms); }
+  bv.addEventListener("pointermove",e=>{ const r=cvKira.getBoundingClientRect(); if(!r.width) return; const cx=r.left+r.width/2, cy=r.top+r.height*.3;
+    alvoX=Math.max(-1,Math.min(1,(e.clientX-cx)/(innerWidth*.35))); alvoY=Math.max(-1,Math.min(1,(e.clientY-cy)/(innerHeight*.35))); });
+  cvKira.addEventListener("click",e=>{ e.stopPropagation(); const ag=performance.now(); toques=toques.filter(t=>ag-t<2500); toques.push(ag);
+    if(toques.length>=4){ toques=[]; reage("envergonhada",2600); fala("Ei, assim eu fico sem graça! 🙈","rubor",2600); }
+    else { reage("risada",1500); if(toques.length===1&&!temResultado) fala(["Hihi, faz cócegas!","Oi! 🦊","Tô aqui, tô aqui!"][Math.floor(Math.random()*3)],"",1500); } });
+
+  /* ---------- balão ---------- */
+  const balao=q(".nbBalao"), txtB=q(".nbBalao .txt");
+  let falaFixa={t:"",c:""}, tFala=0;
+  function fala(t,clima,ms){ txtB.innerHTML=t; if(window.zwClima) window.zwClima(balao,clima||""); clearTimeout(tFala);
+    if(ms) tFala=setTimeout(()=>{ txtB.innerHTML=falaFixa.t; if(window.zwClima) window.zwClima(balao,falaFixa.c); },ms); else falaFixa={t,c:clima||""}; }
+
+  /* ---------- 2. resultado em 10 segundos ---------- */
+  const brl=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
+  const num=v=>{ const t=String(v||"").replace(/[^\d,]/g,"").replace(",","."); const n=parseFloat(t); return isFinite(n)?n:0; };
+  const st={carro:"",preco:120000,cond:"0km",ent:.2,sal:0};
+  let temResultado=false;
+  const nomeCarro=()=>st.carro? "o "+st.carro : "esse carro";
+  function calcula(){
+    const F=API.fin? API.fin() : {}, tx=((F.taxa48||1.3)+(st.cond==="semi"?(F.spreadSemi||.15):0))/100, n=48;
+    const fin=st.preco*(1-st.ent)*1.03+900, parc=pmt(tx,n,fin);
+    return {parc, ratio:st.sal?parc/st.sal:0, tx, n, fin}; }
+  function pmt(r,n,pv){ return API.pmt? API.pmt(r,n,pv) : (r? pv*r/(1-Math.pow(1+r,-n)) : pv/n); }
+  function atualiza(){
+    q(".nbPrecoV").textContent=brl(st.preco);
+    const r=calcula(); q(".nbParc").textContent=brl(r.parc)+"/mês";
+    if(!st.sal){ temResultado=false; humorBase.e="curiosa"; if(kira&&performance.now()>reacaoAte) kira.set("curiosa");
+      fala(`Com ${Math.round(st.ent*100)}% de entrada, ${nomeCarro()} fica em uns <b>${brl(r.parc)} por mês</b> em 48x. Agora me diz: quanto você ganha por mês? 👇`,"ideia"); return; }
+    temResultado=true; const pc=Math.round(r.ratio*100);
+    let e,c,t;
+    if(r.ratio<=.2){ e="festa"; c="festa"; t=`<b>Cabe tranquilo!</b> 🎉 A parcela de <b>${brl(r.parc)}</b> é só <b>${pc}%</b> do seu salário. Bora planejar ${nomeCarro()}?`; }
+    else if(r.ratio<=.3){ e="feliz"; c="sol"; t=`<b>Cabe no bolso!</b> A parcela de <b>${brl(r.parc)}</b> é <b>${pc}%</b> do seu salário, dentro dos 30% que recomendo.`; }
+    else if(r.ratio<=.4){ e="preocupa"; c="nublado"; const alvo=st.sal*.3, ent2=Math.min(.7,ajusteEntrada(alvo)); t=`<b>Dá, mas aperta.</b> A parcela de <b>${brl(r.parc)}</b> leva <b>${pc}%</b> do seu salário.${ent2>st.ent+.01?` Com uns <b>${Math.ceil(ent2*20)*5}% de entrada</b> ela cai para perto de 30%.`:""}`; }
+    else { e="chora"; c="chuva"; const ent2=ajusteEntrada(st.sal*.3); t=`<b>Assim não cabe…</b> A parcela de <b>${brl(r.parc)}</b> leva <b>${pc}%</b> do seu salário.${ent2<.7?` Com uns <b>${Math.ceil(ent2*20)*5}% de entrada</b> ficaria perto de 30%.`:" Vamos achar um carro ou um plano que caiba?"}`; }
+    humorBase.e=e; if(kira&&performance.now()>reacaoAte) kira.set(e); fala(t,c); }
+  /* entrada (fração) que leva a parcela para o valor alvo, com a mesma taxa */
+  function ajusteEntrada(alvo){ const r=calcula(), fatorP=r.parc/(r.fin||1); const finAlvo=alvo/fatorP; return Math.max(0,1-(finAlvo-900)/1.03/st.preco); }
+  { const ch=q(".nbChips"); (API.chips||["VW Tera","Fiat Argo","Chevrolet Onix","Hyundai HB20"]).slice(0,8).forEach(m=>{ const b=document.createElement("button"); b.type="button"; b.textContent=m; b.onclick=()=>{ st.carro=st.carro===m?"":m; ch.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.textContent===st.carro)); atualiza(); if(st.carro) reage("piscadinha",900); }; ch.appendChild(b); }); }
+  q(".nbPreco").addEventListener("input",e=>{ st.preco=+e.target.value; atualiza(); });
+  q(".nbSegC").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; st.cond=b.dataset.v; q(".nbSegC").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); atualiza(); });
+  q(".nbSegE").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; st.ent=+b.dataset.v; q(".nbSegE").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); atualiza(); });
+  { const s=q(".nbSal"); s.addEventListener("input",()=>{ const d=s.value.replace(/\D/g,""); s.value=d?(+d).toLocaleString("pt-BR"):""; st.sal=num(s.value.replace(/\./g,"")); atualiza(); }); }
+  q(".nbVai").onclick=()=>{ window.zwPreCad={carro:st.carro,preco:st.preco,cond:st.cond==="semi"?"seminovo":"0km",salario:st.sal||null};
+    fechar(()=>{ if(!document.getElementById("kLogin")&&API.cadastro) API.cadastro(); }); };
+  q(".nbExpl").onclick=()=>fechar();
+  q(".nbEntrar").onclick=()=>fechar();
+
+  /* ---------- a sequência ---------- */
+  let pulou=false;
+  const topo=q(".nbTopo"), cena=q(".nbCena"), slot=q(".nbKiraSlot");
+  bv.classList.add(novo?"nbNovo":"nbVolta");
+  if(!novo){ const nm=(window.zwNome&&window.zwNome())||""; falaFixa={t:`Que bom te ver de novo${nm?", "+nm.split(" ")[0]:""}! 🦊`,c:"sol"}; txtB.innerHTML=falaFixa.t; }
+  /* começa com o K grande no meio da tela e depois sobe para o topo */
+  function centraTopo(){ const r=topo.getBoundingClientRect(); const alvoW=Math.min(innerWidth*.62,innerHeight*.46,380); const s=alvoW/r.width;
+    const dx=innerWidth/2-(r.left+r.width/2), dy=innerHeight*.46-(r.top+r.height/2); return `translate(${dx}px,${dy}px) scale(${s})`; }
+  function cenaFinal(){
+    if(fechado) return; criaKira(); bv.classList.add("nbFase2");
+    if(window.zwClima&&falaFixa.c) window.zwClima(balao,falaFixa.c);
+    if(novo){ atualiza(); fala("Oi! Eu sou a Kira! 🦊 Vamos ver se o carro dos seus sonhos cabe no bolso?","sol",2600); humorBase.e="acena"; if(kira) kira.set("acena"); setTimeout(()=>{ if(!st.sal&&kira&&performance.now()>reacaoAte) kira.set(humorBase.e="curiosa"); },2200); }
+    if(RMm||pulou){ topo.style.transform=""; return; }
+    const de=topo.style.transform; topo.style.transform=""; topo.animate([{transform:de},{transform:"none"}],{duration:650,easing:"cubic-bezier(.3,.9,.3,1)"});
+    /* a Kira sai da ponta da cauda e pula até o lugar dela */
+    const rk=cvK.getBoundingClientRect(), ponta=[rk.left+rk.width*214/256, rk.top+rk.height*226/256], rs=slot.getBoundingClientRect(), cx=rs.left+rs.width/2, cy=rs.top+rs.height/2;
+    const dx=ponta[0]-cx, dy=ponta[1]-cy;
+    slot.animate([{transform:`translate(${dx}px,${dy}px) scale(.15)`,opacity:0},{transform:`translate(${dx*.45}px,${dy*.45-120}px) scale(.8)`,opacity:1,offset:.55},{transform:"translate(0,0) scale(1.06)",offset:.85},{transform:"none"}],{duration:900,easing:"cubic-bezier(.3,.7,.4,1)"});
+    cena.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:500,delay:500,fill:"backwards"});
+  }
+  topo.style.transform=centraTopo();
+  requestAnimationFrame(pintaK);
+  const tPula=setTimeout(cenaFinal, RMm?50:T_POOF);
+  q(".nbPular").onclick=()=>{ if(bv.classList.contains("nbFase2")) return; pulou=true; clearTimeout(tPula); cenaFinal(); };
+  /* quem volta: tocar em qualquer lugar (fora dos botões) entra */
+  bv.addEventListener("click",e=>{ if(novo||!bv.classList.contains("nbFase2")||e.target.closest("button,input,label,.nbKira")) return; fechar(); });
+  document.addEventListener("keydown",function k(e){ if(!document.getElementById("bv")){ document.removeEventListener("keydown",k); return; } if(e.key==="Escape"){ e.preventDefault(); if(!bv.classList.contains("nbFase2")) q(".nbPular").click(); else fechar(); } });
+  addEventListener("resize",()=>{ if(!bv.classList.contains("nbFase2")) topo.style.transform=centraTopo(); });
   }
 })();
 /* ===== Kira — raposa cartoon (desenho original do Marco), em partes soltas para animar ===== */
@@ -5403,11 +5543,12 @@ window.Kira={cria,cabecaLogo,fundoSol,fundoPalco,estados:["parado","acena","fest
   /* ===== Clima do balão: o fundo do balão da Kira reage ao humor dela (confete e luzes de discoteca na festa, nuvens e chuva na tristeza…) ===== */
   const CLIMA={festa:"festa",danca:"festa",risada:"festa",dinheiro:"moedas",amor:"amor",orgulhosa:"brilho",praia:"praia",chora:"chuva",relax:"nublado",preocupa:"nublado",envergonhada:"rubor",brava:"tempestade",surpresa:"susto",susto:"susto",espirro:"susto",curiosa:"ideia",pensa:"ideia",bocejo:"noite",dorme:"noite",borboleta:"primavera",piscadinha:"sol",acena:"sol",feliz:"sol"};
   let climaRaf=0;
-  function climaBal(tipo){ cancelAnimationFrame(climaRaf); bal.dataset.clima=tipo||""; if(!tipo) return;
-    const cv=document.createElement("canvas"); cv.className="clima"; cv.setAttribute("aria-hidden","true"); bal.prepend(cv);
+  /* o clima pode ir em qualquer balão (o da Kira no canto ou o da tela de abertura) */
+  function climaEm(alvo,tipo,vivo){ cancelAnimationFrame(alvo._climaRaf||0); alvo.dataset.clima=tipo||""; const velho=alvo.querySelector(":scope>canvas.clima"); if(velho) velho.remove(); if(!tipo) return;
+    const cv=document.createElement("canvas"); cv.className="clima"; cv.setAttribute("aria-hidden","true"); alvo.prepend(cv);
     const x=cv.getContext("2d"), R=Math.random, PI2=Math.PI*2; let W=0,H=0,dpr=1, ps=[], t0=performance.now(), raio=0, proxRaio=1.2;
     const cores=["#ff3b5c","#ffb400","#2fbf71","#2f8fe0","#9b5cf0","#ff7ab8","#e5302a"];
-    const tam=()=>{ const w=bal.clientWidth, h=bal.clientHeight; if(w===W&&h===H) return; W=w; H=h; dpr=Math.min(2,devicePixelRatio||1); cv.width=W*dpr; cv.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); };
+    const tam=()=>{ const w=alvo.clientWidth, h=alvo.clientHeight; if(w===W&&h===H) return; W=w; H=h; dpr=Math.min(2,devicePixelRatio||1); cv.width=W*dpr; cv.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); };
     const nasce=()=>{ const n=Math.round(Math.max(1,W*H/9000)); ps=[];
       const add=(k,f)=>{ for(let i=0;i<k;i++) ps.push(f(i)); };
       if(tipo==="festa") add(26*n/3+10,()=>({x:R()*W,y:R()*H,vy:28+R()*40,vx:-10+R()*20,r:R()*PI2,vr:-4+R()*8,c:cores[R()*7|0],w:4+R()*4,h:2.5+R()*3}));
@@ -5452,8 +5593,10 @@ window.Kira={cria,cabecaLogo,fundoSol,fundoPalco,estados:["parado","acena","fest
       if(tipo==="ideia"){ x.font="800 15px system-ui"; ps.forEach(p=>{ p.y+=p.vy*dt; if(p.y<-14){ p.y=H+14; p.x=R()*W; } x.globalAlpha=.38; x.fillStyle=p.ch==="?"?"#2f8fe0":"#f2b600"; x.font=`800 ${p.s+4}px system-ui`; x.fillText(p.ch,p.x+Math.sin(t*1.5+p.f)*5,p.y); }); x.globalAlpha=1; }
       if(tipo==="primavera"){ ps.forEach(p=>{ p.y+=p.vy*dt; if(p.y>H+8){ p.y=-8; p.x=R()*W; } x.save(); x.translate(p.x+Math.sin(t*1.6+p.f)*10,p.y); x.rotate(t+p.f); x.globalAlpha=.75; x.fillStyle=p.c; x.beginPath(); x.ellipse(0,0,p.s,p.s*.55,0,0,PI2); x.fill(); x.restore(); }); x.globalAlpha=1; }
       if(tipo==="rubor"){ ps.forEach(p=>{ const s=p.s*(1+.12*Math.sin(t*2+p.f)); const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,s); g.addColorStop(0,"rgba(255,120,160,.28)"); g.addColorStop(1,"rgba(255,120,160,0)"); x.fillStyle=g; x.fillRect(p.x-s,p.y-s,s*2,s*2); }); }
-      if(!RM.matches&&bal.classList.contains("on")&&cv.isConnected) climaRaf=requestAnimationFrame(quadro); };
-    climaRaf=requestAnimationFrame(quadro); }
+      if(!RM.matches&&vivo()&&cv.isConnected) alvo._climaRaf=requestAnimationFrame(quadro); };
+    alvo._climaRaf=requestAnimationFrame(quadro); }
+  function climaBal(tipo){ climaEm(bal,tipo,()=>bal.classList.contains("on")); }
+  window.zwClima=(el,tipo)=>climaEm(el,tipo,()=>el.isConnected);
   function mostra(d,manter){ clearTimeout(tHide); if(atual&&atual.el!==d.el) atual.el.classList.remove("otto-alvo");
     atual=d; d.el.classList.add("otto-alvo"); if(window.zwTraduz){ try{ d={...d, tit:d.tit&&window.zwTraduz(d.tit), html:window.zwTraduz(d.html)}; }catch(_){} }
     bal.innerHTML=`<div class="quem">${d.quem||"Kira explica"}</div>${d.tit?`<div class="tit">${esc(d.tit)}</div>`:""}<div class="txt">${d.html}</div>${d.extra||""}`;
