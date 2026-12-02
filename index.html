@@ -3676,10 +3676,13 @@ function logoKuruma(x,ic){
       const perf=u=>w*(.35+.75*Math.pow(Math.sin(Math.min(1,u)*Math.PI*.8+.25),.8))*(u>.78?Math.max(.08,1-Math.pow((u-.78)/.22,1.5)*.92):1);
       const t=liso(y,pts,perf,"#e5302a"), n=t.c.length;
       for(let k=0;k<90;k++){ const i=1+Math.floor(rnd()*(n-3)), p=t.c[i], q=t.c[i+1], a=Math.atan2(q[1]-p[1],q[0]-p[0]), sg=rnd()<.5?-1:1, ww=perf(i/(n-1))/2*(.75+rnd()*.3), L=6+rnd()*9, aa=a+sg*(.35+rnd()*.35);
-        const bx=p[0]-Math.sin(a)*ww*sg, by=p[1]+Math.cos(a)*ww*sg, cor=i/(n-1)>.74?W:["#c41b14","#e5302a","#ff6a5c"][k%3];
+        const bx=p[0]-Math.sin(a)*ww*sg, by=p[1]+Math.cos(a)*ww*sg, cor=i/(n-1)>.74+(rnd()-.5)*.08?W:["#c41b14","#e5302a","#ff6a5c"][k%3];
         traco(y,[[bx-Math.cos(aa)*L*.6,by-Math.sin(aa)*L*.6],[bx,by],[bx+Math.cos(aa)*L*.4,by+Math.sin(aa)*L*.4]],u=>Math.max(.5,3.2*(1-u)),cor); }
       const k0=Math.floor(n*.74); y.save(); y.beginPath(); const LL=[],RR=[]; for(let i=k0;i<n;i++){ const a=t.c[Math.max(0,i-1)], b=t.c[Math.min(n-1,i+1)]; let dx=b[0]-a[0], dy=b[1]-a[1]; const d=Math.hypot(dx,dy)||1; const w2=perf(i/(n-1))/2*1.02; LL.push([t.c[i][0]-dy/d*w2,t.c[i][1]+dx/d*w2]); RR.push([t.c[i][0]+dy/d*w2,t.c[i][1]-dx/d*w2]); }
       y.moveTo(...LL[0]); LL.forEach(p=>y.lineTo(...p)); RR.reverse().forEach(p=>y.lineTo(...p)); y.closePath(); y.fillStyle=W; y.fill(); y.restore();
+      /* divisa macia: fios brancos invadindo o vermelho e vermelhos invadindo o branco */
+      for(let k=0;k<26;k++){ const u0=.69+rnd()*.06, i=Math.floor(u0*(n-1)), p=t.c[i], q=t.c[Math.min(n-1,i+1)], a=Math.atan2(q[1]-p[1],q[0]-p[0]), of=(rnd()-.5)*perf(u0)*.9, br=true, L=6+rnd()*7, d=-1;
+        traco(y,[[p[0]-Math.sin(a)*of,p[1]+Math.cos(a)*of],[p[0]-Math.sin(a)*of+Math.cos(a)*L*d,p[1]+Math.cos(a)*of+Math.sin(a)*L*d]],u=>Math.max(.4,2.6*(1-u)),br?W:"#e5302a"); }
       y.globalAlpha=.55; for(let k=0;k<24;k++){ const i=1+Math.floor(rnd()*(n-3)*.7), p=t.c[i], q=t.c[i+1], a=Math.atan2(q[1]-p[1],q[0]-p[0]), of=(rnd()-.5)*perf(i/(n-1))*.7; traco(y,[[p[0]-Math.sin(a)*of,p[1]+Math.cos(a)*of],[p[0]-Math.sin(a)*of+Math.cos(a)*14,p[1]+Math.cos(a)*of+Math.sin(a)*14]],u=>Math.max(.4,2.4*(1-u)),"#c41b14"); } y.globalAlpha=1; });
     if(ic.kv===1){ /* K com cabeça e cauda: haste branca, braço de cima termina na cabeça da Kira, perna de baixo é a cauda */
       haste([[70,30],[68,90],[67,160],[70,228]],30);
@@ -3694,6 +3697,10 @@ function logoKuruma(x,ic){
       haste([[74,140],[130,92],[214,28]],26);
       haste([[90,128],[140,170],[220,230]],28);
       cab(112,128,.5,0); }
+    if(ic.kv===5){ /* K a pincel sem a cabeça: a perna de baixo é a cauda da Kira, vermelha com a ponta branca */
+      cauda([[56,128],[102,150],[146,180],[184,208],[214,226]],40);
+      haste([[60,26],[58,96],[58,166],[61,232]],34);
+      haste([[74,140],[130,92],[214,28]],26); }
     if(ic.kv===4){ /* raposa inteira: a cauda em pé faz a haste, a cabeça faz o braço de cima e o corpo esticado a perna */
       cauda([[70,234],[64,168],[64,100],[74,28]],44);
       haste([[86,136],[140,176],[214,226]],24,"#e5302a");
@@ -3740,7 +3747,7 @@ function drawIcon(semFundo,cheio){
   const S=512, cv=document.createElement("canvas"); cv.width=cv.height=S; const x=cv.getContext("2d"); x.scale(S/256,S/256);
   if(!semFundo){ x.fillStyle="#0b0b0b"; if(cheio){ x.fillRect(0,0,256,256); } else { x.beginPath(); x.roundRect(8,8,240,240,54); x.fill(); x.lineWidth=2; x.strokeStyle="#2a2a2a"; x.stroke(); } }
   /* ícone de tela cheia (maskable) precisa de margem segura: desenha um pouco menor */
-  const e= cheio? .76 : 1; x.save(); x.translate(128,128); x.scale(e,e); x.translate(-128,-128); logoKuruma(x, semFundo? null : {kv:3, selo:[204,128,22]}); x.restore();
+  const e= cheio? .76 : 1; x.save(); x.translate(128,128); x.scale(e,e); x.translate(-128,-128); logoKuruma(x, semFundo? null : {kv:5, selo:[204,128,22]}); x.restore();
   return cv.toDataURL("image/png");
 }
 function palavraPincel(txt,H){
