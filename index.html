@@ -4607,7 +4607,7 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
   const L={c:camadaK("c"),h1:camadaK("h1"),h2:camadaK("h2"),s:camadaK("s")};
   const mascara=document.createElement("canvas"); mascara.width=mascara.height=N; const xm=mascara.getContext("2d");
   /* o caminho de cada pincelada, a largura da "trilha" que vai revelando a tinta e quando ela é pintada (ms) */
-  const D0=450; /* o carrinho passa primeiro, depois o pincel começa */
+  const D0=0;
   const TR={ h1:{p:[[60,18],[58,96],[58,166],[61,240]],w:56,a:250+D0,b:820+D0},
              h2:{p:[[70,144],[130,92],[220,22]],w:46,a:780+D0,b:1250+D0},
              c:{p:[[52,126],[102,150],[146,180],[184,208],[222,232]],w:78,a:1220+D0,b:1900+D0} };
@@ -4644,7 +4644,7 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
   /* ---------- palavra KIRA a pincel ---------- */
   try{ const p=window.zwPalavraPincel("KIRA",240); const im=q(".nbNome"); im.src=p.toDataURL("image/png"); im.style.aspectRatio=p.width+"/"+p.height; }catch(e){}
 
-  /* ---------- efeitos de fundo: estrada e carro, linhas de velocidade, respingos de tinta, onda do carimbo, poeira, pétalas e moedas ---------- */
+  /* ---------- efeitos de fundo: linhas de velocidade, respingos de tinta, onda do carimbo, poeira, pétalas e moedas ---------- */
   const cvFx=q(".nbFx"), xf=cvFx.getContext("2d"); let FW=0, FH=0, fdpr=1;
   const fxTam=()=>{ const w=innerWidth, h=innerHeight; if(w===FW&&h===FH) return; FW=w; FH=h; fdpr=Math.min(2,devicePixelRatio||1); cvFx.width=w*fdpr; cvFx.height=h*fdpr; xf.setTransform(fdpr,0,0,fdpr,0,0); };
   const FX={gotas:[],ondas:[],brilhos:[],linhas:[],petalas:[],moedas:[]};
@@ -4658,29 +4658,13 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
   for(let i=0;i<12;i++) FX.petalas.push({x:R(),y:R(),v:.02+R()*.03,f:R()*6,s:4+R()*4,c:R()<.5?"#ffb3cf":"#ffd6e6"});
   for(let i=0;i<7;i++) FX.moedas.push({x:R(),y:1+R(),v:.03+R()*.04,f:R()*6,s:5+R()*4});
   const estrela=(x,y,s,a,c)=>{ xf.globalAlpha=a; xf.fillStyle=c; xf.beginPath(); for(let k=0;k<8;k++){ const r=k%2?s*.32:s, an=k*Math.PI/4; xf.lineTo(x+Math.cos(an)*r,y+Math.sin(an)*r); } xf.fill(); xf.globalAlpha=1; };
-  /* carrinho em silhueta (de lado), desenhado com caminho simples */
-  function carro(x,y,s,giro){ xf.save(); xf.translate(x,y); xf.scale(s,s); xf.fillStyle="#f4f4f2";
-    xf.beginPath(); xf.moveTo(-50,-6); xf.quadraticCurveTo(-49,-17,-36,-19); xf.lineTo(-20,-21); xf.quadraticCurveTo(-8,-34,10,-34); xf.lineTo(22,-34); xf.quadraticCurveTo(34,-33,42,-21); xf.quadraticCurveTo(52,-19,52,-9); xf.lineTo(52,-2); xf.lineTo(-50,-2); xf.closePath(); xf.fill();
-    xf.fillStyle="#0b0b0b"; xf.beginPath(); xf.moveTo(-14,-21); xf.quadraticCurveTo(-4,-30,8,-30); xf.lineTo(8,-21); xf.closePath(); xf.moveTo(12,-21); xf.lineTo(12,-30); xf.lineTo(21,-30); xf.quadraticCurveTo(30,-29,36,-21); xf.closePath(); xf.fill();
-    [-30,32].forEach(rx=>{ xf.fillStyle="#0b0b0b"; xf.beginPath(); xf.arc(rx,-2,10,0,7); xf.fill(); xf.fillStyle="#f4f4f2"; xf.beginPath(); xf.arc(rx,-2,7,0,7); xf.fill(); xf.save(); xf.translate(rx,-2); xf.rotate(giro); xf.fillStyle="#e0261f"; xf.fillRect(-1.5,-6,3,12); xf.fillRect(-6,-1.5,12,3); xf.restore(); });
-    xf.fillStyle="#f2b600"; xf.fillRect(47,-14,5,4); xf.restore(); }
-  let fxIni=0, fxAnt=0, estradaU=0;
-  const T_ESTRADA=[0,650], T_CARRO=[250,1350];
+  let fxIni=0, fxAnt=0;
   function quadroFx(agora){ if(!bv.isConnected) return; fxTam(); if(!fxIni){ fxIni=agora; fxAnt=agora; }
     const t=agora-fxIni, dt=Math.min(.05,(agora-fxAnt)/1000); fxAnt=agora; const fase2=bv.classList.contains("nbFase2");
     xf.clearRect(0,0,FW,FH);
     /* linhas de velocidade: rápidas na abertura, bem lentas depois */
     const vel=fase2? .06 : 1;
     FX.linhas.forEach(l=>{ l.x-=l.v*vel*dt*(FW>700?1.2:1); if(l.x*FW+l.l<0){ l.x=1+R()*.3; l.y=R(); } xf.globalAlpha=l.a*(fase2?.6:1); xf.fillStyle="#f4f4f2"; xf.beginPath(); xf.roundRect(l.x*FW,l.y*FH,l.l,l.w,l.w/2); xf.fill(); }); xf.globalAlpha=1;
-    /* estrada pintada a pincel na parte de baixo e o carrinho cruzando a tela */
-    if(!fase2&&!pulou){ const yE=FH*.86;
-      estradaU=Math.min(1,Math.max(0,(t-T_ESTRADA[0])/(T_ESTRADA[1]-T_ESTRADA[0])));
-      if(estradaU>0){ xf.strokeStyle="rgba(244,244,242,.85)"; xf.lineCap="round"; xf.lineWidth=5; xf.beginPath(); xf.moveTo(-10,yE+4); xf.quadraticCurveTo(FW*.5,yE-6,(FW+20)*estradaU,yE+3); xf.stroke();
-        xf.strokeStyle="rgba(242,182,0,.75)"; xf.lineWidth=2.5; xf.setLineDash([18,16]); xf.beginPath(); xf.moveTo(-10,yE+14); xf.lineTo((FW+20)*estradaU,yE+13); xf.stroke(); xf.setLineDash([]); }
-      if(t>T_CARRO[0]&&t<T_CARRO[1]+400){ const u=Math.min(1,(t-T_CARRO[0])/(T_CARRO[1]-T_CARRO[0])), e2=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2, cx=-90+(FW+180)*e2, sc=Math.min(1.1,Math.max(.7,FW/700));
-        for(let k=1;k<6;k++){ xf.globalAlpha=.18/k; xf.fillStyle="#f4f4f2"; xf.fillRect(cx-60*sc-k*24,yE-22*sc+k*3,22,2); } xf.globalAlpha=1;
-        carro(cx,yE-1,sc,t/40);
-        if(R()<.5) FX.gotas.push({x:cx-48*sc,y:yE-2,vx:-60-R()*80,vy:-20-R()*30,r:2+R()*3,c:"rgba(200,200,200,.6)",t:0,vida:.5}); } }
     /* no fundo da segunda parte: pétalas caindo e moedinhas subindo, bem de leve */
     if(fase2&&!RMm){ const tt=t/1000;
       FX.petalas.forEach(p=>{ p.y+=p.v*dt; if(p.y>1.05){ p.y=-.05; p.x=R(); } const x=p.x*FW+Math.sin(tt*1.2+p.f)*24, y=p.y*FH; xf.save(); xf.translate(x,y); xf.rotate(tt+p.f); xf.globalAlpha=.55; xf.fillStyle=p.c; xf.beginPath(); xf.ellipse(0,0,p.s,p.s*.55,0,0,7); xf.fill(); xf.restore(); });
