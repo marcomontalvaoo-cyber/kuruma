@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Koban">
+<meta name="apple-mobile-web-app-title" content="Kira">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Planejador de compra e financiamento de carro, com taxas, combustível e contas em um só lugar.">
@@ -16,10 +16,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script src="kuruma-nuvem.js?v=5c3d728d23"></script>
+<script src="kuruma-nuvem.js?v=aa2e962c76"></script>
 
 <meta name="theme-color" content="#ffffff">
-<title>Koban</title>
+<title>Kira</title>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "notifications", "menu-bar"]}</script>
 <script>
 try{ document.documentElement.dataset.pelo=localStorage.getItem("zweitwagen-pelo")||"laranja"; document.documentElement.dataset.olhos=localStorage.getItem("zweitwagen-olhos")||"escuro"; if(!localStorage.getItem("kuruma-raposa")){ localStorage.setItem("kuruma-raposa","1"); document.documentElement.dataset.pelo="laranja"; if(document.documentElement.dataset.olhos==="vermelho") document.documentElement.dataset.olhos="ambar"; } }catch(e){}
@@ -969,7 +969,7 @@ section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top
   <div id="ottoBal" role="status"></div>
   <button id="ottoAv" type="button" title="Kira — clique para ver a explicação desta aba" aria-label="Kira, ajudante do app"></button>
 </div>
-<div id="bv" role="dialog" aria-modal="true" aria-label="Bem-vindo ao Koban">
+<div id="bv" role="dialog" aria-modal="true" aria-label="Bem-vindo ao Kira">
   <div class="bvFoco" aria-hidden="true"><svg viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice"><path d="M49.6 -0.3L160.0 -3.9L160.0 1.6ZM58.7 4.1L159.7 9.1L159.4 13.3ZM57.5 9.1L158.2 23.6L157.8 26.3ZM46.1 12.2L155.0 39.6L154.3 42.4ZM61.9 22.3L151.0 52.8L150.0 55.7ZM55.6 25.2L147.1 62.9L144.3 69.1ZM48.0 27.9L140.0 77.4L136.5 83.4ZM55.2 37.2L133.8 87.8L131.6 91.0ZM37.8 30.8L125.3 99.6L122.8 102.6ZM35.1 36.0L113.5 112.7L109.8 116.3ZM35.1 42.3L104.1 121.5L100.2 124.7ZM27.9 38.4L95.5 128.4L92.6 130.5ZM27.8 48.9L80.7 138.1L77.3 140.1ZM23.9 51.6L68.9 144.4L65.3 146.0ZM20.8 59.2L54.7 150.4L51.2 151.6ZM15.0 56.7L44.1 153.8L37.8 155.5ZM8.7 52.2L29.8 157.2L22.9 158.4ZM5.7 55.7L19.3 158.8L13.4 159.4ZM0.8 57.7L3.6 160.0L0.9 160.0ZM-6.0 64.1L-12.5 159.5L-17.6 159.0ZM-10.1 52.6L-27.4 157.6L-32.9 156.6ZM-15.7 57.8L-39.8 155.0L-44.2 153.8ZM-24.4 64.2L-54.6 150.4L-58.9 148.7ZM-20.3 42.9L-66.0 145.8L-71.1 143.3ZM-35.3 60.3L-78.1 139.6L-83.5 136.5ZM-31.3 45.5L-88.3 133.4L-92.9 130.3ZM-35.8 44.4L-99.2 125.5L-101.8 123.5ZM-33.0 34.0L-109.2 116.9L-113.5 112.7ZM-39.3 34.0L-119.6 106.3L-122.4 103.0ZM-39.7 26.9L-131.1 91.7L-133.7 87.9ZM-58.3 33.5L-137.1 82.4L-140.2 77.0ZM-48.1 21.6L-145.1 67.5L-146.9 63.5ZM-63.0 23.3L-148.8 58.8L-151.2 52.3ZM-48.3 13.7L-153.5 45.3L-154.4 41.8ZM-56.7 10.6L-156.8 32.0L-157.7 26.9ZM-45.9 4.5L-159.0 17.7L-159.5 13.2ZM-59.6 0.3L-159.9 4.3L-160.0 -2.6ZM-58.1 -5.5L-159.5 -12.5L-159.0 -17.8ZM-46.5 -8.5L-157.9 -25.6L-156.7 -32.1ZM-64.5 -18.1L-154.9 -40.2L-153.2 -46.1ZM-52.3 -18.8L-151.1 -52.7L-150.1 -55.5ZM-42.9 -20.3L-145.2 -67.1L-144.0 -69.7ZM-43.5 -24.4L-140.5 -76.6L-138.5 -80.2ZM-38.2 -25.7L-133.6 -88.1L-131.8 -90.7ZM-42.5 -34.5L-125.0 -99.8L-123.3 -101.9ZM-42.3 -43.6L-112.6 -113.7L-110.3 -115.9ZM-35.3 -41.3L-105.6 -120.2L-102.5 -122.9ZM-38.9 -53.8L-96.6 -127.6L-90.9 -131.7ZM-28.9 -49.9L-81.5 -137.7L-78.9 -139.2ZM-23.7 -48.8L-71.6 -143.1L-68.2 -144.7ZM-16.4 -47.1L-54.0 -150.6L-51.5 -151.5ZM-14.2 -56.9L-40.2 -154.9L-37.1 -155.7ZM-8.0 -46.0L-29.9 -157.2L-25.1 -158.0ZM-4.5 -66.6L-13.7 -159.4L-8.1 -159.8ZM-0.5 -54.8L-3.2 -160.0L0.1 -160.0ZM5.8 -58.5L12.7 -159.5L18.7 -158.9ZM8.6 -50.6L23.7 -158.2L29.8 -157.2ZM18.4 -63.9L41.4 -154.5L47.4 -152.8ZM22.6 -59.6L55.0 -150.3L58.3 -149.0ZM23.1 -49.4L66.5 -145.5L68.9 -144.4ZM25.5 -46.1L75.7 -140.9L79.0 -139.1ZM40.0 -56.2L90.9 -131.7L94.6 -129.0ZM45.7 -52.6L102.4 -123.0L107.5 -118.5ZM36.1 -36.5L111.2 -115.0L113.8 -112.5ZM38.6 -33.2L119.5 -106.3L123.0 -102.3ZM54.8 -37.1L131.2 -91.6L133.8 -87.7ZM56.7 -32.2L138.3 -80.4L139.8 -77.9ZM61.7 -28.3L144.2 -69.4L146.7 -63.9ZM54.2 -19.1L150.3 -54.8L151.4 -51.6ZM52.3 -13.4L154.2 -42.6L155.7 -36.6ZM54.8 -8.6L157.7 -27.0L158.4 -22.7ZM63.2 -4.4L159.5 -12.8L159.7 -9.4Z" fill="#fff"/></svg></div>
   <div class="bvAbre" title="Toque para começar"><svg viewBox="0 0 200 200">
     <defs><radialGradient id="abSolG" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ff4a3d"/><stop offset="1" stop-color="#c8170f"/></radialGradient></defs>
@@ -997,7 +997,7 @@ section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top
   </svg>
   <div class="conteudo">
     <div class="bvKanji" lang="ja">車</div>
-    <div class="bvNome"><span class="bvSolNome" aria-hidden="true"></span>KOBAN<b class="bvGo" aria-hidden="true" lang="ja"><span>ゴー!!</span></b></div>
+    <div class="bvNome"><span class="bvSolNome" aria-hidden="true"></span>KIRA<b class="bvGo" aria-hidden="true" lang="ja"><span>ゴー!!</span></b></div>
     <div class="bvSub" lang="ja">クルマ</div>
     <p class="bvTag">Seu planejador de compra e financiamento de carro, com taxas, combustível e contas em um só lugar.</p>
     <button class="bvBtn" id="bvBtn" type="button">
@@ -1016,7 +1016,7 @@ section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top
 </div>
 <div class="app">
 <aside>
-  <div class="brand"><img id="brandIco" alt="" width="58" height="58"><div><b class="marca" aria-label="Koban"><span class="sol" aria-hidden="true"></span>KOBAN</b><span class="jp" lang="ja" title="小判 (koban) = a antiga moeda de ouro do Japão">小判</span><span>Planejador de compra e financiamento</span></div></div>
+  <div class="brand"><img id="brandIco" alt="" width="58" height="58"><div><b class="marca" aria-label="Kira"><span class="sol" aria-hidden="true"></span>KIRA</b><span class="jp" lang="ja" title="小判 = a antiga moeda de ouro do Japão">小判</span><span>Planejador de compra e financiamento</span></div></div>
   <nav id="nav"></nav>
   <div class="side-foot">
     <div id="installBox"></div>
@@ -1026,7 +1026,7 @@ section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top
 </aside>
 <main id="main">
 <header class="topbar">
-  <div class="tb-brand"><img id="mIco" alt="" width="44" height="44"><div class="tbNome"><b class="marca mini"><span class="sol" aria-hidden="true"></span>KOBAN</b><span class="tbJp" lang="ja" title="yume no kuruma e — rumo ao carro dos sonhos">夢の車へ</span></div></div>
+  <div class="tb-brand"><img id="mIco" alt="" width="44" height="44"><div class="tbNome"><b class="marca mini"><span class="sol" aria-hidden="true"></span>KIRA</b><span class="tbJp" lang="ja" title="yume no kuruma e — rumo ao carro dos sonhos">夢の車へ</span></div></div>
   <div class="tb-info"><div class="ticker" aria-label="Taxas de juros"><div class="trilha" id="tbTrilha"></div></div><div class="ticker fixo" aria-label="Preços de combustível"><div class="trilha" id="tbTrilha2"></div></div></div>
   <div class="tb-r">
     <div class="zoom" role="group" aria-label="Zoom da tela"><button id="zMenos" title="Diminuir (Ctrl −)">A−</button><button id="zValor" title="Voltar a 100% (Ctrl 0)">100%</button><button id="zMais" title="Aumentar (Ctrl +)">A+</button></div><button class="btn pri sm" id="btnBCTop"><span class="spin">↻</span><span class="lbl"> Atualizar dados</span></button></div>
@@ -1497,7 +1497,7 @@ section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top
     </ul>
   </div>
 </section>
-<p class="avisoErro" role="note">⚠️ O Koban pode cometer erros. Ele é um projetor/simulador de financiamento, feito com base nas taxas dos bancos e nas ferramentas usadas pelas financeiras. Os valores reais podem mudar: confirme sempre a proposta com o banco ou a loja antes de fechar negócio.</p>
+<p class="avisoErro" role="note">⚠️ O Kira pode cometer erros. Ele é um projetor/simulador de financiamento, feito com base nas taxas dos bancos e nas ferramentas usadas pelas financeiras. Os valores reais podem mudar: confirme sempre a proposta com o banco ou a loja antes de fechar negócio.</p>
 </main>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Navegação principal">
@@ -2561,7 +2561,7 @@ function rReserva(R){ const el=$("resRes"); if(!el) return; const alvo=(S.reserv
 /* ---------- 8) RELATÓRIO (imprimir / PDF) ---------- */
 function gerarRelatorio(){ const R=calc(), c=R.c, C=R.C, ct=custoTotal(c,R), d=new Date();
   const melhorProp=(()=>{ const cs=S.propostas.map(propCalc).filter(x=>x.pmt>0&&x.fin>0); return cs.length? cs.reduce((a,b)=>b.i<a.i?b:a):null; })();
-  $("relatorio").innerHTML=`<h1>Koban · 小判</h1><p>Relatório de ${d.toLocaleDateString("pt-BR")}</p>
+  $("relatorio").innerHTML=`<h1>Kira · 小判</h1><p>Relatório de ${d.toLocaleDateString("pt-BR")}</p>
    <h2>Carro escolhido</h2>${split("Carro",esc(c.nome))+split("Preço fechado",fm(c.preco))+(c.fipe?split("FIPE",fm(c.fipe)):"")+split("Entrada",fm(R.ent))}
    <h2>Financiamento</h2>${split("Valor financiado (com IOF e tarifas)",fm(C.financiado))+split("Parcelas",`${R.n} × ${fm(C.parcela)}`)+split("Taxa",`${nf(R.taxa)}% a.m.`)+split("CET",`${nf(C.cetAA*100,2)}% a.a.`)+split("Total pago",fm(R.ent+C.total))}
    <h2>Orçamento do mês</h2>${split("Renda da casa",fm(R.sal+(S.renda.irmao||0)))+split("Contas fixas",fm(R.casa))+split("Carro (parcela, IPVA, seguro, manutenção)",fm(R.carroMes))+split("Sobra",fm(R.sobra))+split("Com a renda do app",fm(R.sobraApp))}
@@ -2730,7 +2730,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.classList&
     glAgenda(); };
   const nf0=novosFull; novosFull=function(){ montarNovos2(); nf0(); }; }
 /* ---- alertas de mudança: FIPE e taxas (Kira se surpreende e o app avisa no computador) ---- */
-function avisoMudanca(txt){ mikaR("surpresa","Opa, mudou!",txt); try{ if(DK&&perms.notifications==="granted") DK.notification.show({body:"Koban: "+txt}).catch(()=>{}); }catch(e){} }
+function avisoMudanca(txt){ mikaR("surpresa","Opa, mudou!",txt); try{ if(DK&&perms.notifications==="granted") DK.notification.show({body:"Kira: "+txt}).catch(()=>{}); }catch(e){} }
 const fipeFoto=()=>{ const o={}; try{ fipeAlvos().forEach(k=>{ const A=fipeAlvo(k); if(A&&A.obj.fipe) o[k]=[A.curto,A.obj.fipe]; }); }catch(e){} return o; };
 function comparaFipe(antes){ const ds=[]; for(const k in antes){ const A=fipeAlvo(k), v=A&&A.obj.fipe; if(v&&Math.abs(v/antes[k][1]-1)>=0.01) ds.push(`${antes[k][0]} ${v>antes[k][1]?"subiu":"caiu"} ${fm0(Math.abs(v-antes[k][1]))} na FIPE (agora ${fm0(v)})`); }
   if(ds.length) avisoMudanca(ds.join(" · ")+"."); }
@@ -2853,12 +2853,12 @@ async function baixarArquivo(nome,texto,tipo){
 async function baixarAgenda(){ const R=calc(), c=R.c, dia=Math.min(Math.max(1,S.fin.diaVenc||10),28), ev=[], p2=v=>String(v).padStart(2,"0"), stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
   const add=(y,m,d,tit,desc,uid)=>{ const dt=`${y}${p2(m+1)}${p2(d)}`, nx=new Date(y,m,d+1), dt2=`${nx.getFullYear()}${p2(nx.getMonth()+1)}${p2(nx.getDate())}`;
     ev.push(["BEGIN:VEVENT",`UID:${uid}@kuruma`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${dt}`,`DTEND;VALUE=DATE:${dt2}`,`SUMMARY:${tit}`,`DESCRIPTION:${desc}`,"BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${tit}`,"TRIGGER:-P2D","END:VALARM","END:VEVENT"].join("\r\n")); };
-  R.com.forEach(r=>{ if(S.fin.pagos[r.m]) return; const d=addM(S.fin.primeira,r.m-1); add(d.y,d.m,dia,`Parcela ${r.m}/${R.com.length} do ${c.nome} — ${fm(r.total)}`,`Koban: parcela ${r.m} do financiamento.`,`parc-${c.id}-${r.m}`); });
-  const iM=S.comprado.ipvaMes, nI=ipvaN(c); if(iM){ for(let k=0;k<nI;k++){ const d=addM(iM,k); add(d.y,d.m,10,`IPVA ${k+1}/${nI} — ${fm(ipvaAno(c)/nI)}`,"Koban: confira a data exata no calendário da Sefaz do seu estado.",`ipva-${c.id}-${iM}-${k}`); } }
+  R.com.forEach(r=>{ if(S.fin.pagos[r.m]) return; const d=addM(S.fin.primeira,r.m-1); add(d.y,d.m,dia,`Parcela ${r.m}/${R.com.length} do ${c.nome} — ${fm(r.total)}`,`Kira: parcela ${r.m} do financiamento.`,`parc-${c.id}-${r.m}`); });
+  const iM=S.comprado.ipvaMes, nI=ipvaN(c); if(iM){ for(let k=0;k<nI;k++){ const d=addM(iM,k); add(d.y,d.m,10,`IPVA ${k+1}/${nI} — ${fm(ipvaAno(c)/nI)}`,"Kira: confira a data exata no calendário da Sefaz do seu estado.",`ipva-${c.id}-${iM}-${k}`); } }
   /* licenciamento anual (mesmo mês da 1ª parcela do IPVA) e revisão a cada 12 meses, pelos próximos 5 anos */
-  if(iM) for(let k=0;k<5;k++){ const d=addM(iM,12*k); add(d.y,d.m,20,"Licenciamento anual do "+c.nome,"Koban: pague o licenciamento (CRLV) no Detran do seu estado. O prazo exato depende do final da placa.",`lic-${c.id}-${iM}-${k}`); }
-  { const em=(S.comprado.em||new Date().toISOString().slice(0,10)).slice(0,7); for(let k=1;k<=5;k++){ const d=addM(em,12*k); add(d.y,d.m,15,"Revisão anual do "+c.nome,"Koban: revisão de 12 meses (ou pela quilometragem do manual, o que vier primeiro). Revisão em dia mantém a garantia.",`rev-${c.id}-${em}-${k}`); } }
-  const txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Koban//PT-BR","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n");
+  if(iM) for(let k=0;k<5;k++){ const d=addM(iM,12*k); add(d.y,d.m,20,"Licenciamento anual do "+c.nome,"Kira: pague o licenciamento (CRLV) no Detran do seu estado. O prazo exato depende do final da placa.",`lic-${c.id}-${iM}-${k}`); }
+  { const em=(S.comprado.em||new Date().toISOString().slice(0,10)).slice(0,7); for(let k=1;k<=5;k++){ const d=addM(em,12*k); add(d.y,d.m,15,"Revisão anual do "+c.nome,"Kira: revisão de 12 meses (ou pela quilometragem do manual, o que vier primeiro). Revisão em dia mantém a garantia.",`rev-${c.id}-${em}-${k}`); } }
+  const txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Kira//PT-BR","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n");
   const msg=await baixarArquivo("kuruma-agenda.ics",txt,"text/calendar"); const m=$("icsMsg"); if(m) m.textContent=msg+(iM?"":" (sem IPVA: informe o mês da 1ª parcela).");
   mikaR("piscadinha","Agenda pronta!",`${ev.length} lembretes no arquivo. Abra ele no celular ou no computador para entrar no seu calendário. 📅`); }
 /* ---- conquistas ---- */
@@ -2878,7 +2878,7 @@ const CONQ=[
   ["estilista","🛍️","Estilista","Comprou o primeiro acessório da Kira",()=>Object.keys(S.conq.comprados||{}).length>0],
   ["quitado","👑","Livre de dívidas","Pagou todas as parcelas",R=>R.com.length>0&&R.com.every(r=>S.fin.pagos[r.m])]];
 const ITENS=[ // id, nome, lugar, custo em G
-  ["laco","Laço vermelho","cabeca",20],["bone","Boné do Koban","cabeca",40],["faixa","Faixa de piloto","cabeca",40],["sol","Óculos de sol","rosto",50],
+  ["laco","Laço vermelho","cabeca",20],["bone","Boné do Kira","cabeca",40],["faixa","Faixa de piloto","cabeca",40],["sol","Óculos de sol","rosto",50],
   ["redondo","Óculos redondos","rosto",50],["palha","Chapéu de palha","cabeca",60],["gorro","Gorro de lã","cabeca",60],["fones","Fones de ouvido","cabeca",80],
   ["coracao","Óculos de coração","rosto",80],["cartola","Cartola de mágica","cabeca",100],["coroa","Coroa de campeã","cabeca",150]];
 const PONTOS={tour:10,explorador:20,fipe:30,meta:50,proposta:30,negociador:80,perguntas:40,reserva:100,pista:60,diario:50,garagem:150,parcela:40,quitado:500,estilista:20};
@@ -2891,7 +2891,7 @@ function conqMigra(){ const C=S.conq; if(!C.comprados) C.comprados={}; if(!C.equ
 window.zwRender=()=>{ try{ render(); }catch(e){} };
 window.zwAplicaVisual=()=>{ try{ conqMigra(); aplicaVisual(); }catch(e){} };
 /* pelagens e olhos da Kira (grátis): [valor, nome, cor da bolinha, título da reação, frase da reação] */
-var PELOS=[["laranja","Vermelha","#e5302a","Raposa clássica!","A cor do ícone do Koban. 🦊"],["ruiva","Ruiva","#f2781c","Ruivinha!","Laranja de raposa de verdade. 🍂"],["amarela","Amarela","#f2a91e","Amarelinha!","Brilhando feito moeda de ouro. ✨"],["marrom","Chocolate","#8f5632","Cor de chocolate!","Docinha e discreta. 🍫"],["preta","Preta","#3b3640","Raposa negra!","Misteriosa e elegante. 🖤"],["cinza","Prateada","#9aa3ad","Raposa prateada!","Chique, cor de prata. 🩶"],["branca","Branca","#f4efe8","Raposa do ártico!","Branquinha como a neve. ❄️ Que tal olhos com heterocromia?"],["rosa","Rosa","#f489b4","Rosinha!","Fofa demais, né? 🌸"],["azul","Azul","#3f80d6","Raposa azul!","Cor de céu de fim de tarde. 💙"],["roxa","Roxa","#8a5cd0","Raposa roxa!","Mística e cheia de estilo. 💜"]];
+var PELOS=[["laranja","Vermelha","#e5302a","Raposa clássica!","A cor do ícone do app. 🦊"],["ruiva","Ruiva","#f2781c","Ruivinha!","Laranja de raposa de verdade. 🍂"],["amarela","Amarela","#f2a91e","Amarelinha!","Brilhando feito moeda de ouro. ✨"],["marrom","Chocolate","#8f5632","Cor de chocolate!","Docinha e discreta. 🍫"],["preta","Preta","#3b3640","Raposa negra!","Misteriosa e elegante. 🖤"],["cinza","Prateada","#9aa3ad","Raposa prateada!","Chique, cor de prata. 🩶"],["branca","Branca","#f4efe8","Raposa do ártico!","Branquinha como a neve. ❄️ Que tal olhos com heterocromia?"],["rosa","Rosa","#f489b4","Rosinha!","Fofa demais, né? 🌸"],["azul","Azul","#3f80d6","Raposa azul!","Cor de céu de fim de tarde. 💙"],["roxa","Roxa","#8a5cd0","Raposa roxa!","Mística e cheia de estilo. 💜"]];
 var OLHOS=[["escuro","Escuros","#120403"],["vermelho","Vermelhos","#e3202a"],["azul","Azuis","#2f8fe0"],["gelo","Azul-gelo","#a6e6ff","Olhos de gelo!"],["turquesa","Turquesa","#1fc7b6"],["verde","Verdes","#3fb56a"],["ambar","Âmbar","#f0a22e"],["mel","Mel","#c8862a"],["dourado","Dourados","#f6c443","Brilham como moeda. 🪙"],["rosa","Rosa","#ff6fae"],["violeta","Violeta","#9b5cf0"],["hetero","Azul e âmbar","linear-gradient(90deg,#2f8fe0 50%,#f0a22e 50%)","Heterocromia: um olho azul e outro âmbar. 💙🧡"],["hetero2","Verde e violeta","linear-gradient(90deg,#3fb56a 50%,#9b5cf0 50%)","Heterocromia: um olho verde e outro violeta. 💚💜"]];
 function aplicaVisual(){ const C=S.conq; try{ window.mikaAcessorio&&window.mikaAcessorio(C.equip.cabeca||"",C.equip.rosto||""); }catch(e){}
   const H=document.documentElement; H.dataset.pelo=PELOS.some(p=>p[0]===C.pelo)?C.pelo:"laranja"; H.dataset.olhos=OLHOS.some(o=>o[0]===C.olhos)?C.olhos:"escuro"; try{ localStorage.setItem("zweitwagen-pelo",H.dataset.pelo); localStorage.setItem("zweitwagen-olhos",H.dataset.olhos); }catch(e){} }
@@ -3028,7 +3028,7 @@ function abrirCadastro(opc){ if($("perfilWiz")) return; const ano=new Date().get
   const din=v=>v==null?"":nf(v,2), num=x=>{ const v=parseBR(x); return v==null||!isFinite(v)?null:v; };
   const campo=(rot,id,val,ph,tipo)=>`<label class="pwF">${rot}<input id="${id}" class="${tipo==="money"?"num":""}" inputmode="${tipo==="money"?"decimal":"text"}" value="${esc(val??"")}" placeholder="${esc(ph||"")}"></label>`;
   function corpo(){ switch(passo){
-    case 0: return `<h2>Bem-vindo ao Koban! 🦊</h2><p>Eu sou a Kira. Em 6 passos rapidinhos eu monto o <b>seu</b> planejador de compra de carro.</p>${campo("Como você quer ser chamado?","pwNome",r.nome,"Seu nome ou apelido")}<div class="pwLinha"><label class="pwF">Seu estado<select id="pwUF">${window.zwUfOpts?window.zwUfOpts(r.uf):""}</select></label><label class="pwF">Sua cidade<input id="pwCid" list="dlPwCid" value="${esc(r.cidade)}" placeholder="Comece a digitar" autocomplete="off"><datalist id="dlPwCid"></datalist></label></div><p class="pwNota">📍 Com o estado e a cidade eu acerto o IPVA, o seguro, as lojas perto de você e o combustível.</p><p class="pwNota">🔒 Seus dados ficam só na sua conta, separados dos de qualquer outra pessoa.</p>`;
+    case 0: return `<h2>Bem-vindo ao app Kira! 🦊</h2><p>Eu sou a Kira, a raposinha que dá nome ao app. Em 6 passos rapidinhos eu monto o <b>seu</b> planejador de compra de carro.</p>${campo("Como você quer ser chamado?","pwNome",r.nome,"Seu nome ou apelido")}<div class="pwLinha"><label class="pwF">Seu estado<select id="pwUF">${window.zwUfOpts?window.zwUfOpts(r.uf):""}</select></label><label class="pwF">Sua cidade<input id="pwCid" list="dlPwCid" value="${esc(r.cidade)}" placeholder="Comece a digitar" autocomplete="off"><datalist id="dlPwCid"></datalist></label></div><p class="pwNota">📍 Com o estado e a cidade eu acerto o IPVA, o seguro, as lojas perto de você e o combustível.</p><p class="pwNota">🔒 Seus dados ficam só na sua conta, separados dos de qualquer outra pessoa.</p>`;
     case 1: return `<h2>Quais carros você quer simular?</h2><p>Até 3. Toque num modelo para preencher, depois ajuste o nome e o preço.</p><div class="pwChips">${MODELOS_CHIPS.map(m=>`<button type="button" data-mod="${esc(m)}">${esc(m)}</button>`).join("")}</div><datalist id="dlModelos">${MODELOS.map(m=>`<option value="${esc(m)}">`).join("")}</datalist>
       ${r.carros.map((c,i)=>`<div class="pwCarro"><b>${i+1}º carro${i?" (opcional)":""}</b>${campo("Modelo e versão","pwCn"+i,c.nome,"Ex.: VW Polo Track 1.0 2024").replace("<input ",'<input list="dlModelos" ')}<div class="pwLinha">${campo("Preço (R$)","pwCp"+i,din(c.preco),"Ex.: 75.000","money")}<label class="pwF">Novo ou usado?<select id="pwCc${i}"><option value="seminovo"${c.cond==="seminovo"?" selected":""}>Seminovo</option><option value="novo"${c.cond==="novo"?" selected":""}>0 km</option></select></label>${campo("Ano","pwCa"+i,c.ano,"","text")}</div></div>`).join("")}<p class="pwNota">Não achou o seu? Digite qualquer modelo. Não sabe o preço exato? Coloque um valor aproximado: depois dá para buscar na Tabela FIPE e ver anúncios perto de você.</p>`;
     case 2: return `<h2>Você tem um carro para vender ou dar na troca?</h2><div class="pwSimNao"><button type="button" data-usado="1" class="${r.temUsado===true?"on":""}">Sim, tenho</button><button type="button" data-usado="0" class="${r.temUsado===false?"on":""}">Não tenho</button></div>
@@ -3045,7 +3045,7 @@ function abrirCadastro(opc){ if($("perfilWiz")) return; const ano=new Date().get
     if(passo===5){ r.compra=v("pwM")||r.compra; r.prazo=parseInt(v("pwP"))||48; } }
   function erro(){ if(passo===0&&!r.uf) return "Escolha o seu estado."; if(passo===1&&!r.carros.some(c=>c.nome&&c.preco>0)) return "Coloque pelo menos um carro com o preço.";
     if(passo===2&&r.temUsado==null) return "Escolha Sim ou Não."; if(passo===4&&!(r.salario>0)) return "Coloque seu salário (pode ser aproximado)."; return ""; }
-  function desenha(){ el.innerHTML=`<div class="pwCaixa"><div class="pwTopo"><img alt="" src="${drawIcon(true)}" width="40" height="40"><div><b>KOBAN</b><span lang="ja">夢の車へ</span></div>
+  function desenha(){ el.innerHTML=`<div class="pwCaixa"><div class="pwTopo"><img alt="" src="${drawIcon(true)}" width="40" height="40"><div><b>KIRA</b><span lang="ja">夢の車へ</span></div>
       <div class="pwPassos">${Array.from({length:P},(_,i)=>`<i class="${i<=passo?"on":""}"></i>`).join("")}</div></div>
       <div class="pwCorpo">${corpo()}<p class="pwErro" id="pwErro"></p></div>
       <div class="pwPe">${passo?`<button type="button" class="btn" id="pwVolta">← Voltar</button>`:(opc&&opc.cancelavel?`<button type="button" class="btn" id="pwCancela">Cancelar</button>`:"<span></span>")}<button type="button" class="btn pri" id="pwVai">${passo<P-1?"Próximo →":"Montar meu planejador ✨"}</button></div></div>`;
@@ -3072,7 +3072,7 @@ window.zwPerfilNovo=function(){ const go=()=>{ if(document.getElementById("bv"))
 function montarPerfilDados(){ const d=document.querySelector('section.tab[data-tab="dados"]'); if(!d||$("perfilCard")) return;
   d.querySelector(":scope > h1").insertAdjacentHTML("afterend",`<div class="card" id="perfilCard" style="margin-bottom:16px"><h2>Seu perfil</h2>
     <div class="fields"><label class="f">Seu nome (a Kira usa para te cumprimentar)<input data-p="perfil.nome" data-t="text" placeholder="Seu nome ou apelido"></label></div>
-    <p class="small muted" style="margin:10px 0 0">Cada pessoa que abre o Koban com a própria conta tem um histórico só dela: carros, entrada, renda e conquistas.</p>
+    <p class="small muted" style="margin:10px 0 0">Cada pessoa que abre o Kira com a própria conta tem um histórico só dela: carros, entrada, renda e conquistas.</p>
     <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn sm" id="btnPerfilNovo">↺ Começar um perfil do zero</button><span class="small muted" id="perfilMsg"></span></div></div>`); }
 document.addEventListener("click",e=>{ const b=e.target.closest("#btnPerfilNovo"); if(!b) return;
   if(!b.dataset.conf){ b.dataset.conf="1"; b.textContent="Confirmar: apagar meus dados e recomeçar?"; b.classList.add("pri"); $("perfilMsg").textContent="Uma cópia dos dados atuais fica guardada neste aparelho."; clearTimeout(b._t); b._t=setTimeout(()=>{ delete b.dataset.conf; b.textContent="↺ Começar um perfil do zero"; b.classList.remove("pri"); $("perfilMsg").textContent=""; },5000); return; }
@@ -3364,17 +3364,17 @@ function rTestes(){ const el=$("testeRes"); if(!el) return; const T=testesContas
 document.addEventListener("click",async e=>{
   if(e.target.closest("[data-irprop]")){ showTab("prop"); return; }
   if(e.target.closest("#btnAvParc")){ const p=await pedeAvisos(); if(p==="granted"){ S.avisoParc=true; save(); const b=$("btnAvParc"); if(b){ b.textContent="🔔 Avisos ligados"; b.disabled=true; } mikaR("piscadinha","Avisos ligados!","Vou te avisar 3 dias antes de cada parcela vencer e no dia. 🦊"); }
-    else if(p==="sem") mikaR("envergonhada","Sem avisos aqui","Este navegador não deixa mandar avisos. No celular, instale o Koban na tela inicial e tente de novo."); return; }
+    else if(p==="sem") mikaR("envergonhada","Sem avisos aqui","Este navegador não deixa mandar avisos. No celular, instale o Kira na tela inicial e tente de novo."); return; }
   if(e.target.closest("#appIniciar")){ S.app.inicio=hojeISO(); save(); render();
     mikaR("danca","Bora rodar! 🚗💨",`A partir de hoje (${dataBR(S.app.inicio)}) eu acompanho a sua meta. No fim do expediente eu pergunto quanto você ganhou. Se quiser, ligue os avisos no 🔔.`); return; }
   if(e.target.closest("#appPausar")){ const b=e.target.closest("#appPausar"); if(!b.dataset.conf){ b.dataset.conf=1; b.textContent="Toque de novo para confirmar"; setTimeout(()=>{ b.dataset.conf=""; b.textContent="Desfazer início"; },4000); return; }
     S.app.inicio=""; save(); render(); mikaR("piscadinha","Tudo bem","Voltei para o modo de planejamento. Quando estiver pronto, é só tocar em Iniciar. 🦊"); return; }
   if(e.target.closest("#metaAvisos")){ const p=await pedeAvisos(); if(p==="granted"){ S.metaApp.avisos=true; save(); render(); mikaR("piscadinha","Avisos ligados!","Vou te avisar quando estiver perto ou longe da meta do mês. 🦊"); }
-    else if(p==="sem") mikaR("envergonhada","Sem avisos aqui","Este navegador não deixa mandar avisos. No celular, instale o Koban na tela inicial e tente de novo.");
+    else if(p==="sem") mikaR("envergonhada","Sem avisos aqui","Este navegador não deixa mandar avisos. No celular, instale o Kira na tela inicial e tente de novo.");
     else render(); }
 });
 
-/* ---- pergunta do fim do dia: 15 min depois do fim do expediente, o Koban pergunta o ganho do dia ---- */
+/* ---- pergunta do fim do dia: 15 min depois do fim do expediente, o Kira pergunta o ganho do dia ---- */
 try{
 Object.assign(NOVO_DEF,{ fimDia:{hora:"23:30", ativo:true, pulos:{}} });
 const FD=()=>{ if(!S.fimDia) S.fimDia={hora:"23:30",ativo:true,pulos:{}}; if(!S.fimDia.pulos) S.fimDia.pulos={}; return S.fimDia; };
@@ -3517,7 +3517,7 @@ function cifraoPincel(S){
   return cv;
 }
 function cifrao(x,cx,cy,r){
-  /* o cifrão do Koban, a pincel: pequeno, branco, no canto de baixo à direita do sol */
+  /* o cifrão do Kira, a pincel: pequeno, branco, no canto de baixo à direita do sol */
   try{ const c=cifraoPincel(256), t=r*.34; x.save(); x.shadowColor="rgba(60,0,0,.35)"; x.shadowBlur=3; x.shadowOffsetY=1;
     x.drawImage(c,cx+r*.78-t/2,cy+r*.46-t/2,t,t); x.restore(); }catch(e){}
 }
@@ -3542,7 +3542,7 @@ function ensoPincel(S,cor){
   x.restore(); return cv;
 }
 function logoKuruma(x,ic){
-  /* logo do Koban, numa caixa 256x256: a Kira pintada a pincel (pelo, orelhas, máscara branca, olhos felizes) + selo redondo 小判 carimbado */
+  /* logo do Kira, numa caixa 256x256: a Kira pintada a pincel (pelo, orelhas, máscara branca, olhos felizes) + selo redondo 小判 carimbado */
   let sd=7; const rnd=()=>{ sd=(sd*16807)%2147483647; return (sd-1)/2147483646; };
   const cr=(p0,p1,p2,p3,t)=>{ const t2=t*t,t3=t2*t; return [0,1].map(i=>.5*((2*p1[i])+(-p0[i]+p2[i])*t+(2*p0[i]-5*p1[i]+4*p2[i]-p3[i])*t2+(-p0[i]+3*p1[i]-3*p2[i]+p3[i])*t3)); };
   function traco(x,pts,larg,cor){ const P=[pts[0],...pts,pts[pts.length-1]], c=[], N=40;
@@ -3570,7 +3570,9 @@ function logoKuruma(x,ic){
   const T=(y,pts,w,cor,e,sa)=>traco(y,pts,P(w,e||.06,sa||.82),cor);
   function seloPincel(x,cx,cy,r){ camada(x,y=>{ y.fillStyle=BK; y.beginPath(); y.arc(cx,cy,r+6,0,7); y.fill(); });
     camada(x,y=>{ const t=enso(y,cx,cy,r*.62,r*.78,RED,-1.6,4.6); y.fillStyle=RED; y.beginPath(); y.arc(cx,cy,r*.7,0,7); y.fill(); });
-    camada(x,y=>{ y.fillStyle=W; y.textAlign="center"; y.textBaseline="middle"; y.font=`900 ${r*.62}px "Noto Serif CJK JP","Noto Serif CJK TC",serif`; y.fillText("小",cx,cy-r*.3); y.fillText("判",cx,cy+r*.32);
+    camada(x,y=>{ /* $ pintado a pincel dentro do selo: o S em um traço só e o risco vertical atravessando */ const w=r*.2;
+      T(y,[[cx+r*.3,cy-r*.36],[cx+r*.02,cy-r*.48],[cx-r*.28,cy-r*.34],[cx-r*.14,cy-r*.06],[cx+r*.14,cy+r*.06],[cx+r*.3,cy+r*.32],[cx,cy+r*.48],[cx-r*.32,cy+r*.36]],w,W,.06,.86);
+      T(y,[[cx+r*.02,cy-r*.66],[cx,cy],[cx-r*.02,cy+r*.66]],w*.55,W,.1,.86);
       y.globalCompositeOperation="destination-out"; for(let k=0;k<30;k++){ y.globalAlpha=.3+rnd()*.5; y.lineWidth=.6+rnd(); y.beginPath(); const a=rnd()*6.3; y.moveTo(cx+Math.cos(a)*rnd()*r,cy+Math.sin(a)*rnd()*r); y.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r); y.stroke(); } }); }
 
   const RD2="#a8150e", RL="#ef3a2e";
@@ -3771,12 +3773,13 @@ function palavraPincel(txt,H){
     B:[[[[24,14],[28,28],[29,82],[27,128],[24,150]],u=>u<.08?20+u*110:u>.82?28-(u-.82)*110:29-u*2,[25,20,12,9,-.5],.55,7],
        [[[30,18],[70,14],[94,30],[94,56],[72,74],[38,78]],u=>u<.1?12+u*80:u>.85?20-(u-.85)*90:22,null,.5,5],
        [[[38,78],[82,80],[108,102],[104,132],[78,148],[32,150]],u=>u<.1?14+u*80:u>.85?Math.max(.6,24*(1-(u-.85)/.15)):24,null,.55,7]],
+    I:[[[[34,14],[38,28],[40,80],[38,128],[34,150]],u=>u<.08?20+u*110:u>.82?28-(u-.82)*110:29-u*2,[36,20,12,9,-.5],.55,8]],
     N:[[[[22,150],[24,110],[24,50],[25,16]],u=>u<.1?14+u*80:24-u*4,null,.5,5],
        [[[26,16],[52,62],[78,108],[100,150]],u=>u<.1?18+u*60:u>.85?Math.max(.6,26*(1-(u-.85)/.15)):26,[26,18,11,9,-.4],.55,7],
        [[[100,148],[102,96],[102,44],[100,14]],u=>u<.08?12+u*80:u>.82?Math.max(.6,20*(1-(u-.82)/.18)):20,null,.55,6]]
   };
-  const W=128, esp=10, n=txt.length, s=H/160;
-  const cv=document.createElement("canvas"); cv.width=Math.ceil((n*W+(n-1)*esp+12)*s); cv.height=H; const x=cv.getContext("2d");
+  const W=128, esp=10, n=txt.length, s=H/160, LW=ch=>ch==="I"?74:W, tot=[...txt].reduce((a,ch)=>a+LW(ch),0);
+  const cv=document.createElement("canvas"); cv.width=Math.ceil((tot+(n-1)*esp+12)*s); cv.height=H; const x=cv.getContext("2d");
   let sd=11; const rnd=()=>{ sd=(sd*16807)%2147483647; return (sd-1)/2147483646; };
   const cr=(p0,p1,p2,p3,t)=>{ const t2=t*t,t3=t2*t; return [0,1].map(i=>.5*((2*p1[i])+(-p0[i]+p2[i])*t+(2*p0[i]-5*p1[i]+4*p2[i]-p3[i])*t2+(-p0[i]+3*p1[i]-3*p2[i]+p3[i])*t3)); };
   function traco(pts,larg){
@@ -3799,7 +3802,7 @@ function palavraPincel(txt,H){
     x.restore();
   }
   x.scale(s,s); x.fillStyle="#fff";
-  [...txt].forEach((ch,i)=>{ const L=LET[ch]; if(!L) return; x.save(); x.translate(4+i*(W+esp),4); x.scale(.95,.95);
+  let px=4; [...txt].forEach((ch,i)=>{ const L=LET[ch], x0=px; px+=LW(ch)+esp; if(!L) return; x.save(); x.translate(x0,4); x.scale(.95,.95);
     L.forEach(([pts,larg,gota,ini,fios])=>{ const t=traco(pts,larg); if(gota){ x.beginPath(); x.ellipse(...gota,0,7); x.fill(); } kasure(t,ini,fios); });
     x.restore(); });
   return cv;
@@ -3853,9 +3856,9 @@ document.addEventListener("click",e=>{ const m=e.target.closest("b.marca"); if(!
   try{ if(typeof fechaSheet==="function") fechaSheet(); }catch(_){} try{ const t=tabsOrdenadas()[0]; showTab(t?t[0]:"painel"); }catch(_){ try{ showTab("painel"); }catch(__){} } });
 function marcaPincel(){
   /* troca o texto "KURUMA" das marcas da interface pela escrita em pincel; a cor vem do tema (máscara sobre currentColor) */
-  try{ const cv=palavraPincel("KOBAN",120), url=cv.toDataURL("image/png"), ar=(cv.width/cv.height).toFixed(4);
+  try{ const cv=palavraPincel("KIRA",120), url=cv.toDataURL("image/png"), ar=(cv.width/cv.height).toFixed(4);
     document.querySelectorAll("b.marca").forEach(b=>{ if(b.querySelector(".mpincel")) return;
-      [...b.childNodes].forEach(n=>{ if(n.nodeType===3) n.remove(); }); b.setAttribute("aria-label","Koban"); b.classList.add("emPincel");
+      [...b.childNodes].forEach(n=>{ if(n.nodeType===3) n.remove(); }); b.setAttribute("aria-label","Kira"); b.classList.add("emPincel");
       const sp=document.createElement("span"); sp.className="mpincel"; sp.setAttribute("aria-hidden","true");
       sp.style.cssText="aspect-ratio:"+ar+";-webkit-mask-image:url("+url+");mask-image:url("+url+")"; b.appendChild(sp); });
   }catch(e){}
@@ -3867,7 +3870,7 @@ function abrePincel(){
     const NS="http://www.w3.org/2000/svg", img=(cls,url,x,y,w,h)=>{ const i=document.createElementNS(NS,"image"); i.setAttribute("class",cls); i.setAttribute("href",url); i.setAttribute("x",x); i.setAttribute("y",y); i.setAttribute("width",w); i.setAttribute("height",h); return i; };
     const lado=180; sv.appendChild(img("abKpin",drawIcon(true),100-lado/2,100-lado/2-4,lado,lado));
     { const g=sv.querySelector(".abSol"); if(g) g.style.display="none"; }
-    const p=palavraPincel("KOBAN",120), h=17, w=h*p.width/p.height;
+    const p=palavraPincel("KIRA",120), h=17, w=h*p.width/p.height;
     sv.appendChild(img("abRpin",p.toDataURL("image/png"),100-w/2,186,w,h));
     sv.classList.add("comPincel");
   }catch(e){}
@@ -3895,7 +3898,7 @@ async function setTray(){
   if(perms["menu-bar"]!=="granted") return;
   const p=proxParcela();
   const title= p? `${fm0(p.r.total)} · ${String(p.venc.getDate()).padStart(2,"0")}/${String(p.venc.getMonth()+1).padStart(2,"0")}` : "Quitado ✓";
-  const menu=[{label:"Abrir Koban",click:()=>DK.window.show().catch(()=>{})}];
+  const menu=[{label:"Abrir Kira",click:()=>DK.window.show().catch(()=>{})}];
   if(p) menu.push({label:`Parcela ${p.r.m}: ${fm(p.r.total)} — vence ${dm(p.venc)}`,enabled:false},{label:`Marcar parcela ${p.r.m} como paga`,click:()=>{ S.fin.pagos[p.r.m]=true; save(); render(); setTray(); lembrete(); }});
   await fontesIcone(); DK.tray.set({icon:drawTray(),iconIsTemplate:true,title,toolTip:p?`Próxima parcela: ${dm(p.venc)}`:"Financiamento quitado",menu}).catch(()=>{});
 }
@@ -3946,7 +3949,7 @@ async function pedirPerms(){
 }
 document.addEventListener("click",async e=>{
   const id=e.target.id;
-  if(id==="btnInstall"||id==="btnInstall2"){ try{ const r=await DK0.install.request(); if(r==="installed"){ deskState="installed"; $("deskInfo").textContent="Instalado! Abra o app “Koban” no seu computador."; $("installBox").textContent="App instalado ✓"; } }catch(err){} }
+  if(id==="btnInstall"||id==="btnInstall2"){ try{ const r=await DK0.install.request(); if(r==="installed"){ deskState="installed"; $("deskInfo").textContent="Instalado! Abra o app “Kira” no seu computador."; $("installBox").textContent="App instalado ✓"; } }catch(err){} }
   if(id==="btnPerm"||id==="btnPerm2") pedirPerms();
   if(id==="btnManage"){ try{ await DK.permissions.manage(); perms=await DK.permissions.state(); if(perms["full-access"]==="granted"&&!fileOn) await loadFromFile(); setTray(); lembrete(); deskUI(); }catch(err){} }
   if(id==="btnFolder"){ DK.shell.openPath(DIR).catch(()=>{}); }
@@ -3995,7 +3998,7 @@ async function curlBaixar(url,nome,extra,maxSeg){
   const seg=maxSeg||45;
   const tmp=(await DK.os.tmpdir()).replace(/\\/g,"/"), win=(await DK.os.platform())==="win32";
   const cfg=tmp+"/zweitwagen-curl-"+nome+".txt", out=tmp+"/zweitwagen-"+nome;
-  await DK.fs.writeFile(cfg,`url = "${url}"\noutput = "${out}"\nsilent\nshow-error\nlocation\nfail\nconnect-timeout = 15\nmax-time = ${seg}\nuser-agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Koban"\n`+(extra||""),"utf8");
+  await DK.fs.writeFile(cfg,`url = "${url}"\noutput = "${out}"\nsilent\nshow-error\nlocation\nfail\nconnect-timeout = 15\nmax-time = ${seg}\nuser-agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Kira"\n`+(extra||""),"utf8");
   let r=null, erro="";
   try{ r=await DK.childProcess.exec((win?"curl.exe":"curl")+` -K "${cfg}"`,{timeout:(seg+10)*1000}); if(r.code===0) return out; erro=(r.stderr||"").trim()||("código "+r.code); }catch(e){ erro=e.message; }
   if(win){ // plano B no Windows: PowerShell
@@ -4024,7 +4027,7 @@ async function atualizarBC(auto){
     const txt=aplicarTaxas(t); S.bcViaNav=!(DK&&perms["full-access"]==="granted"); save();
     try{ const sg=await baixar(URL_SGS); if(Array.isArray(sg)&&sg.length){ const aa=num(sg[sg.length-1].valor); S.bcMedia={aa, am:(Math.pow(1+aa/100,1/12)-1)*100, ref:sg[sg.length-1].data}; save(); } }catch(e){}
     if(msg) msg.textContent= bcMudou? txt : `Conferido em ${new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}: o Banco Central ainda não publicou taxas novas (período ${S.periodoBC}).`;
-    if(auto && bcMudou && DK && perms.notifications==="granted") DK.notification.show({body:"Koban: "+txt}).catch(()=>{});
+    if(auto && bcMudou && DK && perms.notifications==="granted") DK.notification.show({body:"Kira: "+txt}).catch(()=>{});
     bcUI();
   }catch(e){
     if(msg) msg.textContent="Não consegui falar com o Banco Central agora: "+e.message+(DK?"":" — dá para usar o passo a passo abaixo.");
@@ -4220,7 +4223,7 @@ const ANP_ANO=y=>`https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-conco
 const anpLoc=()=>{ const L=window.zwLoc? window.zwLoc() : {uf:"MT",cidade:"Cuiabá",nome:"Mato Grosso",capital:"Cuiabá"}; const uf=L.uf||"MT", cid=L.cidade||L.capital||"Cuiabá"; return {uf, nome:L.nome||"Mato Grosso", cidade:cid, capital:L.capital||cid}; };
 /* Preços da ANP já organizados por cidade e estado: um robô no GitHub baixa a planilha oficial toda semana
    (o navegador não consegue baixar direto do gov.br) e publica este arquivo junto com o site. */
-const ANP_JSON="https://planejador-financeiro.github.io/koban/data/combustivel.json";
+const ANP_JSON="https://planejador-financeiro.github.io/kira/data/combustivel.json";
 const chaveCid=t=>norm(t).toUpperCase().replace(/\s+/g," ").trim();
 async function anpDoJson(){ let r; try{ r=await fetch(ANP_JSON+"?t="+Date.now(),{cache:"no-store"}); }catch(e){ throw new Error("sem acesso ao arquivo da ANP"); }
   if(!r.ok) throw new Error("arquivo da ANP indisponível ("+r.status+")"); const j=await r.json(), AL=anpLoc();
@@ -4345,7 +4348,7 @@ async function atualizarANP(auto){
       try{ const f=await curlBaixar(fonte,"anp-ano.xlsx",null,120); passo("Lendo os preços da sua cidade…"); r=await lerPlanilhaANP(await DK.fs.readFile(f), fonte); }
       catch(e){ throw new Error([erroPag&&("página: "+erroPag), erroSem&&("planilha da semana: "+erroSem), "arquivo anual: "+e.message].filter(Boolean).join(" | ")); } }
     const t=aplicarANP(r,fonte); msg.textContent=t+" ✔"; const tm=$("bcTopMsg"); if(tm&&!auto) tm.textContent="⛽ "+t;
-    if(auto && DK && perms.notifications==="granted") DK.notification.show({body:"Koban — "+t}).catch(()=>{});
+    if(auto && DK && perms.notifications==="granted") DK.notification.show({body:"Kira — "+t}).catch(()=>{});
     return t;
   }catch(e){
     const t="Não consegui atualizar os combustíveis: "+e.message+(auto?" — tento de novo em 1 hora.":" Enquanto isso, dá para usar “Importar planilha da ANP”."); msg.textContent=t; const tm=$("bcTopMsg"); if(tm&&!auto) tm.textContent="⛽ Falhou — detalhes na aba Combustível."; return t;
@@ -4414,7 +4417,7 @@ $("btnBCPaste").onclick=()=>{ const m=$("bcMsg"); try{ const t=extrairTaxas(JSON
   } else {
     let st="unavailable"; try{ st=d? await d.install.state():"unavailable"; }catch(e){}
     deskState= st==="available"?"installable": st==="installed"?"installedElsewhere":"none";
-    if(deskState==="installedElsewhere"){ deskUI(); $("deskInfo").textContent="O app já está instalado neste computador — abra “Koban” pelo atalho do app."; return; }
+    if(deskState==="installedElsewhere"){ deskUI(); $("deskInfo").textContent="O app já está instalado neste computador — abra “Kira” pelo atalho do app."; return; }
   }
   deskUI();
 })();
@@ -4711,7 +4714,7 @@ function acessorios(cab,ros,u,P){ if(u>.55) return; const VM="#d64a32", VE="#9c2
     if(ros==="coracao"){ E.forEach(([cx,cy])=>{ x.beginPath(); x.moveTo(cx,cy+14); x.bezierCurveTo(cx-24,cy-2,cx-11,cy-21,cx,cy-8); x.bezierCurveTo(cx+11,cy-21,cx+24,cy-2,cx,cy+14); x.fillStyle="rgba(255,80,150,.88)"; x.fill(); tr(LN,3.4); x.stroke(); }); ln("M141 101 Q150 96 159 101",3.6); }
   }
   if(cab==="laco"){ [-1,1].forEach(sg=>fs(`M106 62 Q${106+sg*22} 40 ${106+sg*24} 54 Q${106+sg*26} 72 106 62 Z`,VM,4)); circ(106,62,6,VE,4); }
-  if(cab==="faixa"){ fs("M78 84 Q150 52 222 84 L220 98 Q150 66 80 98 Z",VM,4); x.fillStyle="#fff"; x.font="900 10px Arial"; x.textAlign="center"; x.textBaseline="middle"; x.fillText("KOBAN",150,76); fs("M80 92 L58 86 L62 100 Z M80 96 L62 108 L76 110 Z",VM,4); }
+  if(cab==="faixa"){ fs("M78 84 Q150 52 222 84 L220 98 Q150 66 80 98 Z",VM,4); x.fillStyle="#fff"; x.font="900 10px Arial"; x.textAlign="center"; x.textBaseline="middle"; x.fillText("KIRA",150,76); fs("M80 92 L58 86 L62 100 Z M80 96 L62 108 L76 110 Z",VM,4); }
   if(cab==="bone"){ fs("M108 64 C106 18 194 18 192 64 Q150 54 108 64 Z",VM,4.5); fs("M108 64 Q80 62 66 74 Q92 78 124 66 Z",VE,4.5); x.fillStyle="#fff"; x.font="900 16px Georgia"; x.textAlign="center"; x.textBaseline="middle"; x.fillText("K",152,44); }
   if(cab==="palha"){ elip(150,58,74,13,"#f6d27a",4.5); fs("M110 58 C110 14 190 14 190 58 Z","#f6d27a",4.5); x.fillStyle=VM; x.fillRect(111,44,78,9); }
   if(cab==="gorro"){ fs("M104 70 C98 10 202 10 196 70 Q150 58 104 70 Z",VM,4.5); tr(OU,4); x.beginPath(); x.moveTo(110,48); x.quadraticCurveTo(150,36,190,48); x.moveTo(106,60); x.quadraticCurveTo(150,48,194,60); x.stroke(); circ(150,16,10,"#fbf4e8",4); }
@@ -5547,7 +5550,7 @@ window.Kira={cria,cabecaLogo,fundoSol,fundoPalco,estados:["parado","acena","fest
   // tour da primeira vez
   window.mikaTour=function(forcar){ if(modo!=="mascote") return; if(reacaoAberta){ otto.classList.remove("festa","relax","surpresa","danca","praia","kira"); reacaoAberta=false; } const vis=el=>el&&el.offsetParent!==null;
     const nav=vis($("nav"))?$("nav"):$("tabbar"), passos=[
-      [av,"Oi, eu sou a Kira, a raposinha do Koban! 🦊","Vou te mostrar o app rapidinho. Leva menos de um minuto."],
+      [av,"Oi, eu sou a Kira! O app tem o meu nome. 🦊","Vou te mostrar o app rapidinho. Leva menos de um minuto."],
       [nav,"Menu","Aqui ficam as abas. No <b>Modo simples</b> aparecem só as essenciais; “Mostrar tudo” traz o resto."],
       [$("pFrase"),"Resumo do dia","Esta frase diz, numa linha, como está a sua compra hoje: carro, parcela e se o mês fecha."],
       [$("btnBCTop"),"Atualizar dados","Este botão busca as taxas do Banco Central, a FIPE e o preço do combustível."],

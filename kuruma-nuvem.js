@@ -36,10 +36,10 @@
   var G='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
   var M='<svg viewBox="0 0 23 23" aria-hidden="true"><path fill="#f35325" d="M1 1h10v10H1z"/><path fill="#81bc06" d="M12 1h10v10H12z"/><path fill="#05a6f0" d="M1 12h10v10H1z"/><path fill="#ffba08" d="M12 12h10v10H12z"/></svg>';
   function telaLogin(msg){ var el=document.getElementById("kLogin"); if(!el){ el=document.createElement("div"); el.id="kLogin"; (document.body||document.documentElement).appendChild(el); }
-    el.innerHTML='<div class="kCaixa"><div class="kSol"><span lang="ja">小判</span></div><h1 aria-label="Koban"><span class="kTxt">KOBAN</span></h1>'
-      +'<div class="kBem">Boas-vindas ao Koban!</div>'
+    el.innerHTML='<div class="kCaixa"><div class="kSol"><span lang="ja">小判</span></div><h1 aria-label="Kira"><span class="kTxt">KIRA</span></h1>'
+      +'<div class="kBem">Boas-vindas ao Kira!</div>'
       +'<p>Que bom ter você aqui. Este é o seu planejador de compra e financiamento de carro. Entre para guardar seus dados com segurança e usar no celular e no computador.</p>'
-      +(configurado? '<button class="kG" id="kGoogle" type="button">'+G+'Entrar com Google</button><small class="kDica">É só usar sua conta Google: na primeira vez, a sua conta no Koban é criada sozinha.</small>'
+      +(configurado? '<button class="kG" id="kGoogle" type="button">'+G+'Entrar com Google</button><small class="kDica">É só usar sua conta Google: na primeira vez, a sua conta no Kira é criada sozinha.</small>'
                    : '<p style="color:#f2b600">⚙️ Falta configurar o Firebase. Siga o passo 3 do arquivo LEIA-ME.</p>')
       +'<div class="kErro" id="kErro">'+(msg||"")+'</div><small>Seus dados ficam só na sua conta, separados dos de qualquer outra pessoa. <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></small></div>';
     pintaLogo(el,0);
@@ -50,7 +50,7 @@
     if(!(window.zwKPincel&&window.zwPalavraPincel)){ if(n<60) setTimeout(function(){ pintaLogo(el,n+1); },120); return; }
     try{ var sol=el.querySelector(".kSol"), k=window.zwLogo? window.zwLogo() : window.zwKPincel(512).toDataURL("image/png");
       if(sol){ sol.innerHTML='<img class="kK" alt="" src="'+k+'">'; if(window.zwLogo) sol.classList.add("kLogo"); }
-      var h=el.querySelector("h1"), pal=window.zwPalavraPincel("KOBAN",120), u=pal.toDataURL("image/png");
+      var h=el.querySelector("h1"), pal=window.zwPalavraPincel("KIRA",120), u=pal.toDataURL("image/png");
       if(h){ h.innerHTML='<span class="kPal" style="aspect-ratio:'+(pal.width/pal.height).toFixed(4)+';-webkit-mask-image:url('+u+');mask-image:url('+u+')"></span>'; }
     }catch(e){} }
   function tiraLogin(){ var el=document.getElementById("kLogin"); if(el) el.remove(); }
@@ -148,7 +148,7 @@
       d.querySelector("b").textContent=u.email||u.displayName||"sua conta"; c.appendChild(d);
       document.getElementById("kSair").onclick=function(){ try{ CHAVES_LOCAIS.forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} auth.signOut().then(function(){ location.reload(); }); };
       var ap=document.getElementById("kApagar");
-      ap.onclick=function(){ if(!ap.dataset.conf){ ap.dataset.conf="1"; ap.textContent="Confirmar: apagar tudo para sempre?"; ap.classList.add("pri"); document.getElementById("kMsg").textContent="Seus dados e sua conta no Koban serão apagados. Não dá para desfazer."; setTimeout(function(){ delete ap.dataset.conf; ap.textContent="Apagar minha conta"; ap.classList.remove("pri"); document.getElementById("kMsg").textContent=""; },6000); return; }
+      ap.onclick=function(){ if(!ap.dataset.conf){ ap.dataset.conf="1"; ap.textContent="Confirmar: apagar tudo para sempre?"; ap.classList.add("pri"); document.getElementById("kMsg").textContent="Seus dados e sua conta no Kira serão apagados. Não dá para desfazer."; setTimeout(function(){ delete ap.dataset.conf; ap.textContent="Apagar minha conta"; ap.classList.remove("pri"); document.getElementById("kMsg").textContent=""; },6000); return; }
         ap.disabled=true; fs.collection("data/users/"+u.uid).get().then(function(q){ return Promise.all(q.docs.map(function(d){ return d.ref.delete(); })); }).catch(function(){}).then(function(){ return u.delete(); })
           .then(function(){ try{ CHAVES_LOCAIS.concat(["kuruma-uid"]).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} location.reload(); })
           .catch(function(e){ ap.disabled=false; document.getElementById("kMsg").textContent= e&&e.code==="auth/requires-recent-login"? "Por segurança, saia, entre de novo e repita." : "Não deu para apagar agora. Tente de novo."; }); }; },1500); }
