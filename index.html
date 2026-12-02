@@ -930,8 +930,8 @@ body.ajuda-mascote .tab > h1{cursor:help}
 @keyframes nbRespira{from{filter:brightness(1)}to{filter:brightness(1.25)}}
 #bv.nb .nbTopo{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto 6px;width:max-content;transform-origin:center}
 #bv.nb .nbK{width:76px;height:76px;display:block}
-#bv.nb .nbTopo.nbVert{flex-direction:column;gap:4px}
-#bv.nb .nbTopo.nbVert .nbNome{height:24px}
+#bv.nb .nbTopo.nbVert{flex-direction:row;gap:12px}
+#bv.nb .nbNome{margin-left:-25px} #bv.nb .nbTopo .nbNome,#bv.nb .nbTopo.nbVert .nbNome{height:50px}
 #bv.nb .nbNome{height:26px;width:auto;display:block;opacity:0;transform:scale(1.6);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
 #bv.nb.nbFase2 .nbNome,#bv.nb .nbNome.on{opacity:1;transform:none}
 #bv.nb .nbCena{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:4px 16px 70px;opacity:0;pointer-events:none}
@@ -971,7 +971,7 @@ body.ajuda-mascote .tab > h1{cursor:help}
 #bv.nb .bvOpc{position:static;text-align:center;margin:-56px auto 18px;opacity:0;pointer-events:none}
 #bv.nb.nbFase2 .bvOpc{opacity:1;pointer-events:auto}
 #bv.nb:not(.nbFase2) .nbKiraSlot{opacity:0}
-@media (min-width:700px){#bv.nb .nbTopo{margin-top:34px} #bv.nb .nbK{width:92px;height:92px} #bv.nb .nbNome{height:32px} #bv.nb .nbKiraSlot{width:140px;height:164px}}
+@media (min-width:700px){#bv.nb .nbTopo{margin-top:34px} #bv.nb .nbK{width:92px;height:92px} #bv.nb .nbTopo .nbNome{height:60px} #bv.nb .nbKiraSlot{width:140px;height:164px}}
 @media (prefers-reduced-motion:reduce){#bv.nb .nbSol{animation:none;opacity:1;transform:translate(-50%,-50%)} #bv.nb .nbRaios{animation:none;opacity:1}}
 
 /* topo igual à abertura: o K a pincel à esquerda do nome e um sol vermelho macio atrás dos dois */
@@ -993,6 +993,9 @@ b.marca .mpincel{display:block;position:relative;height:1.05em;width:auto;backgr
 .topbar .tbJp{display:none}
 .topbar .tb-brand b.marca.mini{position:relative;display:inline-block;isolation:isolate;font-size:21px;letter-spacing:4px;padding:6px 2px;color:#f4f4f2}
 .topbar .tb-brand b.marca.mini::after{display:none}
+/* o K da logo é a primeira letra: ao lado vem só "IRA", grande e colado, formando KIRA */
+.topbar .tb-brand .tbNome{margin-left:-16px}
+.topbar .tb-brand b.marca.mini.emPincel{font-size:30px;padding:2px}
 .topbar .tb-brand b.marca.mini .sol{position:absolute;display:block;z-index:-1;border-radius:50%;width:40px;height:40px;left:29.8%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 50% 42%,#ff4a3d,#c8170f)}
 @media (max-width:600px){.topbar .tb-brand b.marca.mini{font-size:19px;letter-spacing:3.5px}.topbar .tb-brand b.marca.mini .sol{width:36px;height:36px}}
 /* kitsune do fundo (raposa das lendas japonesas): só contorno, 50% de transparência, atrás de tudo.
@@ -1034,15 +1037,15 @@ section.tab > h1[data-jp] + .sub::before{content:"";position:absolute;left:0;top
 
 <div id="otto" aria-live="polite">
   <div id="ottoBal" role="status"></div>
-  <button id="ottoAv" type="button" title="Kira — clique para ver a explicação desta aba" aria-label="Kira, ajudante do app"></button>
+  <button id="ottoAv" type="button" title="Kiki — clique para ver a explicação desta aba" aria-label="Kiki, ajudante do app"></button>
 </div>
 <div id="bv" class="nb" role="dialog" aria-modal="true" aria-label="Bem-vindo ao Kira">
   <div class="nbSol" aria-hidden="true"></div><div class="nbRaios" aria-hidden="true"></div><canvas class="nbFx" aria-hidden="true"></canvas>
-  <div class="nbTopo"><canvas class="nbK" width="1024" height="1024" role="img" aria-label="K pintado a pincel, com a cauda da Kira"></canvas><img class="nbNome" alt="Kira"></div>
+  <div class="nbTopo"><canvas class="nbK" width="1024" height="1024" role="img" aria-label="K pintado a pincel, com a cauda da Kiki"></canvas><img class="nbNome" alt="Kira"></div>
   <div class="nbCena">
     <div class="nbLinha">
-      <div class="nbKiraSlot"><canvas class="nbKira" title="Toque na Kira"></canvas></div>
-      <div class="nbBalao" role="status" aria-live="polite"><div class="quem">Kira</div><div class="txt">Oi! Eu sou a Kira. Vamos ver se o carro dos seus sonhos cabe no bolso? 🚗</div></div>
+      <div class="nbKiraSlot"><canvas class="nbKira" title="Toque na Kiki"></canvas></div>
+      <div class="nbBalao" role="status" aria-live="polite"><div class="quem">Kiki</div><div class="txt">Oi! Eu sou a Kiki. Vamos ver se o carro dos seus sonhos cabe no bolso? 🚗</div></div>
     </div>
     <div class="nbCard">
       <div class="nbRot">Qual carro você quer?</div>
@@ -2735,7 +2738,7 @@ function rFrase(R,sit,ratio){ const el=$("pFrase"); if(!el) return; const c=R.c,
   /* curta de propósito: no celular cabe em 2–3 linhas */
   const comApp=S.painelRenda==="app", lucro=Math.max(0,R.ap.lucro||0), sobra=comApp?R.sobraApp:R.sobra;
   const seg=`<span class="fRenda" role="group" aria-label="Renda usada na conta"><button type="button" data-prenda="sal" class="${comApp?"":"on"}">Só salário</button><button type="button" data-prenda="app" class="${comApp?"on":""}">Salário + renda extra</button></span>`;
-  const semApp= comApp&&!(lucro>0)? ` <span class="fAviso">Preencha a aba Renda extra para a Kira contar com esse dinheiro.</span>` : "";
+  const semApp= comApp&&!(lucro>0)? ` <span class="fAviso">Preencha a aba Renda extra para a Kiki contar com esse dinheiro.</span>` : "";
   const html=`<span class="fIco">${ic}</span><span class="fTxt"><b>${esc(c.nome)}</b> · ${R.n}x de <b>${fm(R.C.parcela)}</b> <span class="fPct">(${pc(ratio,0)} ${comApp?"da renda":"do salário"})</span> · sobra <b>${fm0(sobra)}</b>/mês${comApp&&lucro>0?`<span class="fPct"> (com ${fm0(lucro)} da renda extra)</span>`:""}.${semApp}`
     +(melhor&&meu.total-melhor.r.total>1000?`<span class="fExtra"> ${esc(melhor.x.nome)}: ${fm0(meu.total-melhor.r.total)} mais barato no total.</span>`:"")+seg+`</span>`;
   /* só troca o conteúdo quando ele muda: assim um toque no botão não some no meio do clique */
@@ -2779,7 +2782,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.classList&
     glAgenda(); };
   const nf0=novosFull; novosFull=function(){ montarNovos2(); nf0(); }; }
 /* ---- alertas de mudança: FIPE e taxas (Kira se surpreende e o app avisa no computador) ---- */
-function avisoMudanca(txt){ mikaR("surpresa","Opa, mudou!",txt); try{ if(DK&&perms.notifications==="granted") DK.notification.show({body:"Kira: "+txt}).catch(()=>{}); }catch(e){} }
+function avisoMudanca(txt){ mikaR("surpresa","Opa, mudou!",txt); try{ if(DK&&perms.notifications==="granted") DK.notification.show({body:"Kiki: "+txt}).catch(()=>{}); }catch(e){} }
 const fipeFoto=()=>{ const o={}; try{ fipeAlvos().forEach(k=>{ const A=fipeAlvo(k); if(A&&A.obj.fipe) o[k]=[A.curto,A.obj.fipe]; }); }catch(e){} return o; };
 function comparaFipe(antes){ const ds=[]; for(const k in antes){ const A=fipeAlvo(k), v=A&&A.obj.fipe; if(v&&Math.abs(v/antes[k][1]-1)>=0.01) ds.push(`${antes[k][0]} ${v>antes[k][1]?"subiu":"caiu"} ${fm0(Math.abs(v-antes[k][1]))} na FIPE (agora ${fm0(v)})`); }
   if(ds.length) avisoMudanca(ds.join(" · ")+"."); }
@@ -2791,7 +2794,7 @@ function comparaFipe(antes){ const ds=[]; for(const k in antes){ const A=fipeAlv
     finally{ mikaE("pensa",false); } }; }
 { const aa=atualizarANP; atualizarANP=async function(auto){ mikaE("pensa",true); try{ return await aa(auto); } finally{ mikaE("pensa",false); } }; }
 /* ---- sons do Kira (opcional) ---- */
-function montarSom(){ const b=$("chkBandeja"); if(!b||$("chkSom")) return; b.closest("label").insertAdjacentHTML("afterend",`<label class="row small" style="margin-top:8px"><input type="checkbox" id="chkSom"> Sons da Kira (latidinho de raposa e sininho, baixinhos)</label>`);
+function montarSom(){ const b=$("chkBandeja"); if(!b||$("chkSom")) return; b.closest("label").insertAdjacentHTML("afterend",`<label class="row small" style="margin-top:8px"><input type="checkbox" id="chkSom"> Sons da Kiki (latidinho de raposa e sininho, baixinhos)</label>`);
   const k=$("chkSom"); try{ k.checked=localStorage.getItem("zweitwagen-som")==="sim"; }catch(e){} k.onchange=()=>{ try{ localStorage.setItem("zweitwagen-som",k.checked?"sim":"nao"); }catch(e){} if(k.checked&&window.mikaSom) window.mikaSom("nya"); }; }
 montarSom();
 
@@ -2825,10 +2828,10 @@ function montarNovos3(){
     <div class="card" id="argCard" style="margin-top:16px"><h2>Argumentos com números</h2><div id="argRes"></div></div>
     <div class="grid g2" style="margin-top:16px"><div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">O que perguntar</h2><span class="small muted" id="pergConta"></span></div><ul class="reqUl negUl" id="pergLista"></ul></div>
       <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">O que levar</h2><span class="small muted" id="levarConta"></span></div><ul class="reqUl" id="levarLista"></ul>
-      <div class="selo bom" style="margin-top:14px">🦊 Dica da Kira: você pode sair sem fechar. Proposta boa hoje continua boa amanhã, e quem tem pressa costuma pagar mais.</div></div></div></section>`);
-  secao("conq","check",`<section class="tab" data-tab="conq"><h1>Conquistas</h1><p class="sub">Cada passo da sua organização financeira vale uma medalha e pontos (G). Com os pontos você compra acessórios para o Kira.</p>
+      <div class="selo bom" style="margin-top:14px">🦊 Dica da Kiki: você pode sair sem fechar. Proposta boa hoje continua boa amanhã, e quem tem pressa costuma pagar mais.</div></div></div></section>`);
+  secao("conq","check",`<section class="tab" data-tab="conq"><h1>Conquistas</h1><p class="sub">Cada passo da sua organização financeira vale uma medalha e pontos (G). Com os pontos você compra acessórios para a Kiki.</p>
     <div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 style="margin:0">Medalhas</h2><span class="small muted" id="conqConta"></span></div><div class="conqGrid" id="conqGrid"></div></div>
-    <div class="card" style="margin-top:16px"><h2>Loja e guarda-roupa da Kira</h2><p class="small muted" style="margin:0 0 10px">Cada medalha vale pontos (G). Junte pontos e compre roupas para a Kira: ela usa uma coisa na cabeça e outra no rosto.</p><div id="acGrid"></div></div></section>`);
+    <div class="card" style="margin-top:16px"><h2>Loja e guarda-roupa da Kiki</h2><p class="small muted" style="margin:0 0 10px">Cada medalha vale pontos (G). Junte pontos e compre roupas para a Kiki: ela usa uma coisa na cabeça e outra no rosto.</p><div id="acGrid"></div></div></section>`);
   if(!TABS.some(t=>t[0]==="neg")){ const i=TABS.findIndex(t=>t[0]==="prop"); TABS.splice(i+1,0,["neg","🤝","Negociação"]); }
   if(!TABS.some(t=>t[0]==="conq")){ const i=TABS.findIndex(t=>t[0]==="dados"); TABS.splice(i,0,["conq","🏅","Conquistas"]); }
   try{ renderNav(); }catch(e){}
@@ -2838,7 +2841,7 @@ function montarNovos3(){
       <p class="small" style="margin:0 0 10px">Baixe um arquivo de agenda com todas as parcelas e o IPVA. Abra no celular ou no computador e ele entra no seu calendário, com aviso 2 dias antes.</p>
       <div class="fields"><label class="f">1ª parcela do IPVA (mês)<input type="month" data-p="comprado.ipvaMes" data-t="text"><small>Confira no calendário da Sefaz do seu estado.</small></label></div>
       <button class="btn sm pri" id="btnIcs" type="button" style="margin-top:8px">📅 Baixar para a agenda</button> <button class="btn sm" id="btnAvParc" type="button" style="margin-top:8px">🔔 Avisar das parcelas</button> <span class="small muted" id="icsMsg"></span></div>`); }
-  { const d=$("chkSom"); if(d&&!$("btnTour")) d.closest("label").insertAdjacentHTML("afterend",`<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" id="btnTour" type="button">🐾 Rever o tour da Kira</button><button class="btn sm" id="btnDescomprei" type="button" hidden>↺ Desfazer “Já comprei”</button></div>`); }
+  { const d=$("chkSom"); if(d&&!$("btnTour")) d.closest("label").insertAdjacentHTML("afterend",`<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" id="btnTour" type="button">🐾 Rever o tour da Kiki</button><button class="btn sm" id="btnDescomprei" type="button" hidden>↺ Desfazer “Já comprei”</button></div>`); }
 }
 /* ---- proposta rápida ---- */
 function rNeg(R){ const sel=$("rapCarro"); if(!sel) return; const N=S.negRap; if(!N.carro) N.carro=S.sel;
@@ -2902,17 +2905,17 @@ async function baixarArquivo(nome,texto,tipo){
 async function baixarAgenda(){ const R=calc(), c=R.c, dia=Math.min(Math.max(1,S.fin.diaVenc||10),28), ev=[], p2=v=>String(v).padStart(2,"0"), stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
   const add=(y,m,d,tit,desc,uid)=>{ const dt=`${y}${p2(m+1)}${p2(d)}`, nx=new Date(y,m,d+1), dt2=`${nx.getFullYear()}${p2(nx.getMonth()+1)}${p2(nx.getDate())}`;
     ev.push(["BEGIN:VEVENT",`UID:${uid}@kuruma`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${dt}`,`DTEND;VALUE=DATE:${dt2}`,`SUMMARY:${tit}`,`DESCRIPTION:${desc}`,"BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${tit}`,"TRIGGER:-P2D","END:VALARM","END:VEVENT"].join("\r\n")); };
-  R.com.forEach(r=>{ if(S.fin.pagos[r.m]) return; const d=addM(S.fin.primeira,r.m-1); add(d.y,d.m,dia,`Parcela ${r.m}/${R.com.length} do ${c.nome} — ${fm(r.total)}`,`Kira: parcela ${r.m} do financiamento.`,`parc-${c.id}-${r.m}`); });
-  const iM=S.comprado.ipvaMes, nI=ipvaN(c); if(iM){ for(let k=0;k<nI;k++){ const d=addM(iM,k); add(d.y,d.m,10,`IPVA ${k+1}/${nI} — ${fm(ipvaAno(c)/nI)}`,"Kira: confira a data exata no calendário da Sefaz do seu estado.",`ipva-${c.id}-${iM}-${k}`); } }
+  R.com.forEach(r=>{ if(S.fin.pagos[r.m]) return; const d=addM(S.fin.primeira,r.m-1); add(d.y,d.m,dia,`Parcela ${r.m}/${R.com.length} do ${c.nome} — ${fm(r.total)}`,`Kiki: parcela ${r.m} do financiamento.`,`parc-${c.id}-${r.m}`); });
+  const iM=S.comprado.ipvaMes, nI=ipvaN(c); if(iM){ for(let k=0;k<nI;k++){ const d=addM(iM,k); add(d.y,d.m,10,`IPVA ${k+1}/${nI} — ${fm(ipvaAno(c)/nI)}`,"Kiki: confira a data exata no calendário da Sefaz do seu estado.",`ipva-${c.id}-${iM}-${k}`); } }
   /* licenciamento anual (mesmo mês da 1ª parcela do IPVA) e revisão a cada 12 meses, pelos próximos 5 anos */
-  if(iM) for(let k=0;k<5;k++){ const d=addM(iM,12*k); add(d.y,d.m,20,"Licenciamento anual do "+c.nome,"Kira: pague o licenciamento (CRLV) no Detran do seu estado. O prazo exato depende do final da placa.",`lic-${c.id}-${iM}-${k}`); }
-  { const em=(S.comprado.em||new Date().toISOString().slice(0,10)).slice(0,7); for(let k=1;k<=5;k++){ const d=addM(em,12*k); add(d.y,d.m,15,"Revisão anual do "+c.nome,"Kira: revisão de 12 meses (ou pela quilometragem do manual, o que vier primeiro). Revisão em dia mantém a garantia.",`rev-${c.id}-${em}-${k}`); } }
+  if(iM) for(let k=0;k<5;k++){ const d=addM(iM,12*k); add(d.y,d.m,20,"Licenciamento anual do "+c.nome,"Kiki: pague o licenciamento (CRLV) no Detran do seu estado. O prazo exato depende do final da placa.",`lic-${c.id}-${iM}-${k}`); }
+  { const em=(S.comprado.em||new Date().toISOString().slice(0,10)).slice(0,7); for(let k=1;k<=5;k++){ const d=addM(em,12*k); add(d.y,d.m,15,"Revisão anual do "+c.nome,"Kiki: revisão de 12 meses (ou pela quilometragem do manual, o que vier primeiro). Revisão em dia mantém a garantia.",`rev-${c.id}-${em}-${k}`); } }
   const txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Kira//PT-BR","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n");
   const msg=await baixarArquivo("kuruma-agenda.ics",txt,"text/calendar"); const m=$("icsMsg"); if(m) m.textContent=msg+(iM?"":" (sem IPVA: informe o mês da 1ª parcela).");
   mikaR("piscadinha","Agenda pronta!",`${ev.length} lembretes no arquivo. Abra ele no celular ou no computador para entrar no seu calendário. 📅`); }
 /* ---- conquistas ---- */
 const CONQ=[
-  ["tour","🐾","Primeiros passos","Fez o tour da Kira",()=>{ try{ return localStorage.getItem("zweitwagen-tour")==="ok"; }catch(e){ return false; } }],
+  ["tour","🐾","Primeiros passos","Fez o tour da Kiki",()=>{ try{ return localStorage.getItem("zweitwagen-tour")==="ok"; }catch(e){ return false; } }],
   ["explorador","🧭","Explorador","Visitou todas as abas do app",()=>TABS.every(t=>S.conq.vistas[t[0]])],
   ["fipe","🔎","Detetive da FIPE","Ligou todos os carros e o Logan à Tabela FIPE",()=>S.carros.every(c=>c.fipeSel)&&!!S.logan.fipeSel],
   ["meta","🎯","Entrada garantida","A entrada prevista bate a meta da linha do tempo",R=>R.ent>=R.c.preco*(S.metaEnt.pct||0)/100],
@@ -2924,10 +2927,10 @@ const CONQ=[
   ["diario","📒","Diário em dia","Anotou 7 dias no diário do app",()=>(S.diario||[]).length>=7],
   ["garagem","🚗","Carro na garagem","Marcou “Já comprei”",()=>!!S.comprado.ativo],
   ["parcela","💸","Primeira parcela paga","Marcou uma parcela como paga",()=>Object.keys(S.fin.pagos||{}).length>0],
-  ["estilista","🛍️","Estilista","Comprou o primeiro acessório da Kira",()=>Object.keys(S.conq.comprados||{}).length>0],
+  ["estilista","🛍️","Estilista","Comprou o primeiro acessório da Kiki",()=>Object.keys(S.conq.comprados||{}).length>0],
   ["quitado","👑","Livre de dívidas","Pagou todas as parcelas",R=>R.com.length>0&&R.com.every(r=>S.fin.pagos[r.m])]];
 const ITENS=[ // id, nome, lugar, custo em G
-  ["laco","Laço vermelho","cabeca",20],["bone","Boné do Kira","cabeca",40],["faixa","Faixa de piloto","cabeca",40],["sol","Óculos de sol","rosto",50],
+  ["laco","Laço vermelho","cabeca",20],["bone","Boné da Kiki","cabeca",40],["faixa","Faixa de piloto","cabeca",40],["sol","Óculos de sol","rosto",50],
   ["redondo","Óculos redondos","rosto",50],["palha","Chapéu de palha","cabeca",60],["gorro","Gorro de lã","cabeca",60],["fones","Fones de ouvido","cabeca",80],
   ["coracao","Óculos de coração","rosto",80],["cartola","Cartola de mágica","cabeca",100],["coroa","Coroa de campeã","cabeca",150],
   /* roupinhas (o moletom é a roupa padrão, de graça) */
@@ -3009,7 +3012,7 @@ window.zwAvisoFerias=function(forcar){ const x=diasFerias(); if(!x) return; cons
   if(!forcar){ try{ if(localStorage.getItem("zweitwagen-ferias-aviso")===hoje) return; localStorage.setItem("zweitwagen-ferias-aviso",hoje); }catch(_){} }
   const [t,m]=msgFerias(x); mikaR("praia",t,m); };
 function rPillFerias(){ const st=$("pStatus"); if(!st) return; let el=$("pillFerias"); const x=diasFerias();
-  if(!x){ if(el) el.remove(); return; } if(!el){ st.insertAdjacentHTML("afterend",`<button type="button" class="pillFerias" id="pillFerias" title="Ver a Kira na praia"></button>`); el=$("pillFerias"); }
+  if(!x){ if(el) el.remove(); return; } if(!el){ st.insertAdjacentHTML("afterend",`<button type="button" class="pillFerias" id="pillFerias" title="Ver a Kiki na praia"></button>`); el=$("pillFerias"); }
   el.innerHTML= x.durante? "🏖️ <b>De férias!</b>" : x.d===0? "🏖️ <b>Férias hoje!</b>" : `🏖️ <b>${x.d}</b> ${x.d===1?"dia":"dias"} para as férias`; }
 document.addEventListener("click",e=>{ if(e.target.closest("#pillFerias")) window.zwAvisoFerias(true); });
 { const nr=novosRender; novosRender=function(t,R){ nr(t,R); if(t==="painel") rPillFerias(); }; }
@@ -3083,7 +3086,7 @@ function abrirCadastro(opc){ if($("perfilWiz")) return; const ano=new Date().get
   const din=v=>v==null?"":nf(v,2), num=x=>{ const v=parseBR(x); return v==null||!isFinite(v)?null:v; };
   const campo=(rot,id,val,ph,tipo)=>`<label class="pwF">${rot}<input id="${id}" class="${tipo==="money"?"num":""}" inputmode="${tipo==="money"?"decimal":"text"}" value="${esc(val??"")}" placeholder="${esc(ph||"")}"></label>`;
   function corpo(){ switch(passo){
-    case 0: return `<h2>Bem-vindo ao app Kira! 🦊</h2><p>Eu sou a Kira, a raposinha que dá nome ao app. Em 6 passos rapidinhos eu monto o <b>seu</b> planejador de compra de carro.</p>${campo("Como você quer ser chamado?","pwNome",r.nome,"Seu nome ou apelido")}<div class="pwLinha"><label class="pwF">Seu estado<select id="pwUF">${window.zwUfOpts?window.zwUfOpts(r.uf):""}</select></label><label class="pwF">Sua cidade<input id="pwCid" list="dlPwCid" value="${esc(r.cidade)}" placeholder="Comece a digitar" autocomplete="off"><datalist id="dlPwCid"></datalist></label></div><p class="pwNota">📍 Com o estado e a cidade eu acerto o IPVA, o seguro, as lojas perto de você e o combustível.</p><p class="pwNota">🔒 Seus dados ficam só na sua conta, separados dos de qualquer outra pessoa.</p>`;
+    case 0: return `<h2>Bem-vindo ao app Kira! 🦊</h2><p>Eu sou a Kiki, a raposinha do app Kira. Em 6 passos rapidinhos eu monto o <b>seu</b> planejador de compra de carro.</p>${campo("Como você quer ser chamado?","pwNome",r.nome,"Seu nome ou apelido")}<div class="pwLinha"><label class="pwF">Seu estado<select id="pwUF">${window.zwUfOpts?window.zwUfOpts(r.uf):""}</select></label><label class="pwF">Sua cidade<input id="pwCid" list="dlPwCid" value="${esc(r.cidade)}" placeholder="Comece a digitar" autocomplete="off"><datalist id="dlPwCid"></datalist></label></div><p class="pwNota">📍 Com o estado e a cidade eu acerto o IPVA, o seguro, as lojas perto de você e o combustível.</p><p class="pwNota">🔒 Seus dados ficam só na sua conta, separados dos de qualquer outra pessoa.</p>`;
     case 1: return `<h2>Quais carros você quer simular?</h2><p>Até 3. Toque num modelo para preencher, depois ajuste o nome e o preço.</p><div class="pwChips">${MODELOS_CHIPS.map(m=>`<button type="button" data-mod="${esc(m)}">${esc(m)}</button>`).join("")}</div><datalist id="dlModelos">${MODELOS.map(m=>`<option value="${esc(m)}">`).join("")}</datalist>
       ${r.carros.map((c,i)=>`<div class="pwCarro"><b>${i+1}º carro${i?" (opcional)":""}</b>${campo("Modelo e versão","pwCn"+i,c.nome,"Ex.: VW Polo Track 1.0 2024").replace("<input ",'<input list="dlModelos" ')}<div class="pwLinha">${campo("Preço (R$)","pwCp"+i,din(c.preco),"Ex.: 75.000","money")}<label class="pwF">Novo ou usado?<select id="pwCc${i}"><option value="seminovo"${c.cond==="seminovo"?" selected":""}>Seminovo</option><option value="novo"${c.cond==="novo"?" selected":""}>0 km</option></select></label>${campo("Ano","pwCa"+i,c.ano,"","text")}</div></div>`).join("")}<p class="pwNota">Não achou o seu? Digite qualquer modelo. Não sabe o preço exato? Coloque um valor aproximado: depois dá para buscar na Tabela FIPE e ver anúncios perto de você.</p>`;
     case 2: return `<h2>Você tem um carro para vender ou dar na troca?</h2><div class="pwSimNao"><button type="button" data-usado="1" class="${r.temUsado===true?"on":""}">Sim, tenho</button><button type="button" data-usado="0" class="${r.temUsado===false?"on":""}">Não tenho</button></div>
@@ -3128,7 +3131,7 @@ window.zwPerfilNovo=function(){ const go=()=>{ if(document.getElementById("bv"))
 /* ---- Dados: seu nome + perfil novo ---- */
 function montarPerfilDados(){ const d=document.querySelector('section.tab[data-tab="dados"]'); if(!d||$("perfilCard")) return;
   d.querySelector(":scope > h1").insertAdjacentHTML("afterend",`<div class="card" id="perfilCard" style="margin-bottom:16px"><h2>Seu perfil</h2>
-    <div class="fields"><label class="f">Seu nome (a Kira usa para te cumprimentar)<input data-p="perfil.nome" data-t="text" placeholder="Seu nome ou apelido"></label></div>
+    <div class="fields"><label class="f">Seu nome (a Kiki usa para te cumprimentar)<input data-p="perfil.nome" data-t="text" placeholder="Seu nome ou apelido"></label></div>
     <p class="small muted" style="margin:10px 0 0">Cada pessoa que abre o Kira com a própria conta tem um histórico só dela: carros, entrada, renda e conquistas.</p>
     <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn sm" id="btnPerfilNovo">↺ Começar um perfil do zero</button><span class="small muted" id="perfilMsg"></span></div></div>`); }
 document.addEventListener("click",e=>{ const b=e.target.closest("#btnPerfilNovo"); if(!b) return;
@@ -3927,8 +3930,8 @@ document.addEventListener("click",e=>{ const m=e.target.closest("b.marca"); if(!
   try{ if(typeof fechaSheet==="function") fechaSheet(); }catch(_){} try{ const t=tabsOrdenadas()[0]; showTab(t?t[0]:"painel"); }catch(_){ try{ showTab("painel"); }catch(__){} } });
 function marcaPincel(){
   /* troca o texto "KURUMA" das marcas da interface pela escrita em pincel; a cor vem do tema (máscara sobre currentColor) */
-  try{ const cv=palavraPincel("KIRA",120), url=cv.toDataURL("image/png"), ar=(cv.width/cv.height).toFixed(4);
-    document.querySelectorAll("b.marca").forEach(b=>{ if(b.querySelector(".mpincel")) return;
+  try{ const fazer=t=>{ const cv=palavraPincel(t,120); return {url:cv.toDataURL("image/png"), ar:(cv.width/cv.height).toFixed(4)}; }, KI=fazer("KIRA"), IR=fazer("IRA");
+    document.querySelectorAll("b.marca").forEach(b=>{ if(b.querySelector(".mpincel")) return; const {url,ar}=b.closest(".tb-brand")? IR : KI;
       [...b.childNodes].forEach(n=>{ if(n.nodeType===3) n.remove(); }); b.setAttribute("aria-label","Kira"); b.classList.add("emPincel");
       const sp=document.createElement("span"); sp.className="mpincel"; sp.setAttribute("aria-hidden","true");
       sp.style.cssText="aspect-ratio:"+ar+";-webkit-mask-image:url("+url+");mask-image:url("+url+")"; b.appendChild(sp); });
@@ -4098,7 +4101,7 @@ async function atualizarBC(auto){
     const txt=aplicarTaxas(t); S.bcViaNav=!(DK&&perms["full-access"]==="granted"); save();
     try{ const sg=await baixar(URL_SGS); if(Array.isArray(sg)&&sg.length){ const aa=num(sg[sg.length-1].valor); S.bcMedia={aa, am:(Math.pow(1+aa/100,1/12)-1)*100, ref:sg[sg.length-1].data}; save(); } }catch(e){}
     if(msg) msg.textContent= bcMudou? txt : `Conferido em ${new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}: o Banco Central ainda não publicou taxas novas (período ${S.periodoBC}).`;
-    if(auto && bcMudou && DK && perms.notifications==="granted") DK.notification.show({body:"Kira: "+txt}).catch(()=>{});
+    if(auto && bcMudou && DK && perms.notifications==="granted") DK.notification.show({body:"Kiki: "+txt}).catch(()=>{});
     bcUI();
   }catch(e){
     if(msg) msg.textContent="Não consegui falar com o Banco Central agora: "+e.message+(DK?"":" — dá para usar o passo a passo abaixo.");
@@ -4628,7 +4631,7 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
     if((!pronto||t<1500)&&!fechado) requestAnimationFrame(pintaK); }
 
   /* ---------- palavra KIRA a pincel ---------- */
-  try{ const p=window.zwPalavraPincel("KIRA",240); const im=q(".nbNome"); im.src=p.toDataURL("image/png"); im.style.aspectRatio=p.width+"/"+p.height; }catch(e){}
+  try{ const p=window.zwPalavraPincel("IRA",240); const im=q(".nbNome"); im.src=p.toDataURL("image/png"); im.style.aspectRatio=p.width+"/"+p.height; }catch(e){}
 
   /* ---------- fundo: pétalas de sakura caindo devagar, as mesmas do ícone ---------- */
   const cvFx=q(".nbFx"), xf=cvFx.getContext("2d"); let FW=0, FH=0, fdpr=1;
@@ -4714,12 +4717,12 @@ try{ fullRender(); }catch(e){ console.error(e); throw e; }
   /* começa com o K grande no meio da tela e depois sobe para o topo */
   function centraTopo(){ topo.classList.add("nbVert"); const tr=topo.style.transform; topo.style.transform=""; const r=topo.getBoundingClientRect(), rk=cvK.getBoundingClientRect(); topo.style.transform=tr;
     /* na abertura o K fica grande e no meio, com o nome embaixo */
-    const alvoK=Math.min(innerWidth*.6,innerHeight*.38,400), s=alvoK/rk.width;
+    const alvoK=Math.min(innerWidth*.6,innerHeight*.38,400), s=Math.min(alvoK/rk.width, innerWidth*.86/r.width);
     const dx=innerWidth/2-(r.left+r.width/2), dy=innerHeight*.47-(r.top+r.height/2); return `translate(${dx}px,${dy}px) scale(${s})`; }
   function cenaFinal(){
     if(fechado) return; criaKira(); if(RMm||pulou){ topo.classList.remove("nbVert"); } bv.classList.add("nbFase2");
     if(window.zwClima&&falaFixa.c) window.zwClima(balao,falaFixa.c);
-    if(novo){ atualiza(); fala("Oi! Eu sou a Kira! 🦊 Vamos ver se o carro dos seus sonhos cabe no bolso?","sol",2600); humorBase.e="acena"; if(kira) kira.set("acena"); setTimeout(()=>{ if(!st.sal&&kira&&performance.now()>reacaoAte) kira.set(humorBase.e="curiosa"); },2200); }
+    if(novo){ atualiza(); fala("Oi! Eu sou a Kiki! 🦊 Vamos ver se o carro dos seus sonhos cabe no bolso?","sol",2600); humorBase.e="acena"; if(kira) kira.set("acena"); setTimeout(()=>{ if(!st.sal&&kira&&performance.now()>reacaoAte) kira.set(humorBase.e="curiosa"); },2200); }
     if(RMm||pulou){ topo.style.transform=""; return; }
     /* FLIP: do K grande e empilhado para o topo, lado a lado */
     const r0=topo.getBoundingClientRect(); topo.classList.remove("nbVert"); topo.style.transform=""; const r1=topo.getBoundingClientRect();
@@ -5278,7 +5281,7 @@ window.Kira={cria,cabecaLogo,fundoSol,fundoPalco,estados:["parado","acena","fest
   </g>
 </svg>`; }
   av.innerHTML='<canvas class="kiraCv" aria-hidden="true"></canvas>';
-  const palco=document.createElement("button"); palco.type="button"; palco.id="mkPalco"; palco.title="Fechar"; palco.setAttribute("aria-label","Kira reagindo — toque para fechar");
+  const palco=document.createElement("button"); palco.type="button"; palco.id="mkPalco"; palco.title="Fechar"; palco.setAttribute("aria-label","Kiki reagindo — toque para fechar");
   palco.innerHTML='<canvas class="kiraCv" aria-hidden="true"></canvas>';
   otto.insertBefore(palco,av);
   /* ---- Motor de animação: molas + movimento secundário + efeito 2.5D (camadas com profundidades diferentes) ---- */
@@ -5636,7 +5639,7 @@ window.Kira={cria,cabecaLogo,fundoSol,fundoPalco,estados:["parado","acena","fest
     const card=alvo.closest(".card"); if(card&&!alvo.closest("input,select,textarea")){ const h=card.querySelector("h2,h3"); const k=h&&chave(h.textContent); if(k&&AJ.titulo[k]) return {el:card, tit:limpa(h.textContent), html:esc(AJ.titulo[k])}; }
     return null; }
   function dicaDe(alvo){
-    const gl=alvo.closest&&alvo.closest(".gl"); if(gl&&window.GLOSSARIO&&window.GLOSSARIO[gl.dataset.gl]) return {el:gl, tit:gl.dataset.gl, html:window.GLOSSARIO[gl.dataset.gl], quem:"Kira traduz"};
+    const gl=alvo.closest&&alvo.closest(".gl"); if(gl&&window.GLOSSARIO&&window.GLOSSARIO[gl.dataset.gl]) return {el:gl, tit:gl.dataset.gl, html:window.GLOSSARIO[gl.dataset.gl], quem:"Kiki traduz"};
     const sab=dicaSabida(alvo); if(sab) return sab;
     const lab=alvo.closest("label.f");
     if(lab){ const s=smallDica(lab); if(s&&limpa(s.textContent)) return {el:lab, tit:limpa((lab.childNodes[0]&&lab.childNodes[0].textContent)||""), html:s.innerHTML}; }
@@ -5706,20 +5709,20 @@ window.Kira={cria,cabecaLogo,fundoSol,fundoPalco,estados:["parado","acena","fest
   window.zwClima=(el,tipo)=>climaEm(el,tipo,()=>el.isConnected);
   function mostra(d,manter){ clearTimeout(tHide); if(atual&&atual.el!==d.el) atual.el.classList.remove("otto-alvo");
     atual=d; d.el.classList.add("otto-alvo"); if(window.zwTraduz){ try{ d={...d, tit:d.tit&&window.zwTraduz(d.tit), html:window.zwTraduz(d.html)}; }catch(_){} }
-    bal.innerHTML=`<div class="quem">${d.quem||"Kira explica"}</div>${d.tit?`<div class="tit">${esc(d.tit)}</div>`:""}<div class="txt">${d.html}</div>${d.extra||""}`;
+    bal.innerHTML=`<div class="quem">${d.quem||"Kiki explica"}</div>${d.tit?`<div class="tit">${esc(d.tit)}</div>`:""}<div class="txt">${d.html}</div>${d.extra||""}`;
     climaBal(d.clima); bal.classList.add("on"); otto.classList.add("fala"); clearTimeout(otto._f); otto._f=setTimeout(()=>otto.classList.remove("fala"),Math.min(7000,900+limpa(bal.textContent).length*40));
     fixo=!!manter; }
   function esconde(){ if(reacaoAberta) otto.classList.remove("festa","relax","surpresa","danca","praia","kira"); reacaoAberta=false; bal.classList.remove("on"); otto.classList.remove("fala"); if(atual) atual.el.classList.remove("otto-alvo"); atual=null; fixo=false; }
   let tReacao=null;
   bal.addEventListener("click",e=>{ if(e.target.closest("[data-fecha-reacao]")){ e.stopPropagation(); otto.classList.remove("festa","relax","surpresa","danca","praia","kira"); esconde(); } });
-  const QUEM={praia:"Kira curte a praia!",danca:"Kira dança!",festa:"Kira comemora!",surpresa:"Kira levou um susto!",susto:"Kira levou um susto!",relax:"Kira suspira…",dinheiro:"Kira tá contando moedas! 💰",orgulhosa:"Kira tá orgulhosa!",amor:"Kira amou!",risada:"Kira caiu na risada!",
-    piscadinha:"Kira",curiosa:"Kira ficou curiosa",pensa:"Kira pensando…",envergonhada:"Kira ficou sem graça",preocupa:"Kira ficou preocupada",brava:"Kira ficou emburrada",chora:"Kira ficou triste…",bocejo:"Kira bocejou",dorme:"Kira cochilou",espirro:"Atchim!",borboleta:"Kira brincando",acena:"Kira",feliz:"Kira"};
+  const QUEM={praia:"Kiki curte a praia!",danca:"Kiki dança!",festa:"Kiki comemora!",surpresa:"Kiki levou um susto!",susto:"Kiki levou um susto!",relax:"Kiki suspira…",dinheiro:"Kiki tá contando moedas! 💰",orgulhosa:"Kiki tá orgulhosa!",amor:"Kiki amou!",risada:"Kiki caiu na risada!",
+    piscadinha:"Kiki",curiosa:"Kiki ficou curiosa",pensa:"Kiki pensando…",envergonhada:"Kiki ficou sem graça",preocupa:"Kiki ficou preocupada",brava:"Kiki ficou emburrada",chora:"Kiki ficou triste…",bocejo:"Kiki bocejou",dorme:"Kiki cochilou",espirro:"Atchim!",borboleta:"Kiki brincando",acena:"Kiki",feliz:"Kiki"};
   const SOMK={festa:"festa",danca:"festa",praia:"festa",dinheiro:"festa",orgulhosa:"festa",amor:"festa",risada:"festa",relax:"triste",chora:"triste",preocupa:"triste",envergonhada:"triste",brava:"triste",bocejo:"triste",piscadinha:"sino",curiosa:"sino",pensa:"sino",acena:"sino",feliz:"sino"};
   window.mikaReage=function(tipo,tit,txt){ if(modo!=="mascote") return; const LEG=["festa","relax","surpresa","danca","praia"];
     otto.classList.remove("festa","relax","surpresa","danca","praia","kira","dorme","acena"); void otto.offsetWidth; otto.dataset.kira=tipo; otto.classList.add(LEG.includes(tipo)?tipo:"kira"); atividade();
     som(SOMK[tipo]||"susto");
     clearTimeout(tShow); clearTimeout(tHide);
-    mostra({el:av, tit, html:esc(txt), quem:QUEM[tipo]||"Kira", clima:CLIMA[tipo]||"", extra:`<div class="acoes"><button class="btn sm" type="button" data-fecha-reacao>Fechar</button></div>`},true);
+    mostra({el:av, tit, html:esc(txt), quem:QUEM[tipo]||"Kiki", clima:CLIMA[tipo]||"", extra:`<div class="acoes"><button class="btn sm" type="button" data-fecha-reacao>Fechar</button></div>`},true);
     reacaoAberta=true;
     clearTimeout(tReacao); if(!podeHover) tReacao=setTimeout(()=>{ if(reacaoAberta) esconde(); },12000);
     if((tipo==="festa"||tipo==="danca")&&!RM.matches) requestAnimationFrame(confete); };
@@ -5751,7 +5754,7 @@ window.Kira={cria,cabecaLogo,fundoSol,fundoPalco,estados:["parado","acena","fest
     $("ottoFechar").onclick=ev=>{ ev.stopPropagation(); esconde(); }; };
   // quando os textos estão na tela: botão discreto para chamar o Seu Otto de volta
   function voltaBtn(){ let b=$("ottoVolta"); if(modo==="mascote"){ if(b) b.remove(); return; }
-    if(!b){ b=document.createElement("button"); b.id="ottoVolta"; b.className="btn sm"; b.type="button"; b.textContent="🏁 Chamar a Kira"; b.style.cssText="position:fixed;right:14px;bottom:14px;z-index:60";
+    if(!b){ b=document.createElement("button"); b.id="ottoVolta"; b.className="btn sm"; b.type="button"; b.textContent="🏁 Chamar a Kiki"; b.style.cssText="position:fixed;right:14px;bottom:14px;z-index:60";
       if(matchMedia("(max-width:820px)").matches) b.style.bottom="calc(72px + env(safe-area-inset-bottom,0px))";
       b.onclick=()=>{ modo="mascote"; try{ localStorage.setItem(KEY_AJ,modo); }catch(_){} aplicar(); voltaBtn(); }; document.body.appendChild(b); } }
   voltaBtn();
@@ -5784,7 +5787,7 @@ window.Kira={cria,cabecaLogo,fundoSol,fundoPalco,estados:["parado","acena","fest
   setInterval(()=>{ if(modo!=="mascote"||reacaoAberta||bal.classList.contains("on")||otto.classList.contains("pensa")||document.getElementById("bv")) return;
     if(Date.now()-ultimaAtiv>90000) otto.classList.add("dorme"); },3000);
   window.mikaExplica=function(el,termo,html){ if(modo!=="mascote") return; atividade(); clearTimeout(tShow); clearTimeout(tHide);
-    mostra({el, tit:termo, html, quem:"Kira traduz", extra:`<div class="acoes"><button class="btn sm" type="button" id="ottoFecharGl">Entendi</button></div>`},true);
+    mostra({el, tit:termo, html, quem:"Kiki traduz", extra:`<div class="acoes"><button class="btn sm" type="button" id="ottoFecharGl">Entendi</button></div>`},true);
     const b=$("ottoFecharGl"); if(b) b.onclick=ev=>{ ev.stopPropagation(); esconde(); }; som("sino"); };
 
   window.mikaAcessorio=function(cab,ros){ otto.dataset.cab=cab||""; otto.dataset.ros=ros||""; };
@@ -5800,7 +5803,7 @@ window.Kira={cria,cabecaLogo,fundoSol,fundoPalco,estados:["parado","acena","fest
   // tour da primeira vez
   window.mikaTour=function(forcar){ if(modo!=="mascote") return; if(reacaoAberta){ otto.classList.remove("festa","relax","surpresa","danca","praia","kira"); reacaoAberta=false; } const vis=el=>el&&el.offsetParent!==null;
     const nav=vis($("nav"))?$("nav"):$("tabbar"), passos=[
-      [av,"Oi, eu sou a Kira! O app tem o meu nome. 🦊","Vou te mostrar o app rapidinho. Leva menos de um minuto."],
+      [av,"Oi, eu sou a Kiki, a raposinha do app Kira! 🦊","Vou te mostrar o app rapidinho. Leva menos de um minuto."],
       [nav,"Menu","Aqui ficam as abas. No <b>Modo simples</b> aparecem só as essenciais; “Mostrar tudo” traz o resto."],
       [$("pFrase"),"Resumo do dia","Esta frase diz, numa linha, como está a sua compra hoje: carro, parcela e se o mês fecha."],
       [$("btnBCTop"),"Atualizar dados","Este botão busca as taxas do Banco Central, a FIPE e o preço do combustível."],
@@ -5820,7 +5823,7 @@ window.Kira={cria,cabecaLogo,fundoSol,fundoPalco,estados:["parado","acena","fest
       if(!fezTour){ window.mikaTour(); return; }
       const h=new Date().getHours(), sd=h<5?"Boa madrugada":h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
       otto.classList.add("acena"); som("nya");
-      const nm=(window.zwNome&&window.zwNome())||""; mostra({el:av, quem:"Kira", tit:sd+(nm?", "+nm:"")+"! 👋", html:"Que bom te ver! Passe o mouse (ou toque) em qualquer parte que eu explico. Palavras <span style=\"border-bottom:2px dotted #d4211b\">sublinhadas</span> eu traduzo pra você."});
+      const nm=(window.zwNome&&window.zwNome())||""; mostra({el:av, quem:"Kiki", tit:sd+(nm?", "+nm:"")+"! 👋", html:"Que bom te ver! Passe o mouse (ou toque) em qualquer parte que eu explico. Palavras <span style=\"border-bottom:2px dotted #d4211b\">sublinhadas</span> eu traduzo pra você."});
       setTimeout(()=>otto.classList.remove("acena"),2600); clearTimeout(tHide); tHide=setTimeout(()=>{ if(!reacaoAberta&&!fixo) esconde(); },6500);
       setTimeout(()=>{ try{ window.zwAvisoFerias&&window.zwAvisoFerias(); }catch(_){} },7200); },500); })();
 })();
